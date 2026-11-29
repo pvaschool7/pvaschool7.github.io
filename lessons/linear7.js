@@ -11,48 +11,29 @@ function ri(rng,a,b){return a+Math.floor(rng()*(b-a+1));}
 function pick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
 function fmt(n){
   if(n===null||!isFinite(n))return "—";
-  if(Math.abs(n-Math.round(n))<1e-9)return String(Math.round(n));
-  /* дроби 0.5 → 0,5; 1.25 → 1,25 */
-  return n.toFixed(2).replace(/0$/,"").replace(".",",");
+  var r=Math.round(n),s=(Math.abs(n-r)<1e-9)?String(r):n.toFixed(2).replace(/0$/,"").replace(".",",");
+  return s.replace("-","−");
 }
-function fracStr(n){
-  /* отображаем 0.5 как 0,5; -1.5 как −1,5; 2 как 2 */
-  if(Math.abs(n-Math.round(n))<1e-9){
-    var r=Math.round(n);
-    return r<0?"−"+Math.abs(r):String(r);
-  }
-  var s=n.toFixed(2).replace(/0$/,"").replace(".","").replace(/,$/,"");
-  return n<0?"−"+Math.abs(n):String(n).replace(".",",");
-}
-
-/* Форматирование k для строки y = kx + b */
+/* Коэффициент k перед x: 1 → "", −1 → "−" */
 function kStr(k){
   if(k===1)return "";
   if(k===-1)return "−";
-  if(k===0)return "0";
-  var s;
-  if(Math.abs(k-Math.round(k))<1e-9){
-    s=Math.abs(k).toString();
-    return k<0?"−"+s:s;
-  }
-  /* 0.5 → 0,5 */
-  s=Math.abs(k).toFixed(2).replace(/0$/,"").replace(".","").replace(/,$/,"");
-  return k<0?"−"+s:s;
+  return fmt(k);
 }
-/* Полная строка y = kx + b */
-function fullStr(k,b){
-  var ks=kStr(k);
-  var s="y = "+ks+"x";
-  if(b===0)return s;
-  if(b>0){
-    if(Math.abs(b-Math.round(b))<1e-9)return s+" + "+Math.round(b);
-    return s+" + "+b.toFixed(2).replace(/0$/,"").replace(".",",");
-  }else{
-    var abs=Math.abs(b);
-    if(Math.abs(abs-Math.round(abs))<1e-9)return s+" − "+Math.round(abs);
-    return s+" − "+abs.toFixed(2).replace(/0$/,"").replace(".",",");
-  }
+function xp(x){return x<0?"("+fmt(x)+")":fmt(x);}
+function kmul(k,xs){if(k===1)return xs;if(k===-1)return "−"+xs;return fmt(k)+"·"+xs;}
+function addB(b){return b<0?" − "+fmt(-b):" + "+fmt(b);}
+function rhs(k,b){var s=kStr(k)+"x";return b===0?s:s+addB(b);}
+function fullStr(k,b){return "y = "+rhs(k,b);}
+/* Детерминированный выбор набора параметров: вариант 1..40 → разные наборы */
+function mt(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
+function poolPick(task,list,variant,rng){
+  var r=mt(7001+task*131),a=list.slice(),i,j,t;
+  for(i=a.length-1;i>0;i--){j=Math.floor(r()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+  return a[variant>=1?(variant-1)%a.length:Math.floor(rng()*a.length)];
 }
+var KS=[1,2,3,-1,-2,-3,0.5,-0.5];
+function range(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r;}
 
 var NOTE=" <span style='color:var(--mute);font-size:14px'>(ответ — число, десятичная дробь через запятую)</span>";
 
@@ -120,178 +101,8 @@ function linearGraph(k,b,labelPoints){
 
 /* ============ ТИПЫ 1-10: задания от простого к сложному ============ */
 
-/* Тип 1: Найти y по x — простое */
-function genT1(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5]);
-  var b=ri(rng,-4,4);
-  var x=ri(rng,-4,4);
-  if(x===0)x=2;
-  var y=k*x+b;
-  var q="<p>Функция задана формулой <b>"+fullStr(k,b)+"</b>. Найдите значение y при x = "+fmt(x)+".</p>"+NOTE;
-  var det="";
-  det+=step("Подставляем x в формулу","y = "+kStr(k)+"·("+fmt(x)+") + "+(b>=0?"":"− "+Math.abs(b))+" = "+fmt(k*x)+" + "+fmt(b)+" = <b>"+fmt(y)+"</b>.");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p>Точка ("+fmt(x)+"; "+fmt(y)+") лежит на прямой.</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>y = "+fmt(y)+"</span></p>";
-  return mkDec({q:q,a:y,sol:fmt(y),hint:"Подставьте x в формулу y = kx + b",detailed:det});
-}
 
-/* Тип 2: Найти x по y */
-function genT2(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5]);
-  while(Math.abs(k)<0.01)k=pick(rng,[1,2,-1,-2,3,-3]);
-  var b=ri(rng,-4,4);
-  /* выбираем x, вычисляем y */
-  var x=ri(rng,-4,4);
-  if(x===0)x=2;
-  var y=k*x+b;
-  var q="<p>Функция задана формулой <b>"+fullStr(k,b)+"</b>. При каком значении x значение функции равно "+fmt(y)+"?</p>"+NOTE;
-  var det="";
-  det+=step("Решаем уравнение",fmt(y)+" = "+kStr(k)+"·x + "+(b>=0?fmt(b):"− "+Math.abs(b))+".");
-  det+=step("Переносим b",kStr(k)+"·x = "+fmt(y)+" "+(b>=0?"− ":"+ ")+fmt(Math.abs(b))+" = "+fmt(y-b)+".");
-  det+=step("Делим","x = "+fmt(y-b)+" / "+fmt(k)+" = <b>"+fmt(x)+"</b>.");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p>При y = "+fmt(y)+" значение x = "+fmt(x)+".</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>x = "+fmt(x)+"</span></p>";
-  return mkDec({q:q,a:x,sol:fmt(x),hint:"Решите уравнение y = kx + b относительно x",detailed:det});
-}
-
-/* Тип 3: Принадлежность точки (mc) */
-function genT3(rng){
-  var k=pick(rng,[1,2,-1,0.5,-0.5,3,-2]);
-  var b=ri(rng,-4,4);
-  /* Случайно: точка принадлежит или нет */
-  var belongs=pick(rng,[true,false]);
-  var x=ri(rng,-4,4);
-  if(x===0)x=2;
-  var yExact=k*x+b;
-  var y;
-  if(belongs){
-    y=yExact;
-  }else{
-    /* меняем y на 1-2 */
-    y=yExact+pick(rng,[1,-1,2,-2]);
-  }
-  var correct=belongs?"Да, проходит":"Нет, не проходит";
-  var q="<p>Проходит ли график функции <b>"+fullStr(k,b)+"</b> через точку A("+fmt(x)+"; "+fmt(y)+")?</p>";
-  var det="";
-  det+=step("Подставляем координаты","y = "+kStr(k)+"·("+fmt(x)+") + "+(b>=0?fmt(b):"− "+Math.abs(b))+" = "+fmt(k*x)+" + "+fmt(b)+" = "+fmt(yExact)+".");
-  if(belongs){
-    det+=step("Сравниваем","Получили y = "+fmt(yExact)+", что совпадает с координатой точки A. <b>График проходит через точку A.</b>");
-  }else{
-    det+=step("Сравниваем","Получили y = "+fmt(yExact)+", а у точки A координата y = "+fmt(y)+". Значения не совпадают → <b>график не проходит через точку A</b>.");
-  }
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,false)+"</div>";
-  det+="<p>Точка A("+fmt(x)+"; "+fmt(y)+") "+(belongs?"лежит":"не лежит")+" на прямой.</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>"+correct+"</span></p>";
-  return mkMC({q:q,c:correct,opts:[correct,correct==="Да, проходит"?"Нет, не проходит":"Да, проходит"],
-    sol:correct,hint:"Подставьте координаты точки в формулу и сравните y",detailed:det});
-}
-
-/* Тип 4: Найти k по точке и b */
-function genT4(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5,1.5,-1.5]);
-  var b=ri(rng,-4,4);
-  var x=ri(rng,-4,4);
-  if(x===0)x=2;
-  var y=k*x+b;
-  var q="<p>График функции y = kx "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+" проходит через точку ("+fmt(x)+"; "+fmt(y)+"). Найдите коэффициент k.</p>"+NOTE;
-  var det="";
-  det+=step("Подставляем точку",fmt(y)+" = k·"+fmt(x)+" "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+".");
-  det+=step("Решаем",fmt(y)+" "+(b>=0?"− ":"+ ")+fmt(Math.abs(b))+" = k·"+fmt(x)+". k·"+fmt(x)+" = "+fmt(y-b)+".");
-  det+=step("Делим","k = "+fmt(y-b)+" / "+fmt(x)+" = <b>"+fmt(k)+"</b>.");
-  det+=step("Формула","y = "+fullStr(k,b)+".");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>k = "+fmt(k)+"</span></p>";
-  return mkDec({q:q,a:k,sol:fmt(k),hint:"Подставьте точку в y = kx + b и решите относительно k",detailed:det});
-}
-
-/* Тип 5: Найти b по точке и k */
-function genT5(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5]);
-  var b=ri(rng,-5,5);
-  var x=ri(rng,-4,4);
-  if(x===0)x=2;
-  var y=k*x+b;
-  var q="<p>График функции y = "+kStr(k)+"x + b проходит через точку ("+fmt(x)+"; "+fmt(y)+"). Найдите b.</p>"+NOTE;
-  var det="";
-  det+=step("Подставляем точку",fmt(y)+" = "+kStr(k)+"·"+fmt(x)+" + b.");
-  det+=step("Решаем","b = "+fmt(y)+" "+(k*x>=0?"− ":"+ ")+fmt(Math.abs(k*x))+" = <b>"+fmt(b)+"</b>.");
-  det+=step("Формула","y = "+fullStr(k,b)+".");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p>b — это точка пересечения графика с осью Oy (при x = 0).</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>b = "+fmt(b)+"</span></p>";
-  return mkDec({q:q,a:b,sol:fmt(b),hint:"Подставьте точку в y = kx + b и найдите b",detailed:det});
-}
-
-/* Тип 6: Точка пересечения с осью Ox */
-function genT6(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5,1.5,-1.5]);
-  while(Math.abs(k)<0.01)k=pick(rng,[1,2,-1,-2,3,-3]);
-  var b=ri(rng,-5,5);
-  /* x = -b/k */
-  var x0=-b/k;
-  /* Чтобы x0 было целым или полуцелым, подберём k и b */
-  if(Math.abs(x0-Math.round(x0))>0.01 && Math.abs(2*x0-Math.round(2*x0))>0.01){
-    /* подбираем b так чтобы -b/k было целым */
-    b=-k*ri(rng,-4,4);
-    x0=-b/k;
-  }
-  var q="<p>Найдите координаты точки пересечения графика функции <b>"+fullStr(k,b)+"</b> с осью Ox.</p>"+NOTE;
-  /* Ответ — x-координата (y=0) */
-  var ans=x0;
-  var det="";
-  det+=step("На оси Ox","y = 0. Подставляем в формулу: 0 = "+kStr(k)+"·x "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+".");
-  det+=step("Решаем",kStr(k)+"·x = "+(b>=0?"− ":"+ ")+fmt(Math.abs(b))+". x = "+fmt(-b)+" / "+fmt(k)+" = <b>"+fmt(x0)+"</b>.");
-  det+=step("Точка","Точка пересечения с осью Ox: ("+fmt(x0)+"; 0).");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p>Красная точка — пересечение с Ox, синяя — с Oy.</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>("+fmt(x0)+"; 0)</span></p>";
-  return mkDec({q:q,a:ans,sol:fmt(x0),hint:"На оси Ox y = 0. Решите 0 = kx + b",detailed:det});
-}
-
-/* Тип 7: Точка пересечения с осью Oy */
-function genT7(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5]);
-  var b=ri(rng,-5,5);
-  /* y = b при x = 0 */
-  var q="<p>Найдите координаты точки пересечения графика функции <b>"+fullStr(k,b)+"</b> с осью Oy.</p>"+NOTE;
-  var det="";
-  det+=step("На оси Oy","x = 0. Подставляем в формулу: y = "+kStr(k)+"·0 "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+" = <b>"+fmt(b)+"</b>.");
-  det+=step("Точка","Точка пересечения с осью Oy: (0; "+fmt(b)+").");
-  det+=step("Свойство","Коэффициент b — это всегда точка пересечения графика с осью Oy.");
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>(0; "+fmt(b)+")</span></p>";
-  return mkDec({q:q,a:b,sol:fmt(b),hint:"На оси Oy x = 0. Тогда y = b",detailed:det});
-}
-
-/* Тип 8: Точка пересечения двух прямых */
-function genT8(rng){
-  /* y = k1·x + b1 и y = k2·x + b2; k1 ≠ k2 */
-  var k1=pick(rng,[1,2,-1,3,-2,0.5]);
-  var k2=pick(rng,[1,2,-1,3,-2,0.5]);
-  while(k2===k1)k2=pick(rng,[1,2,-1,3,-2,0.5]);
-  var b1=ri(rng,-5,5), b2=ri(rng,-5,5);
-  while(b2===b1)b2=ri(rng,-5,5);
-  /* x = (b2 - b1)/(k1 - k2) */
-  var x=(b2-b1)/(k1-k2);
-  var y=k1*x+b1;
-  /* Чтобы x был целым или полуцелым */
-  if(Math.abs(x-Math.round(x))>0.01 && Math.abs(2*x-Math.round(2*x))>0.01){
-    /* подберём b1, b2 чтобы x = целое */
-    x=ri(rng,-4,4);
-    y=ri(rng,-4,4);
-    b1=y-k1*x;
-    b2=y-k2*x;
-  }
-  var q="<p>Найдите координаты точки пересечения графиков функций <b>"+fullStr(k1,b1)+"</b> и <b>"+fullStr(k2,b2)+"</b>.</p>"+NOTE;
-  var det="";
-  det+=step("Приравниваем правые части",kStr(k1)+"x "+(b1>=0?"+ ":"− ")+fmt(Math.abs(b1))+" = "+kStr(k2)+"x "+(b2>=0?"+ ":"− ")+fmt(Math.abs(b2))+".");
-  det+=step("Решаем",kStr(k1)+"x − "+kStr(k2)+"x = "+(b2>=0?"":"− ")+fmt(Math.abs(b2))+" "+(b1>=0?"− ":"+ ")+fmt(Math.abs(b1))+".");
-  det+=step("Группируем","("+fmt(k1)+" − "+fmt(k2)+")x = "+fmt(b2-b1)+". x = "+fmt(b2-b1)+" / "+fmt(k1-k2)+" = <b>"+fmt(x)+"</b>.");
-  det+=step("Подставляем в любую формулу","y = "+kStr(k1)+"·"+fmt(x)+" "+(b1>=0?"+ ":"− ")+fmt(Math.abs(b1))+" = <b>"+fmt(y)+"</b>.");
-  det+=step("Точка","Точка пересечения: ("+fmt(x)+"; "+fmt(y)+").");
-  /* Чертёж с двумя прямыми */
+function twoLines(k1,b1,k2,b2,x,y){
   var S=400, O=200, sc=40;
   var dsvg="<svg width='"+S+"' height='"+S+"' viewBox='0 0 "+S+" "+S+"' xmlns='http://www.w3.org/2000/svg' style='font-family:Golos Text,sans-serif;max-width:100%;height:auto;display:block;margin:8px auto'>";
   dsvg+="<g stroke='var(--line)' stroke-width='1' opacity='0.5'>";
@@ -314,82 +125,9 @@ function genT8(rng){
     dsvg+="<text x='"+((O+x*sc)+10).toFixed(1)+"' y='"+((O-y*sc)-6).toFixed(1)+"' font-size='12' fill='var(--red)' font-weight='600'>("+fmt(x)+"; "+fmt(y)+")</text>";
   }
   dsvg+="</svg>";
-  det+="<div class='svg-center' style='max-width:420px'>"+dsvg+"</div>";
-  det+="<p>Синяя прямая — "+fullStr(k1,b1)+". Зелёная — "+fullStr(k2,b2)+". Красная точка — пересечение.</p>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>("+fmt(x)+"; "+fmt(y)+")</span></p>";
-  /* Ответ — x (для dec-типа) */
-  return mkDec({q:q,a:x,sol:"("+fmt(x)+"; "+fmt(y)+")",hint:"Приравняйте k1·x + b1 = k2·x + b2 и решите",detailed:det});
+  return dsvg;
 }
-
-/* Тип 9: Интерактивное построение графика y = kx + b */
-function genT9(rng){
-  var k=pick(rng,[1,2,-1,-2,3,-3,0.5,-0.5]);
-  var b=ri(rng,-4,4);
-  var kS=kStr(k);
-  var fullS=fullStr(k,b);
-  /* Используем graphSVG из proporcii.js (через TZ) */
-  var graphSvgFn=global.__graphSvgProporcii;
-  var q;
-  if(graphSvgFn){
-    q="<p>Постройте график линейной функции <b>y = "+fullS+"</b>.</p>";
-    q+="<p class='task-intro' style='font-size:15px;color:var(--mute)'>Подумайте, через какие две точки проходит график. ";
-    q+="Зажмите мышку (или палец) на координатной плоскости и проведите прямую.</p>";
-    q+=graphSvgFn();
-  }else{
-    /* fallback если graphSVG недоступен */
-    q="<p>Постройте график линейной функции <b>y = "+fullS+"</b>. Какие две точки лежат на графике?</p>";
-  }
-  var det="";
-  det+="<p>Линейная функция <b>y = "+fullS+"</b> — прямая с угловым коэффициентом <b>k = "+fmt(k)+"</b> и <b>b = "+fmt(b)+"</b>.</p>";
-  det+="<p>Для построения выберем две точки:</p>";
-  var xA=0, yA=b;
-  var xB=2, yB=k*2+b;
-  det+="<p>• При x = 0: y = "+kS+"·0 "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+" = <b>"+fmt(yA)+"</b> → точка (0; "+fmt(yA)+").</p>";
-  det+="<p>• При x = 2: y = "+kS+"·2 "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+" = "+fmt(k*2)+" "+(b>=0?"+ ":"− ")+fmt(Math.abs(b))+" = <b>"+fmt(yB)+"</b> → точка (2; "+fmt(yB)+").</p>";
-  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>y = "+fullS+"</span></p>";
-  return {
-    type:"graph",q:q,k:k,b:b,kStr:kS,tol:0.4,
-    atext:fullS,sol:fullS,
-    hint:"При x=0 → y=b="+fmt(b)+". При x=2 → y="+fmt(yB),
-    detailed:det
-  };
-}
-
-/* Тип 10: Определить функцию по графику (mc) */
-function genT10(rng){
-  /* Дан график через две точки, нужно выбрать формулу */
-  var k=pick(rng,[1,-1,2,-2,0.5,-0.5]);
-  var b=ri(rng,-3,3);
-  /* 4 варианта ответа */
-  var correct=fullStr(k,b);
-  var opts=[correct];
-  /* неправильные варианты */
-  var wrongKs=[k+1,k-1,-k,k*2];
-  var wrongBs=[b+1,b-1,-b,b+2];
-  for(var i=0;i<3;i++){
-    var wk=wrongKs[i], wb=wrongBs[i];
-    if(wk===k&&wb===b)wk=wk+1;
-    opts.push(fullStr(wk,wb));
-  }
-  /* Перемешиваем */
-  for(var j=opts.length-1;j>0;j--){
-    var jj=Math.floor(rng()*(j+1));
-    var t=opts[j];opts[j]=opts[jj];opts[jj]=t;
-  }
-  /* Убираем дубликаты */
-  var uniq={};
-  var finalOpts=[];
-  for(var o=0;o<opts.length;o++){
-    if(!uniq[opts[o]]){uniq[opts[o]]=true;finalOpts.push(opts[o]);}
-  }
-  while(finalOpts.length<4){
-    finalOpts.push("y = "+(ri(rng,-3,3))+"x + "+ri(rng,-3,3));
-  }
-  opts=finalOpts.slice(0,4);
-  if(opts.indexOf(correct)<0)opts[0]=correct;
-
-  /* Чертёж графика без обозначения точек пересечения (чтобы ученик сам определил) */
+function plainGraph(k,b){
   var S=400, O=200, sc=40;
   var qsvg="<svg width='"+S+"' height='"+S+"' viewBox='0 0 "+S+" "+S+"' xmlns='http://www.w3.org/2000/svg' style='font-family:Golos Text,sans-serif;max-width:100%;height:auto;display:block;margin:8px auto'>";
   qsvg+="<g stroke='var(--line)' stroke-width='1' opacity='0.5'>";
@@ -411,26 +149,137 @@ function genT10(rng){
   var x1=-5, y1=k*x1+b, x2=5, y2=k*x2+b;
   qsvg+="<line x1='"+(O+x1*sc)+"' y1='"+(O-y1*sc)+"' x2='"+(O+x2*sc)+"' y2='"+(O-y2*sc)+"' stroke='var(--blue)' stroke-width='3'/>";
   qsvg+="</svg>";
+  return qsvg;
+}
+function side(){return "";}
 
-  var q="<p>На рисунке изображён график линейной функции. Выберите формулу, которая задаёт эту функцию.</p>";
-  q+="<div class='svg-center' style='max-width:380px'>"+qsvg+"</div>";
-
-  var det="";
-  det+=step("Анализ графика","Прямая пересекает ось Oy в точке (0; "+fmt(b)+"). Значит, <b>b = "+fmt(b)+"</b>.");
-  /* Возьмём точку x=2 */
-  var yAt2=k*2+b;
-  det+=step("Вторая точка","При x = 2 значение y = "+fmt(yAt2)+". Подставляем в y = kx + "+fmt(b)+": "+fmt(yAt2)+" = k·2 + "+fmt(b)+".");
-  det+=step("Находим k","2k = "+fmt(yAt2-b)+". k = "+fmt(yAt2-b)+" / 2 = <b>"+fmt(k)+"</b>.");
-  det+=step("Формула","y = "+correct+".");
+/* Тип 1: значение y по x */
+function genT1(rng,v){
+  var L=[];KS.forEach(function(k){range(-5,5).forEach(function(b){[-4,-3,-2,-1,1,2,3,4].forEach(function(x){L.push([k,b,x]);});});});
+  var p=poolPick(1,L,v,rng),k=p[0],b=p[1],x=p[2],y=k*x+b;
+  var q="<p>Функция задана формулой <b>"+fullStr(k,b)+"</b>. Найдите значение y при x = "+fmt(x)+".</p>"+NOTE;
+  var det=step("Подставляем x в формулу","y = "+kmul(k,xp(x))+addB(b)+" = "+fmt(k*x)+addB(b)+" = <b>"+fmt(y)+"</b>.");
   det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>"+correct+"</span></p>";
-  return mkMC({q:q,c:correct,opts:opts,sol:correct,
-    hint:"b = точка пересечения с Oy; k = (y2-y1)/(x2-x1)",detailed:det});
+  det+="<p>Точка ("+fmt(x)+"; "+fmt(y)+") лежит на прямой.</p><p><b>Ответ:</b> <span class='dz-code'>y = "+fmt(y)+"</span></p>";
+  return mkDec({q:q,a:y,sol:fmt(y),hint:"Подставьте x в формулу y = kx + b",detailed:det});
+}
+/* Тип 2: x по значению y */
+function genT2(rng,v){
+  var L=[];KS.forEach(function(k){range(-5,5).forEach(function(b){[-4,-3,-2,-1,1,2,3,4].forEach(function(x){L.push([k,b,x]);});});});
+  var p=poolPick(2,L,v,rng),k=p[0],b=p[1],x=p[2],y=k*x+b;
+  var q="<p>Функция задана формулой <b>"+fullStr(k,b)+"</b>. При каком значении x значение функции равно "+fmt(y)+"?</p>"+NOTE;
+  var det=step("Составляем уравнение",fmt(y)+" = "+rhs(k,b)+".");
+  det+=step("Переносим слагаемое без x",kmul(k,"x")+" = "+fmt(y)+(b<0?" + "+fmt(-b):" − "+fmt(b))+" = "+fmt(y-b)+".");
+  det+=step("Делим на коэффициент","x = "+fmt(y-b)+" / "+xp(k)+" = <b>"+fmt(x)+"</b>.");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div>";
+  det+="<p><b>Ответ:</b> <span class='dz-code'>x = "+fmt(x)+"</span></p>";
+  return mkDec({q:q,a:x,sol:fmt(x),hint:"Решите уравнение kx + b = y относительно x",detailed:det});
+}
+/* Тип 3: принадлежность точки */
+function genT3(rng,v){
+  var L=[];KS.forEach(function(k){range(-4,4).forEach(function(b){[-3,-2,-1,1,2,3].forEach(function(x){[0,1,-1,2,-2].forEach(function(d){L.push([k,b,x,d]);});});});});
+  var p=poolPick(3,L,v,rng),k=p[0],b=p[1],x=p[2],d=p[3],yE=k*x+b,y=yE+d,belongs=(d===0);
+  var correct=belongs?"Да, проходит":"Нет, не проходит",other=belongs?"Нет, не проходит":"Да, проходит";
+  var q="<p>Проходит ли график функции <b>"+fullStr(k,b)+"</b> через точку A("+fmt(x)+"; "+fmt(y)+")?</p>";
+  var det=step("Подставляем x = "+fmt(x),"y = "+kmul(k,xp(x))+addB(b)+" = "+fmt(k*x)+addB(b)+" = "+fmt(yE)+".");
+  det+=step("Сравниваем",belongs?"Получили y = "+fmt(yE)+" — совпадает с координатой точки A. <b>График проходит через A.</b>":"Получили y = "+fmt(yE)+", а у точки A координата y = "+fmt(y)+". Не совпадает → <b>график не проходит через A</b>.");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,false)+"</div><p><b>Ответ:</b> <span class='dz-code'>"+correct+"</span></p>";
+  return mkMC({q:q,c:correct,opts:[correct,other],sol:correct,hint:"Подставьте x точки в формулу и сравните y",detailed:det});
+}
+/* Тип 4: найти k */
+function genT4(rng,v){
+  var K=KS.concat([1.5,-1.5]),L=[];K.forEach(function(k){range(-4,4).forEach(function(b){[-4,-3,-2,-1,1,2,3,4].forEach(function(x){L.push([k,b,x]);});});});
+  var p=poolPick(4,L,v,rng),k=p[0],b=p[1],x=p[2],y=k*x+b,bs=(b===0?"":addB(b));
+  var q="<p>График функции y = kx"+bs+" проходит через точку ("+fmt(x)+"; "+fmt(y)+"). Найдите коэффициент k.</p>"+NOTE;
+  var det=step("Подставляем координаты точки",fmt(y)+" = k·"+xp(x)+bs+".");
+  det+=step("Выражаем k·x","k·"+xp(x)+" = "+fmt(y)+(b===0?"":(b<0?" + "+fmt(-b):" − "+fmt(b)))+" = "+fmt(y-b)+".");
+  det+=step("Делим","k = "+fmt(y-b)+" / "+xp(x)+" = <b>"+fmt(k)+"</b>.");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p><b>Ответ:</b> <span class='dz-code'>k = "+fmt(k)+"</span></p>";
+  return mkDec({q:q,a:k,sol:fmt(k),hint:"Подставьте точку в y = kx + b и решите относительно k",detailed:det});
+}
+/* Тип 5: найти b */
+function genT5(rng,v){
+  var L=[];KS.forEach(function(k){range(-5,5).forEach(function(b){[-4,-3,-2,-1,1,2,3,4].forEach(function(x){L.push([k,b,x]);});});});
+  var p=poolPick(5,L,v,rng),k=p[0],b=p[1],x=p[2],y=k*x+b;
+  var q="<p>График функции y = "+kStr(k)+"x + b проходит через точку ("+fmt(x)+"; "+fmt(y)+"). Найдите b.</p>"+NOTE;
+  var det=step("Подставляем координаты точки",fmt(y)+" = "+kmul(k,xp(x))+" + b.");
+  det+=step("Находим b","b = "+fmt(y)+(k*x<0?" + "+fmt(-k*x):" − "+fmt(k*x))+" = <b>"+fmt(b)+"</b>.");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p>b — ордината точки пересечения графика с осью Oy.</p><p><b>Ответ:</b> <span class='dz-code'>b = "+fmt(b)+"</span></p>";
+  return mkDec({q:q,a:b,sol:fmt(b),hint:"Подставьте точку в y = kx + b и найдите b",detailed:det});
+}
+/* Тип 6: пересечение с Ox → абсцисса */
+function genT6(rng,v){
+  var L=[];KS.forEach(function(k){[-4,-3,-2,-1,1,2,3,4].forEach(function(x0){if(Math.abs(k)===0.5&&x0%2!==0)return;L.push([k,x0]);});});
+  var p=poolPick(6,L,v,rng),k=p[0],x0=p[1],b=-k*x0;
+  var q="<p>График функции <b>"+fullStr(k,b)+"</b> пересекает ось Ox. Найдите абсциссу (координату x) точки пересечения.</p>"+NOTE;
+  var det=step("На оси Ox y = 0","0 = "+rhs(k,b)+".");
+  det+=step("Решаем",kmul(k,"x")+" = "+fmt(-b)+". x = "+fmt(-b)+" / "+xp(k)+" = <b>"+fmt(x0)+"</b>.");
+  det+=step("Точка","Точка пересечения с осью Ox: ("+fmt(x0)+"; 0).");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p>Красная точка — пересечение с Ox, синяя — с Oy.</p><p><b>Ответ:</b> <span class='dz-code'>x = "+fmt(x0)+"</span></p>";
+  return mkDec({q:q,a:x0,sol:fmt(x0),hint:"На оси Ox y = 0. Решите 0 = kx + b",detailed:det});
+}
+/* Тип 7: пересечение с Oy → ордината */
+function genT7(rng,v){
+  var L=[];KS.forEach(function(k){range(-6,6).forEach(function(b){if(b!==0)L.push([k,b]);});});
+  var p=poolPick(7,L,v,rng),k=p[0],b=p[1];
+  var q="<p>График функции <b>"+fullStr(k,b)+"</b> пересекает ось Oy. Найдите ординату (координату y) точки пересечения.</p>"+NOTE;
+  var det=step("На оси Oy x = 0","y = "+kmul(k,"0").replace("−0","0")+addB(b)+" = <b>"+fmt(b)+"</b>.");
+  det+=step("Точка","Точка пересечения с осью Oy: (0; "+fmt(b)+"). Коэффициент b — всегда ордината этой точки.");
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p><b>Ответ:</b> <span class='dz-code'>y = "+fmt(b)+"</span></p>";
+  return mkDec({q:q,a:b,sol:fmt(b),hint:"На оси Oy x = 0. Тогда y = b",detailed:det});
+}
+/* Тип 8: пересечение двух прямых → абсцисса */
+function genT8(rng,v){
+  var K=[1,2,3,-1,-2,-3,0.5,-0.5],L=[];
+  K.forEach(function(k1){K.forEach(function(k2){if(k1>=k2)return;range(-4,4).forEach(function(x){range(-4,4).forEach(function(y){
+    if((Math.abs(k1)===0.5||Math.abs(k2)===0.5)&&x%2!==0)return;
+    var b1=y-k1*x,b2=y-k2*x;if(Math.abs(b1)>8||Math.abs(b2)>8||b1===b2)return;
+    if(x===0&&y===0)return;L.push([k1,k2,x,y]);});});});});
+  var p=poolPick(8,L,v,rng),k1=p[0],k2=p[1],x=p[2],y=p[3],b1=y-k1*x,b2=y-k2*x;
+  if(rng()<0.5){var t=k1;k1=k2;k2=t;t=b1;b1=b2;b2=t;}
+  var q="<p>Графики функций <b>"+fullStr(k1,b1)+"</b> и <b>"+fullStr(k2,b2)+"</b> пересекаются. Найдите абсциссу (координату x) точки пересечения.</p>"+NOTE;
+  var det=step("Приравниваем правые части",rhs(k1,b1)+" = "+rhs(k2,b2)+".");
+  det+=step("Переносим слагаемые","("+fmt(k1)+" − "+xp(k2)+")·x = "+fmt(b2)+" − "+xp(b1)+", то есть "+fmt(k1-k2)+"·x = "+fmt(b2-b1)+".");
+  det+=step("Находим x","x = "+fmt(b2-b1)+" / "+xp(k1-k2)+" = <b>"+fmt(x)+"</b>.");
+  det+=step("Находим y","y = "+kmul(k1,xp(x))+addB(b1)+" = <b>"+fmt(y)+"</b>. Точка пересечения: ("+fmt(x)+"; "+fmt(y)+").");
+  det+="<div class='svg-center' style='max-width:420px'>"+twoLines(k1,b1,k2,b2,x,y)+"</div><p>Синяя прямая — "+fullStr(k1,b1)+", зелёная — "+fullStr(k2,b2)+".</p><p><b>Ответ:</b> <span class='dz-code'>x = "+fmt(x)+"</span></p>";
+  return mkDec({q:q,a:x,sol:"x = "+fmt(x)+" (точка ("+fmt(x)+"; "+fmt(y)+"))",hint:"Приравняйте k1·x + b1 = k2·x + b2 и решите",detailed:det});
+}
+/* Тип 9: интерактивное построение графика */
+function genT9(rng,v){
+  var L=[];KS.forEach(function(k){range(-4,4).forEach(function(b){L.push([k,b]);});});
+  var p=poolPick(9,L,v,rng),k=p[0],b=p[1],kS=kStr(k),fullS=fullStr(k,b),graphSvgFn=global.__graphSvgProporcii,q;
+  if(graphSvgFn){
+    q="<p>Постройте график линейной функции <b>"+fullS+"</b>.</p><p class='task-intro' style='font-size:15px;color:var(--mute)'>Подумайте, через какие две точки проходит график. Зажмите мышку (или палец) на координатной плоскости и проведите прямую.</p>"+graphSvgFn();
+  }else q="<p>Постройте график линейной функции <b>"+fullS+"</b>. Какие две точки лежат на графике?</p>";
+  var yB=k*2+b;
+  var det="<p>Линейная функция <b>"+fullS+"</b> — прямая с угловым коэффициентом <b>k = "+fmt(k)+"</b> и <b>b = "+fmt(b)+"</b>.</p><p>Выберем две точки:</p>";
+  det+="<p>• При x = 0: y = "+fmt(b)+" → точка (0; "+fmt(b)+").</p>";
+  det+="<p>• При x = 2: y = "+kmul(k,"2")+addB(b)+" = "+fmt(k*2)+addB(b)+" = <b>"+fmt(yB)+"</b> → точка (2; "+fmt(yB)+").</p>";
+  det+="<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p><b>Ответ:</b> <span class='dz-code'>"+fullS+"</span></p>";
+  return {type:"graph",q:q,k:k,b:b,kStr:kS,tol:0.4,atext:fullS,sol:fullS,hint:"При x = 0: y = "+fmt(b)+". При x = 2: y = "+fmt(yB),detailed:det};
+}
+/* Тип 10: формула по графику */
+function genT10(rng,v){
+  var L=[];[1,-1,2,-2,0.5,-0.5].forEach(function(k){range(-3,3).forEach(function(b){L.push([k,b]);});});
+  var p=poolPick(10,L,v,rng),k=p[0],b=p[1],correct=fullStr(k,b);
+  var C=[[-k,b],[k,-b],[k,b+1],[k,b-1],[k+1,b],[k-1,b],[2*k,b],[k/2,b]],pool=[],seen={};seen[correct]=1;
+  C.forEach(function(c){if(c[0]===0)return;var f=fullStr(c[0],c[1]);if(!seen[f]){seen[f]=1;pool.push(f);}});
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  var opts=[correct].concat(pool.slice(0,3));
+  for(var i2=opts.length-1;i2>0;i2--){var j2=Math.floor(rng()*(i2+1)),t2=opts[i2];opts[i2]=opts[j2];opts[j2]=t2;}
+  var q="<p>На рисунке изображён график линейной функции. Выберите формулу, которая задаёт эту функцию.</p><div class='svg-center' style='max-width:380px'>"+plainGraph(k,b)+"</div>";
+  var yAt2=k*2+b;
+  var det=step("Анализ графика","Прямая пересекает ось Oy в точке (0; "+fmt(b)+"). Значит, <b>b = "+fmt(b)+"</b>.");
+  det+=step("Вторая точка","При x = 2 значение y = "+fmt(yAt2)+". Подставляем: "+fmt(yAt2)+" = k·2"+addB(b)+".");
+  det+=step("Находим k","2k = "+fmt(yAt2-b)+", k = "+fmt(yAt2-b)+" / 2 = <b>"+fmt(k)+"</b>.");
+  det+=step("Формула",correct+".")+"<div class='svg-center' style='max-width:420px'>"+linearGraph(k,b,true)+"</div><p><b>Ответ:</b> <span class='dz-code'>"+correct+"</span></p>";
+  return mkMC({q:q,c:correct,opts:opts,sol:correct,hint:"b — точка пересечения с Oy; k = (y₂ − y₁)/(x₂ − x₁)",detailed:det});
 }
 
 /* ============ ГЕНЕРАЦИЯ ВАРИАНТА ============ */
 var ALL_TYPES=[genT1,genT2,genT3,genT4,genT5,genT6,genT7,genT8,genT9,genT10];
-function genVariant(rng){return ALL_TYPES.map(function(gen){return gen(rng);});}
+function genVariant(rng,variant){return ALL_TYPES.map(function(gen){return gen(rng,variant);});}
 
 function getTZ(){
   if(global.TZ&&global.TZ.TOPICS)return global.TZ;
