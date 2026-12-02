@@ -700,10 +700,21 @@ function getTZ(){
 function register(){
   var TZ=getTZ();if(!TZ||!TZ.TOPICS)return;
   for(var i=0;i<TZ.TOPICS.length;i++)if(TZ.TOPICS[i].id==="priznaki7")return;
+  /* Фреймворк trenazher-data.js вызывает gen(rng, variant), где rng —
+     mulberry32 с детерминированным зерном (TOPICS.indexOf+variant).
+     Чтобы сохранить совместимость и с автономным HTML, и с фреймворком,
+     генератор блока использует переданный rng (если есть), иначе
+     собирает вариант из зерна variant. */
   TZ.TOPICS.push({id:"priznaki7",subject:"Математика",grade:"7 класс",
     title:"Три признака равенства треугольников",variants:40,
     desc:"Тренажёр по геометрии (7 класс): три признака равенства треугольников — доказательства и вычисления. 40 вариантов по 10 заданий с чертежами и подробными поэтапными решениями.",
-    blocks:[{name:"Три признака равенства треугольников",gen:function(rng){return genVariant((rng&&rng.seed)||1);},count:10}]});
+    blocks:[{name:"Три признака равенства треугольников",
+      gen:function(rng, variant){
+        /* Если rng — функция фреймворка, используем её напрямую. */
+        if(typeof rng==="function")return GENERATORS.map(function(g){return g(rng);});
+        /* Иначе (запасной путь) — по номеру варианта. */
+        return genVariant(variant||1);
+      }}]});
 }
 register();
 global.P7={genVariant:genVariant,SECTIONS:SECTIONS,GENERATORS:GENERATORS,mulberry32:mulberry32};
