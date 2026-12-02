@@ -185,6 +185,15 @@
 .frac sup{font-size:.65em;vertical-align:super}
 .tz-q .frac,.rev .dz-det .frac{font-size:1em}
 .tz-q .frac .num,.tz-q .frac .den,.rev .dz-det .frac .num,.rev .dz-det .frac .den{font-size:1em}
+/* ===== Двухячеечный ввод дроби (числитель / знаменатель) ===== */
+.frac-input{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;margin:6px 8px;width:140px}
+.frac-input input{width:100%;text-align:center;font:inherit;font-weight:600;padding:8px 6px;border:1.5px solid var(--line-strong,#d5ccba);border-radius:8px;background:var(--paper-2,#fdfbf5);color:var(--ink,#1c2633)}
+.frac-input input:focus{outline:none;border-color:var(--blue,#2c63c8);box-shadow:0 0 0 3px rgba(44,99,200,.12)}
+.frac-input .num-wrap{padding:0 0 2px}
+.frac-input .den-wrap{padding:2px 0 0;border-top:2px solid var(--ink,#1c2633)}
+.frac-input .den-wrap input{border-top:none;border-top-left-radius:0;border-top-right-radius:0}
+.frac-input .num-wrap input{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.frac-label{display:inline-block;margin-left:6px;font-size:13px;color:var(--mute,#5d6b7a);vertical-align:middle}
 /* Смешанное число: целая часть + дробь */
 .mixed{display:inline-flex;align-items:center;vertical-align:middle}
 .mixed .whole{margin-right:4px;font-weight:600}
@@ -632,6 +641,12 @@ function saveCurrent(){
  if(taskType==="mc"){
   var sel=app.querySelector(".tz-opt.sel");
   val=sel?sel.getAttribute("data-v"):null;
+ }else if(taskType==="fracinput"){
+  /* двухячеечный ввод дроби: собираем числитель и знаменатель */
+  var inN=document.getElementById("tzin-num"),inD=document.getElementById("tzin-den");
+  var vn=inN?inN.value.trim():"",vd=inD?inD.value.trim():"";
+  if(vn===""&&vd==="")val=null;
+  else val={num:vn,den:vd};
  }else if(taskType==="table"){
   /* собираем все поля таблицы в массив */
   var inputs=app.querySelectorAll(".tz-table-in");
@@ -669,6 +684,14 @@ function renderRun(){
    if(task.type==="formula"&&task.rootButton){
     h+="<button class='btn sm tz-root-btn' type='button' onclick='var i=document.getElementById(\"tzin\");var p=i.selectionStart||i.value.length;i.value=i.value.substring(0,p)+\"√(\"+i.value.substring(p)+\")\";i.focus();var np=p+2;i.setSelectionRange(np,np);'>√</button>";
    }
+  }else if(task.type==="fracinput"){
+   /* двухячеечный ввод дроби: числитель и знаменатель */
+   var sn=(saved&&typeof saved==="object"&&saved.num!=null)?saved.num:"";
+   var sd=(saved&&typeof saved==="object"&&saved.den!=null)?saved.den:"";
+   h+="<div class='tz-answer'><div class='frac-input'>"+
+      "<div class='num-wrap'><input id='tzin-num' type='text' inputmode='text' autocomplete='off' value='"+sn+"' aria-label='Числитель' placeholder='числитель'></div>"+
+      "<div class='den-wrap'><input id='tzin-den' type='text' inputmode='text' autocomplete='off' value='"+sd+"' aria-label='Знаменатель' placeholder='знаменатель'></div>"+
+      "</div><span class='frac-label'>— запишите числитель и знаменатель отдельно</span></div>";
   }else if(task.type==="graph"){
    /* интерактивный график — SVG уже внутри task.q, обработчики повесим ниже */
   }else if(task.type==="veccheck"){
@@ -711,6 +734,18 @@ function renderRun(){
  if(inp){
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();(last&&fin?fin:np||fin).click()}});
   inp.focus();
+ }
+ /* для двухячеечного ввода дроби: Enter → далее, Tab/стрелка вниз → переход между ячейками */
+ var fnum=document.getElementById("tzin-num"),fden=document.getElementById("tzin-den");
+ if(fnum&&fden){
+  fnum.addEventListener("keydown",function(e){
+   if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();fden.focus();}
+  });
+  fden.addEventListener("keydown",function(e){
+   if(e.key==="Enter"){e.preventDefault();(last&&fin?fin:np||fin).click();}
+   if(e.key==="ArrowUp"){e.preventDefault();fnum.focus();}
+  });
+  fnum.focus();
  }
  /* для таблицы: Enter в последнем поле → далее, Tab-навигация естественная */
  var tinputs2=app.querySelectorAll(".tz-table-in");
@@ -997,6 +1032,27 @@ function finish(){
    else if(task.type==="graph")right=a!==null&&a.p1&&a.p2&&D.checkGraph&&D.checkGraph(a,task);
    else if(task.type==="veccheck")right=a==="__VECCHECK_OK__";
    else if(task.type==="roots")right=a!==null&&a!==""&&D.checkRoots(a,task);
+   else if(task.type==="fracinput"){
+    /* проверка дробного ответа: сравниваем числитель и знаменатель
+       с точностью до записи (a^2 == a², - == −, пробелы не важны) */
+    if(a&&typeof a==="object"&&a.num!=null&&a.den!=null){
+      var normF=function(s){return String(s||"").trim().replace(/\s+/g,"").replace(/−/g,"-").replace(/\*/g,"").toLowerCase();};
+      var un=normF(a.num),ud=normF(a.den);
+      var cn=normF(task.numAns),cd=normF(task.denAns);
+      /* также пробуем развернуть ^N в unicode-степени и наоборот */
+      var supMap={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+      var normF2=function(s){
+        s=normF(s);
+        /* ^N → unicode superscript */
+        s=s.replace(/\^(\d+)/g,function(m,d){return d.split("").map(function(c){return supMap[c]||c;}).join("");});
+        /* unicode superscript → ^N */
+        var inv={};for(var k in supMap)inv[supMap[k]]=k;
+        var s2=normF(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){return inv[c]||c;});
+        return s2.replace(/\^(\d+)/g,"$1");
+      };
+      right=(normF2(un)===normF2(cn)&&normF2(ud)===normF2(cd));
+    }
+   }
    else if(task.type==="table"){
     if(a&&Array.isArray(a)&&task.answers){
      var nOk=0;
@@ -1009,7 +1065,7 @@ function finish(){
    }
    else right=(a===task.c);
    if(right)got++;
-   var st=right?"<span class='st ok'>✓</span>":(a===null||a===""||(Array.isArray(a)&&a.length===0)?"<span class='st na'>—</span>":"<span class='st no'>✗</span>");
+   var st=right?"<span class='st ok'>✓</span>":(a===null||a===""||(Array.isArray(a)&&a.length===0)||(a&&typeof a==="object"&&!Array.isArray(a)&&!a.num&&!a.den)?"<span class='st na'>—</span>":"<span class='st no'>✗</span>");
    var myText;
    if(task.type==="table"){
     /* для таблицы показываем сколько значений верны */
@@ -1028,6 +1084,11 @@ function finish(){
     }
    } else if(task.type==="veccheck"){
     myText=a==="__VECCHECK_OK__"?"построение верное":(a==="__VECCHECK_FAIL__"?"построение неверное":"нет ответа");
+   } else if(task.type==="fracinput"){
+    /* показываем ответ ученика как вертикальную дробь */
+    if(a&&typeof a==="object"&&(a.num||a.den)){
+      myText="<span class='frac'><span class='num'>"+esc(a.num||"")+"</span><span class='den'>"+esc(a.den||"")+"</span></span>";
+    } else { myText="нет ответа"; }
    } else {
     myText=a===null||a===""?"нет ответа":(Array.isArray(a)?a.join(", "):a);
    }
@@ -1042,6 +1103,8 @@ function finish(){
     corrText=task.atext||task.sol||"";
    } else if(task.type==="graph"){
     corrText=task.atext||task.sol||"";
+   } else if(task.type==="fracinput"){
+    corrText=task.sol||"";
    } else {
     corrText=task.type==="num"?(task.a+(task.unit?" "+task.unit.replace(/<[^>]+>/g,""):"")):(task.type==="roots"?(task.sol||""):task.c);
    }
@@ -1060,6 +1123,9 @@ function finish(){
     /* для векторов: показываем текст задания без интерактивного поля */
     var qVecClean=task.q.replace(/<div class='tz-graph-wrap'[\s\S]*?<\/div>/gi,"").trim();
     review+="<div class='rev'><p>"+st+"<b>Задание "+(g+1)+"</b></p><p>"+qVecClean+"</p><p class='ans'>Твой ответ: <b>"+esc(myText)+"</b>"+(right?"":" · Верно: <b>правильное построение (см. чертёж ниже)</b>")+"</p>"+(task.detailed?"<div class='dz-det'>"+task.detailed+"</div>":"")+"</div>";
+   } else if(task.type==="fracinput"){
+    /* для дроби: myText и corrText — уже HTML (вертикальные дроби), не экранируем */
+    review+="<div class='rev'><p>"+st+"<b>Задание "+(g+1)+"</b></p><p>"+task.q+"</p><p class='ans'>Твой ответ: <b>"+myText+"</b>"+(right?"":" · Верно: <b>"+corrText+"</b>")+"</p>"+(task.detailed?"<div class='dz-det'>"+task.detailed+"</div>":"")+"</div>";
    } else {
     review+="<div class='rev'><p>"+st+"<b>Задание "+(g+1)+"</b></p><p>"+task.q+"</p><p class='ans'>Твой ответ: <b>"+esc(myText)+"</b>"+(right?"":" · Верно: <b>"+esc(corrText)+"</b>")+(task.type==="num"&&task.hint?" · <span style='color:var(--mute)'>"+task.hint.replace(/<[^>]+>/g,"")+"</span>":"")+"</p>"+(task.detailed?"<div class='dz-det'>"+task.detailed+"</div>":"")+"</div>";
    }

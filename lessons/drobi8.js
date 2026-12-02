@@ -117,6 +117,15 @@ function mkDec(opts){
   return {type:"dec",q:opts.q,a:opts.a,sol:opts.sol,unit:opts.unit||"",
     hint:opts.hint||"",detailed:opts.detailed||""};
 }
+/* Задание с дробным ответом: ученик вводит числитель и знаменатель
+   в две отдельные ячейки. opts.numAns / opts.denAns — строки-ответы
+   (plain text, без HTML) для автопроверки. opts.sol — HTML для разбора. */
+function mkFracInput(opts){
+  return {type:"fracinput",q:opts.q,
+    numAns:opts.numAns||"",denAns:opts.denAns||"",
+    sol:opts.sol||"",
+    hint:opts.hint||"",detailed:opts.detailed||""};
+}
 
 /* ============ SVG ХЕЛПЕРЫ (для иллюстрации) ============ */
 function svgCanvas(W,H,title){
@@ -181,9 +190,14 @@ function genD1(rng){
   det+=reduceDiagram(numStr,denStr,monoToStr(r.num),monoToStr(r.den),commonStr);
   var solText=monoFracReduced(r.num,r.den);
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  /* числовой ответ для автопроверки — значение при x=2,y=3 (условно) */
-  /* используем текстовый ответ: положим a=2, b=3 — дробь = числу */
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  if(monoIsOne(r.den)){
+    return mkDec({q:q,a:0,sol:solText,unit:"",
+      hint:"НОД коэффициентов и общие переменные в минимальных степенях",
+      detailed:det});
+  }
+  return mkFracInput({q:q,
+    numAns:monoToText(r.num),denAns:monoToText(r.den),
+    sol:solText,
     hint:"НОД коэффициентов и общие переменные в минимальных степенях",
     detailed:det});
 }
@@ -246,7 +260,14 @@ function genD3(rng){
   det+=reduceDiagram(numStr,denStr,monoToStr(r.num),monoToStr(r.den),commonStr);
   var solText=monoFracReduced(r.num,r.den);
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  if(monoIsOne(r.den)){
+    return mkDec({q:q,a:0,sol:solText,unit:"",
+      hint:"Разделите числитель и знаменатель на НОД и общие переменные",
+      detailed:det});
+  }
+  return mkFracInput({q:q,
+    numAns:monoToText(r.num),denAns:monoToText(r.den),
+    sol:solText,
     hint:"Разделите числитель и знаменатель на НОД и общие переменные",
     detailed:det});
 }
@@ -341,7 +362,14 @@ function genD6(rng){
   det+=step("Сокращаем",""+frac(monoToStr(pNum),monoToStr(pDen))+" = <b>"+monoFracReduced(r.num,r.den)+"</b>.");
   var solText=monoFracReduced(r.num,r.den);
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  if(monoIsOne(r.den)){
+    return mkDec({q:q,a:0,sol:solText,unit:"",
+      hint:"Перемножьте числители и знаменатели, затем сократите",
+      detailed:det});
+  }
+  return mkFracInput({q:q,
+    numAns:monoToText(r.num),denAns:monoToText(r.den),
+    sol:solText,
     hint:"Перемножьте числители и знаменатели, затем сократите",
     detailed:det});
 }
@@ -375,9 +403,19 @@ function genD7(rng){
   var numC=k*num2c/g, denC=den1c/g;
   var solFrac = (denC===1)?numC+"("+v1+"−"+v2+")"+"/"+v1:frac(numC+"("+v1+"−"+v2+")",denC+v1);
   var solText = (denC===1)?numC+"("+v1+"−"+v2+")":frac(numC+"("+v1+"−"+v2+")",denC+v1);
+  var numAnsText = numC+"("+v1+"-"+v2+")";
+  var denAnsText = (denC===1)?v1:(denC+v1);
   det+=step("Сокращаем","Сократим на ("+v1+"+"+v2+") и на "+g+": получаем <b>"+solText+"</b>.");
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  if(denC===1){
+    /* целый ответ (без знаменателя-переменной) — одна ячейка */
+    return mkDec({q:q,a:0,sol:solText,unit:"",
+      hint:"Разложите x²−y²=(x−y)(x+y), затем сократите общие множители",
+      detailed:det});
+  }
+  return mkFracInput({q:q,
+    numAns:numAnsText,denAns:denAnsText,
+    sol:solText,
     hint:"Разложите x²−y²=(x−y)(x+y), затем сократите общие множители",
     detailed:det});
 }
@@ -414,7 +452,14 @@ function genD8(rng){
   det+=step("Сокращаем",""+frac(monoToStr(pN),monoToStr(pD))+" = <b>"+monoFracReduced(r.num,r.den)+"</b>.");
   var solText=monoFracReduced(r.num,r.den);
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  if(monoIsOne(r.den)){
+    return mkDec({q:q,a:0,sol:solText,unit:"",
+      hint:"Перемножьте все числители и все знаменатели, затем сократите",
+      detailed:det});
+  }
+  return mkFracInput({q:q,
+    numAns:monoToText(r.num),denAns:monoToText(r.den),
+    sol:solText,
     hint:"Перемножьте все числители и все знаменатели, затем сократите",
     detailed:det});
 }
@@ -430,7 +475,7 @@ function genD9(rng){
   var p=ri(rng,2,5);
   var numStr=numC+v1, denStr=denC+v2;
   var resNumC=Math.pow(numC,p), resDenC=Math.pow(denC,p);
-  var q="<p>Возведите в степень "+frac(numStr,denStr)+"<sup>"+p+"</sup>. В ответе запишите дробь (числитель/знаменатель).</p>";
+  var q="<p>Возведите в степень "+frac(numStr,denStr)+"<sup>"+p+"</sup>. Ответ запишите в виде дроби: числитель и знаменатель — в отдельные ячейки.</p>";
   var qsvg=svgCanvas(640,100,"Дано");
   qsvg+="<text x='320' y='60' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"<tspan font-size='14' baseline-shift='super'>"+p+"</tspan></text>";
   qsvg+=svgEnd();
@@ -445,7 +490,12 @@ function genD9(rng){
   var solText=frac(numStr2,denStr2);
   det+=step("Результат",frac(numStr,denStr)+"<sup>"+p+"</sup> = <b>"+solText+"</b>.");
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+solText+"</span></p>";
-  return mkDec({q:q,a:0,sol:solText,unit:"",
+  /* plain text для ответа в ячейках */
+  var numAnsText=(resNumC===1?"":resNumC)+v1+(p===1?"":"^"+p);
+  var denAnsText=(resDenC===1?"":resDenC)+v2+(p===1?"":"^"+p);
+  return mkFracInput({q:q,
+    numAns:numAnsText,denAns:denAnsText,
+    sol:solText,
     hint:"(a/b)^n = a^n / b^n — возведите числитель и знаменатель в степень",
     detailed:det});
 }
