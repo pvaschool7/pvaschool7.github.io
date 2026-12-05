@@ -1345,6 +1345,26 @@ var TOPICS=[
   ]}
 ];
 
+/* ---- Единая «чистка» текста заданий: коэффициент 1 перед переменной, двойные знаки.
+       Тегов (в том числе SVG и скрытого блока для ИИ) не касается. ---- */
+function polishText(h){
+ if(typeof h!=="string")return h;
+ return h.split(/(<span class="ai-trap">[\s\S]*?<\/span>|<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(function(seg,i){
+  if(i%2===1)return seg;
+  return seg
+   /* « − -3», « + −3», « − −3» → « − 3» или « + 3» */
+   .replace(/(\s)([+−-])\s*([−-])(?=\s*[\d(a-zа-я])/g,function(m,sp,a,b){return sp+(a==="+"?"−":"+")+" "})
+   /* коэффициент 1 перед x или y: «1x» → «x» */
+   .replace(/(^|[^\d.,\wа-яА-Я\/])1([xy])(?![\wа-яА-Я])/g,"$1$2");
+ }).join("");
+}
+function polishTask(t){
+ if(!t||typeof t!=="object")return t;
+ ["q","hint","detailed","atext"].forEach(function(k){if(typeof t[k]==="string")t[k]=polishText(t[k])});
+ if(typeof t.sol==="string")t.sol=t.sol.replace(/\+-/g,"-");
+ return t;
+}
+
 /* ---- Сборка варианта: тема + номер (1..число вариантов темы) → фиксированный набор ---- */
 function buildVariant(topicId,variant){
  var topic=null,i;
@@ -1355,7 +1375,7 @@ function buildVariant(topicId,variant){
  var rng=mulberry32((TOPICS.indexOf(topic)+1)*7919+variant*104729+11);
  var blocks=[];
  topic.blocks.forEach(function(b){
-  blocks.push({name:b.name,tasks:b.gen(rng, variant)});
+  blocks.push({name:b.name,tasks:b.gen(rng, variant).map(polishTask)});
  });
  return {topicId:topic.id,subject:topic.subject,grade:topic.grade,title:topic.title,
          dz:!!topic.dz,level:topic.level||"",sample:topic.sample||"",

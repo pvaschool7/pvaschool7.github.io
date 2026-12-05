@@ -117,7 +117,7 @@ function genType2(rng){
   det += step("Решение", "Пусть первоначальная цена — x рублей.<br/>"+
     p+"% от x = "+fmt(value)+".<br/>"+
     "0,"+(p<10?"0":"")+p+" · x = "+fmt(value)+".<br/>"+
-    "x = "+fmt(value)+" ÷ "+(p/100)+" = "+fmt(value)+" · 100 / "+p+" = <b>"+fmt(X)+"</b> (р).");
+    "x = "+fmt(value)+" ÷ "+String(p/100).replace(".",",")+" = "+fmt(value)+" · "+frac(100,p)+" = <b>"+fmt(X)+"</b> (р).");
   det += "<p><b>Ответ:</b> <span class='dz-code'>"+fmt(X)+" р</span></p>";
   return mkDec({q:qText, a:X, sol:fmt(X)+" р", hint:p+"% от числа = значение → число = значение × 100 ÷ p", detailed:det});
 }

@@ -32,7 +32,7 @@ function rt(n, expr){
   return n===2?"√"+e:(SUP_MAP[String(n)]||n)+"√"+e;
 }
 
-var NOTE=" <span style='color:var(--mute);font-size:14px'>(введите ответ: используйте кнопку √ для корня, например 2√(7) или ⁸√(a^5))</span>";
+var NOTE=" <span data-nomath style='color:var(--mute);font-size:14px'>(введите ответ: используйте кнопку √ для корня, например 2√(7) или ⁸√(a^5))</span>";
 
 /* Создание задачи типа formula с кнопкой корня */
 function mkF(opts){
@@ -285,15 +285,15 @@ function genType3(rng){
 
 /* ===== ТИП 4: Деление корней разных степеней ³√100 : √10 ===== */
 function genType4(rng){
-  /* ³√100 / √10 = ⁶√(10⁶) / ⁶√(10³) = ⁶√(10³) = √10 */
-  var ansText="√(10)";
-  var ansHtml=sqrt("10");
-  var fn=makeConstFn(Math.sqrt(10));
+  /* ³√100 : √10 = ⁶√(10⁴) : ⁶√(10³) = ⁶√10 */
+  var ansText="⁶√(10)";
+  var ansHtml=nthroot(6,"10");
+  var fn=makeConstFn(Math.pow(10,1/6));
   var qText="Выполните деление: "+nthroot(3,"100")+" : "+sqrt("10")+"."+NOTE;
   var det="";
   det+=step("Приведём к общему показателю","НОК(3, 2) = 6.");
-  det+=step("Преобразуем",nthroot(3,"100")+" = "+nthroot(3,"10²")+" = "+nthroot(6,"10⁶")+". "+sqrt("10")+" = "+nthroot(6,"10³")+".");
-  det+=step("Разделим",nthroot(6,"10⁶")+":"+nthroot(6,"10³")+" = "+nthroot(6,"10³")+" = "+sqrt("10")+".");
+  det+=step("Преобразуем",nthroot(3,"100")+" = "+nthroot(3,"10²")+" = "+nthroot(6,"10⁴")+". "+sqrt("10")+" = "+nthroot(6,"10³")+".");
+  det+=step("Разделим",nthroot(6,"10⁴")+" : "+nthroot(6,"10³")+" = "+nthroot(6,"10⁴ : 10³")+" = "+ansHtml+".");
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+ansHtml+"</span></p>";
   return mkF({q:qText,fn:fn,sol:ansText,hint:"Привести к общему показателю",detailed:det});
 }
@@ -352,8 +352,8 @@ function genType8(rng){
   var qText="Упростите выражение: "+sqrt("x · "+sqrt("x · "+sqrt("x")))+"."+NOTE;
   var det="";
   det+=step("Изнутри",sqrt("x")+" = x^(1/2).");
-  det+=step("Следующий",sqrt("x · x^(1/2)")+" = sqrt(x^(3/2)) = x^(3/4).");
-  det+=step("Внешний",sqrt("x · x^(3/4)")+" = sqrt(x^(7/4)) = x^(7/8) = "+ansHtml+".");
+  det+=step("Следующий",sqrt("x · x^(1/2)")+" = "+sqrt("x^(3/2)")+" = x^(3/4).");
+  det+=step("Внешний",sqrt("x · x^(3/4)")+" = "+sqrt("x^(7/4)")+" = x^(7/8) = "+ansHtml+".");
   det+="<p><b>Ответ:</b> <span class='dz-code'>"+ansHtml+"</span></p>";
   return mkF({q:qText,fn:fn,sol:ansText,hint:"Раскручивай изнутри наружу",detailed:det});
 }

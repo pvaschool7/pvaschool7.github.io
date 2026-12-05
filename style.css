@@ -551,3 +551,70 @@ footer.foot::before{
 .search-drop mark{background:#ffe28a;color:#1c2633;padding:0 1px;border-radius:2px}
 .search-drop .search-empty{padding:10px 12px;font-size:13.5px;color:var(--mute)}
 @media(max-width:900px){.search-drop{max-height:50vh}}
+
+/* =====================================================================
+   МАТЕМАТИЧЕСКАЯ ТИПОГРАФИКА — единая для всех страниц сайта
+   степени, индексы, дроби, корни, смешанные числа, надпись задания
+   ===================================================================== */
+sup,sub{font-size:.7em;line-height:0;position:relative;vertical-align:baseline;font-variant-numeric:lining-nums}
+sup{top:-.52em}
+sub{top:.28em}
+sup sup,sub sup{font-size:.78em}
+.mv{white-space:nowrap}                      /* неразрывная формула: не рвётся на конце строки */
+.mv-i{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-style:italic}
+
+/* --- дробь --- */
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.22;white-space:nowrap}
+.frac>.num,.frac>.den{display:block;padding:0 .28em}
+.frac>.num{padding-bottom:.07em}
+.frac>.den{padding-top:.07em;border-top:max(1px,.07em) solid currentColor}
+sup .frac,sub .frac{font-size:.82em;vertical-align:middle}
+.frac .frac{font-size:.86em}
+/* смешанное число */
+.mixed{display:inline-flex;align-items:center;vertical-align:-.1em;white-space:nowrap}
+.mixed>.whole{margin-right:.12em;font-weight:inherit}
+
+/* --- корень (квадратный и n-й степени) ---
+   знак радикала рисуется маской и тянется по высоте подкоренного выражения,
+   поэтому «крышка» всегда сливается со знаком, даже если под корнем дробь */
+.sqrt,.nthroot{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;line-height:1.25;margin:0 .06em}
+.sqrt>.rad,.nthroot>.rad{
+  flex:none;width:.9em;margin-right:-.02em;overflow:hidden;white-space:nowrap;text-indent:-100em;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><g fill='none' stroke='black' stroke-linejoin='miter'><path d='M2 60 L15 53' stroke-width='1.3' vector-effect='non-scaling-stroke'/><path d='M15 53 L35 99' stroke-width='2.5' vector-effect='non-scaling-stroke'/><path d='M35 99 L100 1' stroke-width='1.3' vector-effect='non-scaling-stroke'/></g></svg>") no-repeat 0 0/100% 100%;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><g fill='none' stroke='black' stroke-linejoin='miter'><path d='M2 60 L15 53' stroke-width='1.3' vector-effect='non-scaling-stroke'/><path d='M15 53 L35 99' stroke-width='2.5' vector-effect='non-scaling-stroke'/><path d='M35 99 L100 1' stroke-width='1.3' vector-effect='non-scaling-stroke'/></g></svg>") no-repeat 0 0/100% 100%;
+}
+.sqrt>.radicand,.nthroot>.radicand{display:inline-block;border-top:max(1px,.07em) solid currentColor;padding:.12em .16em 0 .1em;margin-left:-.01em}
+.sqrt>.radicand .frac,.nthroot>.radicand .frac{margin:0 .05em}
+.nthroot{padding-left:.1em}
+.nthroot>.degree{align-self:flex-start;font-size:.62em;font-weight:600;line-height:1;margin:.1em -.34em 0 0;position:relative;z-index:1}
+/* вложенные корни чуть меньше, чтобы не росли лесенкой */
+.radicand .sqrt,.radicand .nthroot{font-size:.94em}
+/* запасной вариант: если браузер не умеет маски — обычный знак √ */
+@supports not ((mask-image:url(x)) or (-webkit-mask-image:url(x))){
+  .sqrt>.rad,.nthroot>.rad{width:auto;text-indent:0;font-size:1.25em;line-height:1;background:none;overflow:visible}
+}
+
+/* --- единая надпись задания: «Задание 1», «Задача 2», «Вопрос 3» --- */
+.task-label{
+  display:inline-flex;align-items:center;gap:.4em;
+  font:600 13px/1 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+  color:var(--blue-strong);background:var(--blue-soft);
+  border:1.5px solid color-mix(in srgb,var(--blue) 38%,transparent);
+  border-radius:99px;padding:6px 13px 5px;margin:0 10px 6px 0;vertical-align:middle;
+}
+.task-label.sm{font-size:12px;padding:5px 11px 4px}
+.task-label.ok{color:var(--green);background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+h2 .task-label,h3 .task-label{font-size:13px;position:relative;top:-.18em}
+
+/* --- защита от горизонтальной прокрутки на телефонах --- */
+.col,.col>main,.lwrap,.lsec,.kb,.slide,.dz-block,.step{min-width:0}
+.col>.lwrap,.col>main{width:100%;box-sizing:border-box}   /* auto-поля во flex-колонке иначе сжимают блок до ширины содержимого */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;max-width:100%}
+.tbl-scroll>table{margin:0}
+.svg-center svg,.step svg{max-width:100%;height:auto}
+@media(max-width:700px){
+  .task-label{font-size:12px;padding:5px 11px 4px}
+  .frac>.num,.frac>.den{padding:0 .22em}
+}

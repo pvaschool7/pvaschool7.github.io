@@ -38,15 +38,15 @@
 .lsec h3{font-size:20px;margin:1.2em 0 .4em}
 .lsec p{margin:.5em 0;line-height:1.65}
 .lsec .note{border-left:4px solid var(--blue);padding:8px 16px;margin:14px 0;background:var(--paper);border-radius:0 8px 8px 0}
-.lsec .formula{display:inline-block;background:var(--paper);border:1.5px solid var(--blue);border-radius:8px;padding:4px 14px;font-size:20px;font-weight:600;margin:8px 0}
-.lsec .formula sup{font-size:.65em}
-.tk-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.lsec .formula{display:block;width:fit-content;max-width:100%;overflow-x:auto;background:var(--paper);border:1.5px solid var(--blue);border-radius:8px;padding:6px 16px;font:600 20px/1.6 "Golos Text",system-ui,sans-serif;font-style:normal;color:var(--ink);transform:none;box-shadow:none;margin:10px 0}
+.tk-table{width:100%;min-width:640px;border-collapse:collapse;margin:14px 0;font-size:14.5px}
 .tk-table th,.tk-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .tk-table th{background:var(--paper);font-weight:600}
 .tk-table td.tk-stage{font-weight:600;color:var(--blue);white-space:nowrap}
 .tk-table td.tk-time{text-align:center;white-space:nowrap}
-.triples-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
-.triples-table th,.triples-table td{border:1.5px solid var(--line);padding:8px 14px;text-align:center}
+.triples-table{width:100%;min-width:460px;border-collapse:collapse;margin:14px 0;font-size:17px}
+.triples-table th,.triples-table td{border:1.5px solid var(--line);padding:8px 14px;text-align:center;white-space:nowrap}
+.tbl-cap{margin:18px 0 4px;font-weight:600;font-size:16px;color:var(--mute)}
 .triples-table th{background:var(--paper);font-weight:600}
 .triples-table .prim{color:var(--green);font-weight:600}
 .svg-center{text-align:center;margin:16px 0}
@@ -63,7 +63,7 @@
 .calc-out.triple{background:linear-gradient(150deg,#fff8e6,#ffe9b3);border:1.5px solid var(--yellow)}
 @media(prefers-color-scheme:dark){.calc-out.ok{background:linear-gradient(150deg,#122b1e,#173828)}.calc-out.err{background:linear-gradient(150deg,#2b1212,#381717)}.calc-out.triple{background:linear-gradient(150deg,#2b2410,#383012)}}
 .quiz-q{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
-.quiz-q .qq{font-weight:600;font-size:17px;margin-bottom:10px}
+.quiz-q .qq{font-weight:600;font-size:17px;line-height:1.5;margin-bottom:10px}
 .quiz-opts{display:grid;gap:8px}
 .quiz-opt{text-align:left;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);font:600 16px "Golos Text",sans-serif;color:var(--ink);cursor:pointer;transition:.12s}
 .quiz-opt:hover{border-color:var(--blue)}
@@ -74,9 +74,13 @@
 .quiz-fb.show{display:block}
 .quiz-fb.ok{background:rgba(76,175,80,.15);color:var(--green)}
 .quiz-fb.no{background:rgba(231,76,60,.15);color:var(--red)}
+.quiz-score.good{background:linear-gradient(150deg,#eefaf0,#dcf5e3);border:1.5px solid var(--green)}
+.quiz-score.bad{background:linear-gradient(150deg,#fef0f0,#fde0e0);border:1.5px solid var(--red)}
+@media(prefers-color-scheme:dark){.quiz-score.good{background:linear-gradient(150deg,#122b1e,#173828)}.quiz-score.bad{background:linear-gradient(150deg,#2b1212,#381717)}}
 .quiz-score{margin-top:16px;padding:14px 18px;border-radius:10px;font-size:18px;font-weight:600;text-align:center}
 .prob{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
-.prob .pq{font-weight:600;font-size:17px;margin-bottom:8px}
+.prob .pq{font-weight:600;font-size:17px;line-height:1.5;margin-bottom:8px}
+.hw-item{margin:.9em 0;line-height:1.65}
 .prob details{margin-top:10px}
 .prob summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}
 .prob details[open] summary{color:var(--green)}
@@ -88,7 +92,7 @@
 .collapse-toggle:hover{background:var(--blue);color:var(--on-accent)}
 .collapse-body{display:none;margin-top:14px}
 .collapse-body.open{display:block}
-@media(max-width:700px){.lsec{padding:20px 16px}.tk-table{font-size:13px}.tk-table th,.tk-table td{padding:6px 8px}.calc-row input{width:70px}}
+@media(max-width:700px){.lwrap{padding:0 14px}.lsec{padding:18px 14px;box-shadow:3px 4px 0 var(--line)}.lsec .formula{font-size:17px;padding:5px 12px}.quiz-q,.prob,.calc-box{padding:14px 14px}.quiz-opt{font-size:15px;padding:10px 12px}.calc-row{gap:10px}.dl-btn{font-size:15px;padding:11px 16px}.lhero{padding:22px 0 28px}.tk-table{font-size:13px}.tk-table th,.tk-table td{padding:6px 8px}.calc-row input{width:70px}}
 </style>
 </head>
 <body>
@@ -125,7 +129,7 @@
 <h3>Методики и ресурсы</h3>
 <p>Проблемный метод, эвристическая беседа и визуализация, метод учебного эксперимента, парная работа и взаимопроверка, формирующее оценивание (викторина, лист самооценки). Ресурсы: страница урока (ЦОР), презентация, проектор или интерактивная панель, устройства учащихся, тетради, линейка, раздаточный лист.</p>
 <h3>Этапы урока</h3>
-<table class="tk-table">
+<div class="tbl-scroll"><table class="tk-table">
 <tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учащихся</th><th>ЦОР и слайды</th><th>УУД и контроль</th></tr>
 <tr><td class="tk-stage">1. Организационный</td><td class="tk-time">1 мин</td><td>Приветствие, настрой, объявление плана</td><td>Готовятся к уроку</td><td>Слайды 1–2</td><td>Л: самоорганизация</td></tr>
 <tr><td class="tk-stage">2. Мотивация и постановка проблемы</td><td class="tk-time">3 мин</td><td>Рассказ о египетском треугольнике (верёвка с узлами 3, 4, 5), пирамиде Хефрена; вопрос: «Всегда ли гипотенуза — целое число? Как находить такие треугольники?»</td><td>Выдвигают гипотезы, формулируют цель урока</td><td>Слайды 3–4: египетский треугольник, чертёж сечения пирамиды</td><td>П: постановка проблемы; Р: целеполагание</td></tr>
@@ -135,7 +139,7 @@
 <tr><td class="tk-stage">6. Самостоятельная работа</td><td class="tk-time">8 мин</td><td>Выдаёт задание: викторина (7 вопросов) и 2 задачи (лестница; площадь треугольника 7–24–25)</td><td>Работают индивидуально на устройстве или листе, сверяют по раскрытым решениям</td><td>Слайды 9–10 (образец: лестница), слайд 12; викторина «Проверь себя», раздел «Задачи»</td><td>Р: самоконтроль; оценивание по критериям</td></tr>
 <tr><td class="tk-stage">7. Рефлексия и итоги</td><td class="tk-time">2 мин</td><td>Обсуждает итоги эксперимента, собирает число верных ответов викторины для статистики класса</td><td>Называют главное; заполняют лист самооценки</td><td>Слайд 13; таблица результатов</td><td>Р: самооценка</td></tr>
 <tr><td class="tk-stage">8. Домашнее задание</td><td class="tk-time">2 мин</td><td>Объясняет задание (раздел «Домашнее задание»), базовый и повышенный уровни</td><td>Записывают</td><td>Слайд 13; раздел «Домашнее задание»</td><td>Р: планирование</td></tr>
-</table>
+</table></div>
 <div style="margin-top:16px">
 <a class="dl-btn" href="../materials/tehnologicheskaya-karta-pifagorovy-treugolniki.docx" download>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -171,9 +175,9 @@
 <!-- Прямой угол в вершине C -->
 <path d="M 100 240 L 110 240 L 110 250" fill="none" stroke="var(--ink)" stroke-width="2"/>
 <!-- Подписи сторон -->
-<text x="140" y="244" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600">a</text>
+<text x="146" y="243" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600">a</text>
 <text x="90" y="224" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600">b</text>
-<text x="135" y="232" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" transform="rotate(37 135 232)">c</text>
+<text x="154" y="212" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600">c</text>
 <!-- Подписи вершин -->
 <text x="93" y="265" font-size="13" fill="var(--mute)" text-anchor="middle">C</text>
 <text x="188" y="265" font-size="13" fill="var(--mute)" text-anchor="middle">B</text>
@@ -188,7 +192,7 @@
 <h3>Пифагоровы треугольники и тройки</h3>
 <p><b>Пифагоров треугольник</b> — это прямоугольный треугольник, длины всех трёх сторон которого выражаются целыми числами. Такие тройки чисел называются <b>пифагоровыми тройками</b>.</p>
 <p>Тройка (a, b, c) называется пифагоровой, если выполняется равенство a² + b² = c².</p>
-<table class="triples-table">
+<div class="tbl-scroll"><table class="triples-table">
 <tr><th>№</th><th>a</th><th>b</th><th>c</th><th>Проверка</th><th>Тип</th></tr>
 <tr><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td><td class="prim">примитивная</td></tr>
 <tr><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td><td class="prim">примитивная</td></tr>
@@ -196,7 +200,7 @@
 <tr><td>4</td><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td><td class="prim">примитивная</td></tr>
 <tr><td>5</td><td>6</td><td>8</td><td>10</td><td>36 + 64 = 100</td><td>кратная (3·2, 4·2, 5·2)</td></tr>
 <tr><td>6</td><td>9</td><td>12</td><td>15</td><td>81 + 144 = 225</td><td>кратная (3·3, 4·3, 5·3)</td></tr>
-</table>
+</table></div>
 <p><b>Примитивная тройка</b> — тройка, у которой наибольший общий делитель всех трёх чисел равен 1 (например, (3, 4, 5)). Остальные тройки получаются умножением примитивной на натуральное число.</p>
 <div class="note"><b>Египетский треугольник</b> — треугольник со сторонами 3, 4, 5. По распространённой версии, древние египтяне использовали его для построения прямых углов при разметке полей: верёвка с узлами на расстояниях 3, 4 и 5 единиц натягивалась в треугольник, и угол между сторонами 3 и 4 оказывался прямым.</div>
 
@@ -229,21 +233,20 @@
 
 <h4>Коэффициент подобия и радиус вписанной окружности</h4>
 <p>У прямоугольного треугольника есть изящная формула радиуса вписанной окружности:</p>
-<div class="formula">r = (a + b − c) / 2</div>
-<p>где a и b — катеты, c — гипотенуза. Выводится она просто: площадь прямоугольного треугольника S = ab/2, с другой стороны S = r·p, где p = (a + b + c)/2 — полупериметр. Приравнивая, получаем r = ab/(a + b + c) = (a + b − c)/2 (последний переход — домножение на сопряжённое). Для египетского треугольника (3, 4, 5): r = (3 + 4 − 5)/2 = 1.</p>
+<div class="formula">r = <span class="frac"><span class="num">a + b − c</span><span class="den">2</span></span></div>
+<p>где a и b — катеты, c — гипотенуза. Выводится она просто: площадь прямоугольного треугольника S = <span class="frac"><span class="num">ab</span><span class="den">2</span></span>, с другой стороны S = r·p, где p = <span class="frac"><span class="num">a + b + c</span><span class="den">2</span></span> — полупериметр. Приравнивая, получаем r = <span class="frac"><span class="num">ab</span><span class="den">a + b + c</span></span> = <span class="frac"><span class="num">a + b − c</span><span class="den">2</span></span> (последний переход — домножение на сопряжённое). Для египетского треугольника (3, 4, 5): r = <span class="frac"><span class="num">3 + 4 − 5</span><span class="den">2</span></span> = 1.</p>
 <p>Теперь возьмём <b>кратную</b> тройку (3k, 4k, 5k), полученную умножением египетского на коэффициент k. Её радиус вписанной окружности:</p>
-<div class="formula">r = (3k + 4k − 5k) / 2 = 2k / 2 = k</div>
+<div class="formula">r = <span class="frac"><span class="num">3k + 4k − 5k</span><span class="den">2</span></span> = <span class="frac"><span class="num">2k</span><span class="den">2</span></span> = k</div>
 <p>Получается замечательный факт: <b>коэффициент подобия k кратной тройки в точности равен радиусу вписанной окружности</b>. Для египетского треугольника k = 1 и r = 1; для (6, 8, 10) k = 2 и r = 2; для (9, 12, 15) k = 3 и r = 3 — и так далее. По радиусу вписанной окружности сразу виден «масштаб» треугольника.</p>
-<table class="triples-table">
-<caption style="caption-side:top;text-align:left;font-size:15px;color:var(--mute);margin-bottom:6px">Радиус вписанной окружности для кратных египетскому треугольников</caption>
-<tr><th>Тройка (a, b, c)</th><th>k — коэффициент</th><th>r = (a + b − c)/2</th><th>Равенство k = r</th></tr>
-<tr><td>(3, 4, 5)</td><td>1</td><td>(3 + 4 − 5)/2 = 1</td><td class="prim">k = r = 1</td></tr>
-<tr><td>(6, 8, 10)</td><td>2</td><td>(6 + 8 − 10)/2 = 2</td><td class="prim">k = r = 2</td></tr>
-<tr><td>(9, 12, 15)</td><td>3</td><td>(9 + 12 − 15)/2 = 3</td><td class="prim">k = r = 3</td></tr>
-<tr><td>(12, 16, 20)</td><td>4</td><td>(12 + 16 − 20)/2 = 4</td><td class="prim">k = r = 4</td></tr>
-<tr><td>(15, 20, 25)</td><td>5</td><td>(15 + 20 − 25)/2 = 5</td><td class="prim">k = r = 5</td></tr>
-</table>
-<div class="note"><b>Обобщение через формулу Евклида.</b> Для любой пифагоровой тройки, заданной формулой Евклида a = m²−n², b = 2mn, c = m²+n², радиус вписанной окружности равен r = n(m − n). Это легко проверить: r = (a + b − c)/2 = (m²−n² + 2mn − m²−n²)/2 = (2mn − 2n²)/2 = n(m − n). Для египетского (m=2, n=1) это даёт r = 1·(2−1) = 1.</div>
+<p class="tbl-cap">Радиус вписанной окружности для кратных египетскому треугольников</p><div class="tbl-scroll"><table class="triples-table">
+<tr><th>Тройка (a, b, c)</th><th>k — коэффициент</th><th>r = <span class="frac"><span class="num">a + b − c</span><span class="den">2</span></span></th><th>Равенство k = r</th></tr>
+<tr><td>(3, 4, 5)</td><td>1</td><td><span class="frac"><span class="num">3 + 4 − 5</span><span class="den">2</span></span> = 1</td><td class="prim">k = r = 1</td></tr>
+<tr><td>(6, 8, 10)</td><td>2</td><td><span class="frac"><span class="num">6 + 8 − 10</span><span class="den">2</span></span> = 2</td><td class="prim">k = r = 2</td></tr>
+<tr><td>(9, 12, 15)</td><td>3</td><td><span class="frac"><span class="num">9 + 12 − 15</span><span class="den">2</span></span> = 3</td><td class="prim">k = r = 3</td></tr>
+<tr><td>(12, 16, 20)</td><td>4</td><td><span class="frac"><span class="num">12 + 16 − 20</span><span class="den">2</span></span> = 4</td><td class="prim">k = r = 4</td></tr>
+<tr><td>(15, 20, 25)</td><td>5</td><td><span class="frac"><span class="num">15 + 20 − 25</span><span class="den">2</span></span> = 5</td><td class="prim">k = r = 5</td></tr>
+</table></div>
+<div class="note"><b>Обобщение через формулу Евклида.</b> Для любой пифагоровой тройки, заданной формулой Евклида a = m² − n², b = 2mn, c = m² + n², радиус вписанной окружности равен r = n(m − n). Это легко проверить: r = <span class="frac"><span class="num">a + b − c</span><span class="den">2</span></span> = <span class="frac"><span class="num">m² − n² + 2mn − (m² + n²)</span><span class="den">2</span></span> = <span class="frac"><span class="num">2mn − 2n²</span><span class="den">2</span></span> = n(m − n). Для египетского (m=2, n=1) это даёт r = 1·(2−1) = 1.</div>
 
 
 <h4>Как получить все пифагоровы тройки: формула Евклида</h4>
@@ -252,9 +255,8 @@
 <p>всегда является пифагоровой. Проверим это, подставив в равенство a² + b² = c²:</p>
 <p>a² + b² = (m² − n²)² + (2mn)² = (m⁴ − 2m²n² + n⁴) + 4m²n² = m⁴ + 2m²n² + n⁴ = (m² + n²)² = c². ∎</p>
 <p>Например, при m = 2, n = 1 получаем a = 4 − 1 = 3, b = 2·2·1 = 4, c = 4 + 1 = 5 — знакомая тройка (3, 4, 5). При m = 3, n = 2: a = 9 − 4 = 5, b = 2·3·2 = 12, c = 9 + 4 = 13 — тройка (5, 12, 13).</p>
-<table class="triples-table">
-<caption style="caption-side:top;text-align:left;font-size:15px;color:var(--mute);margin-bottom:6px">Примитивные тройки, полученные по формуле Евклида при разных m и n</caption>
-<tr><th>m</th><th>n</th><th>a = m²−n²</th><th>b = 2mn</th><th>c = m²+n²</th><th>Проверка a² + b² = c²</th></tr>
+<p class="tbl-cap">Примитивные тройки, полученные по формуле Евклида при разных m и n</p><div class="tbl-scroll"><table class="triples-table">
+<tr><th>m</th><th>n</th><th>a = m² − n²</th><th>b = 2mn</th><th>c = m² + n²</th><th>Проверка a² + b² = c²</th></tr>
 <tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td></tr>
 <tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td></tr>
 <tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td>225 + 64 = 289</td></tr>
@@ -263,7 +265,7 @@
 <tr><td>5</td><td>4</td><td>9</td><td>40</td><td>41</td><td>81 + 1600 = 1681</td></tr>
 <tr><td>6</td><td>1</td><td>35</td><td>12</td><td>37</td><td>1225 + 144 = 1369</td></tr>
 <tr><td>6</td><td>5</td><td>11</td><td>60</td><td>61</td><td>121 + 3600 = 3721</td></tr>
-</table>
+</table></div>
 <p>Если m и n взаимно просты и ровно одно из них чётно (а другое нечётно), то полученная тройка будет <b>примитивной</b> — её нельзя получить умножением другой тройки на число. Умножая все три числа примитивной тройки на одно и то же натуральное число k, получаем новые (кратные) тройки: например, из (3, 4, 5) при k = 2 получаем (6, 8, 10), при k = 3 — (9, 12, 15).</p>
 <div class="note"><b>Свойства пифагоровых троек:</b><br>
 • в примитивной тройке ровно один катет чётный, а гипотенуза и другой катет нечётны (в формуле Евклида чётный катет — b = 2mn);<br>
@@ -285,7 +287,7 @@ var o=document.getElementById("st-out");o.style.display="block";
 o.innerHTML="Из "+K+" опытов целая гипотенуза выпала <b>"+hit+"</b> раз: относительная частота = <b>"+(hit/K).toFixed(4)+"</b>.<br>Всего пар (a, b): "+N*N+", из них с целой гипотенузой: "+tot+". Классическая вероятность = "+tot+"/"+(N*N)+" = <b>"+(tot/(N*N)).toFixed(4)+"</b>.<br>Чем больше опытов, тем ближе частота к вероятности (закон больших чисел). Попробуй увеличить N: вероятность убывает — тройки встречаются всё реже."}
 </script>
 <p><b>Статистика класса.</b> Соберите результаты викторины «Проверь себя» (число верных ответов у каждого ученика), найдите среднее, медиану, моду и размах, постройте столбчатую диаграмму. Сравните распределения до и после урока.</p>
-<p><b>Среднее</b> — сумма значений, делённая на их число: (x₁ + … + xₙ) / n. <b>Медиана</b> — значение в середине упорядоченного ряда (при чётном n — полусумма двух средних значений). <b>Мода</b> — значение, которое встречается чаще всех. <b>Размах</b> — разность наибольшего и наименьшего значений.</p>
+<p><b>Среднее</b> — сумма значений, делённая на их число: <span class="frac"><span class="num">x₁ + x₂ + … + xₙ</span><span class="den">n</span></span>. <b>Медиана</b> — значение в середине упорядоченного ряда (при чётном n — полусумма двух средних значений). <b>Мода</b> — значение, которое встречается чаще всех. <b>Размах</b> — разность наибольшего и наименьшего значений.</p>
 </section>
 
 <!-- ====== ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ====== -->
@@ -443,7 +445,7 @@ function renderQuiz(){
  var h="";
  quiz.forEach(function(item,i){
   h+="<div class='quiz-q' id='q"+i+"'>";
-  h+="<div class='qq'>"+(i+1)+". "+item.q+"</div>";
+  h+="<div class='qq'><span class='task-label sm'>Вопрос "+(i+1)+"</span> "+item.q+"</div>";
   h+="<div class='quiz-opts'>";
   item.opts.forEach(function(o,j){
    h+="<button class='quiz-opt' data-q='"+i+"' data-o='"+j+"' type='button'>"+o+"</button>";
@@ -485,8 +487,7 @@ function updateQuizScore(){
   var pct=Math.round(100*score/quiz.length);
   var mk=pct>=86?"5":pct>=76?"4":pct>=56?"3":"2";
   sc.style.display="block";
-  sc.className="quiz-score";
-  sc.style.background=pct>=76?"linear-gradient(150deg,#eefaf0,#dcf5e3)":"linear-gradient(150deg,#fef0f0,#fde0e0)";
+  sc.className="quiz-score "+(pct>=76?"good":"bad");
   sc.innerHTML="Результат: "+score+" из "+quiz.length+" ("+pct+"%) · отметка «"+mk+"»";
  }
 }
@@ -499,39 +500,39 @@ renderQuiz();
 <h2>Задачи для самостоятельного решения</h2>
 <p>Попробуй решить самостоятельно, затем открой решение для проверки.</p>
 <div class="prob">
-<div class="pq">1. Найдите гипотенузу прямоугольного треугольника с катетами 9 и 12.</div>
+<div class="pq"><span class="task-label sm">Задача 1</span> Найдите гипотенузу прямоугольного треугольника с катетами 9 и 12.</div>
 <details><summary>Показать решение</summary>
 <div class="sol">c² = 9² + 12² = 81 + 144 = 225<br>c = √225 = <b>15</b><br>Это пифагорова тройка (9, 12, 15), кратная тройке (3, 4, 5).</div>
 </details>
 </div>
 <div class="prob">
-<div class="pq">2. Катет прямоугольного треугольника равен 15, гипотенуза — 17. Найдите второй катет.</div>
+<div class="pq"><span class="task-label sm">Задача 2</span> Катет прямоугольного треугольника равен 15, гипотенуза — 17. Найдите второй катет.</div>
 <details><summary>Показать решение</summary>
 <div class="sol">b² = c² − a² = 17² − 15² = 289 − 225 = 64<br>b = √64 = <b>8</b><br>Получили примитивную пифагорову тройку (8, 15, 17).</div>
 </details>
 </div>
 <div class="prob">
-<div class="pq">3. Является ли треугольник со сторонами 5, 12, 13 прямоугольным?</div>
+<div class="pq"><span class="task-label sm">Задача 3</span> Является ли треугольник со сторонами 5, 12, 13 прямоугольным?</div>
 <details><summary>Показать решение</summary>
 <div class="sol">Проверяем: 5² + 12² = 25 + 144 = 169 = 13².<br>По теореме, обратной теореме Пифагора, треугольник <b>прямоугольный</b>.<br>Это примитивная пифагорова тройка.</div>
 </details>
 </div>
 <div class="prob">
-<div class="pq">4. Лестница длиной 13 м приставлена к стене так, что её нижний конец находится на расстоянии 5 м от стены. На какой высоте находится верхний конец лестницы?</div>
+<div class="pq"><span class="task-label sm">Задача 4</span> Лестница длиной 13 м приставлена к стене так, что её нижний конец находится на расстоянии 5 м от стены. На какой высоте находится верхний конец лестницы?</div>
 <details><summary>Показать решение</summary>
 <div class="sol">Стена, земля и лестница образуют прямоугольный треугольник: стена и земля — катеты (a и b = 5), лестница — гипотенуза (c = 13).<br>a² = c² − b² = 13² − 5² = 169 − 25 = 144<br>a = √144 = <b>12 м</b><br>Верхний конец лестницы находится на высоте 12 м. Использована тройка (5, 12, 13).</div>
 </details>
 </div>
 <div class="prob">
-<div class="pq">5. Диагональ прямоугольника равна 10, одна сторона — 6. Найдите вторую сторону и площадь прямоугольника.</div>
+<div class="pq"><span class="task-label sm">Задача 5</span> Диагональ прямоугольника равна 10, одна сторона — 6. Найдите вторую сторону и площадь прямоугольника.</div>
 <details><summary>Показать решение</summary>
 <div class="sol">Диагональ делит прямоугольник на два прямоугольных треугольника.<br>b² = d² − a² = 10² − 6² = 100 − 36 = 64<br>b = √64 = <b>8</b><br>Площадь: S = a · b = 6 · 8 = <b>48</b><br>Использована пифагорова тройка (6, 8, 10).</div>
 </details>
 </div>
 <div class="prob">
-<div class="pq">6. Стороны треугольника равны 7, 24 и 25. Найдите площадь треугольника.</div>
+<div class="pq"><span class="task-label sm">Задача 6</span> Стороны треугольника равны 7, 24 и 25. Найдите площадь треугольника.</div>
 <details><summary>Показать решение</summary>
-<div class="sol">Проверяем: 7² + 24² = 49 + 576 = 625 = 25². Треугольник прямоугольный.<br>Катеты: 7 и 24. Площадь: S = (a · b) / 2 = (7 · 24) / 2 = <b>84</b>.</div>
+<div class="sol">Проверяем: 7² + 24² = 49 + 576 = 625 = 25². Треугольник прямоугольный.<br>Катеты: 7 и 24. Площадь: S = <span class="frac"><span class="num">a · b</span><span class="den">2</span></span> = <span class="frac"><span class="num">7 · 24</span><span class="den">2</span></span> = <b>84</b>.</div>
 </details>
 </div>
 </section>
@@ -539,11 +540,11 @@ renderQuiz();
 <!-- ====== ДОМАШНЕЕ ЗАДАНИЕ ====== -->
 <section class="lsec" id="homework">
 <h2>Домашнее задание</h2>
-<p>1. Выучить формулировку теоремы Пифагора и записать основные пифагоровы тройки: (3, 4, 5), (5, 12, 13), (8, 15, 17).</p>
-<p>2. Найдите гипотенузу прямоугольного треугольника с катетами: а) 10 и 24; б) 20 и 21.</p>
-<p>3. Катет прямоугольного треугольника равен 20, гипотенуза — 25. Найдите второй катет.</p>
-<p>4. Является ли треугольник со сторонами 12, 16, 20 прямоугольным? Если да, найдите его площадь.</p>
-<p>5. От пристани в перпендикулярных направлениях отплыли две лодки. Одна прошла на север 15 км, другая на восток — 20 км. Какое расстояние между лодками?</p>
+<p class="hw-item"><span class="task-label sm">Задание 1</span> Выучить формулировку теоремы Пифагора и записать основные пифагоровы тройки: (3, 4, 5), (5, 12, 13), (8, 15, 17).</p>
+<p class="hw-item"><span class="task-label sm">Задание 2</span> Найдите гипотенузу прямоугольного треугольника с катетами: а) 10 и 24; б) 20 и 21.</p>
+<p class="hw-item"><span class="task-label sm">Задание 3</span> Катет прямоугольного треугольника равен 20, гипотенуза — 25. Найдите второй катет.</p>
+<p class="hw-item"><span class="task-label sm">Задание 4</span> Является ли треугольник со сторонами 12, 16, 20 прямоугольным? Если да, найдите его площадь.</p>
+<p class="hw-item"><span class="task-label sm">Задание 5</span> От пристани в перпендикулярных направлениях отплыли две лодки. Одна прошла на север 15 км, другая на восток — 20 км. Какое расстояние между лодками?</p>
 <div style="margin-top:20px">
 <a class="dl-btn" href="../materials/tehnologicheskaya-karta-pifagorovy-treugolniki.docx" download>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -558,7 +559,7 @@ renderQuiz();
 </div>
 </footer>
 </main>
-<script src="../counter.js" defer></script>
+<script src="../mathfmt.js" defer></script><script src="../counter.js" defer></script>
 <script src="../search-index.js" defer></script>
 <script src="../search.js" defer></script>
 </div></div>
