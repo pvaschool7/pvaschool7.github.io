@@ -651,7 +651,7 @@ function genType7(rng){
   var sab=ab*30, sbc=bc*30;
   var det="";
   det+=step("Анализ","∠B = 90°, векторы BA и BC (или AB и BC) перпендикулярны.");
-  det+=step("Решение","|"+vec("s")+"| = √("+ab+"² + "+bc+"²) = √("+(ab*ab)+" + "+(bc*bc)+") = √"+(ab*ab+bc*bc)+(Number.isInteger(Math.sqrt(ab*ab+bc*bc))?" = ":" ≈ ")+"<b>"+fmt(ans2)+"</b>.");
+  det+=step("Решение","|"+vec("s")+"| = √("+ab+"² + "+bc+"²) = √("+(ab*ab)+" + "+(bc*bc)+") = <b>"+fmt(ans2)+"</b>.");
   det+="<div class='svg-center'>"+svgStatic([
     {x1:140,y1:380,x2:140+sab,y2:380,label:"AB"},
     {x1:140+sab,y1:380,x2:140+sab,y2:380-sbc,label:"BC",color:"#3aa758"},
