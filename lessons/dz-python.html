@@ -1,0 +1,395 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111916">
+<title>ДЗ · Python: обработка чисел · Плотников В. А.</title>
+<meta name="description" content="Домашнее задание по информатике для 10 класса: написание программы на Python для обработки четырёх чисел. Ответ отправляется учителю на Яндекс.Диск.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
+<style>
+/* ===== Каркас страницы ДЗ ===== */
+.lwrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
+.lhero{position:relative;color:#fff;padding:30px 0 36px;margin-bottom:26px;overflow:hidden;background-image:radial-gradient(1.5px 1.5px at 12% 25%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 65%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 88% 70%,rgba(255,215,110,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 80%,rgba(255,255,255,.4) 50%,transparent 51%),linear-gradient(160deg,#0c1830,#16264a 55%,#20365f)}
+.lhero .tag{background:var(--yellow);color:var(--ink);border:none}
+.back{display:inline-block;color:#ffd76e;text-decoration:none;font-weight:600;font-size:15px;margin-right:18px}
+.back:hover{text-decoration:underline}
+.lhero h1{color:#fff;font-size:clamp(30px,4.6vw,48px);margin:.4em 0 .25em}
+.lhero .lead{color:#c9d6ef;max-width:780px;font-size:17px;margin:.4em 0 0}
+.lgrid{display:flex;flex-direction:column;gap:0;width:100%;min-width:0;padding-bottom:30px}
+.lgrid>main{min-width:0}
+.lfoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 30px;color:var(--mute);font-size:14px;background:var(--card)}
+.lfoot a{color:var(--blue)}
+.dz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:5px 6px 0 var(--line);padding:26px clamp(20px,2.4vw,30px);margin:0 0 22px}
+.dz-card h2{font-size:24px;margin:0 0 12px;color:var(--ink)}
+.dz-card p{margin:.5em 0;line-height:1.6}
+.dz-card ul{margin:.5em 0 .5em 1.4em;padding:0}
+.dz-card li{margin:.3em 0;line-height:1.55}
+.dz-card code, .dz-code{font-family:ui-monospace,Consolas,"Courier New",monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.dz-example{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px;margin:14px 0;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:14.5px;color:var(--ink-soft)}
+.dz-note{background:color-mix(in srgb,var(--yellow) 22%,var(--card));border:1.5px solid var(--yellow-deep);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--ink)}
+.dz-note b{color:var(--ink)}
+.dz-form{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.dz-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.dz-row{grid-template-columns:1fr}}
+.dz-field{display:flex;flex-direction:column;gap:5px}
+.dz-field label{font-weight:600;font-size:14px;color:var(--ink)}
+.dz-field input, .dz-field textarea{font:inherit;padding:10px 14px;border:1.5px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.dz-field input:focus, .dz-field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,99,200,.12)}
+.dz-code-area{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:14.5px;line-height:1.55;min-height:360px;resize:vertical;white-space:pre;tab-size:4}
+.dz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;font:inherit;font-weight:600;font-size:15px;border:none;border-radius:10px;background:var(--blue);color:var(--on-accent);cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue-strong)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.dz-status{padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14.5px;line-height:1.5;display:none}
+.dz-status.show{display:block}
+.dz-status.ok{background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green);border:1.5px solid var(--green)}
+.dz-status.err{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);border:1.5px solid var(--red)}
+.dz-status.work{background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue);border:1.5px solid var(--blue)}
+.dz-modal{position:fixed;inset:0;background:rgba(12,24,48,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.dz-modal-box{background:var(--card);border-radius:14px;padding:22px 26px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.dz-modal-box h3{margin:0 0 10px;font-size:20px;color:var(--ink)}
+.dz-modal-box p{margin:0 0 18px;color:var(--mute);font-size:15px;line-height:1.5}
+.dz-modal-box .dz-actions{justify-content:flex-end}
+.dz-meta{color:var(--mute);font-size:13px;margin-top:6px}
+.dz-tag{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;margin-right:6px}
+@media(max-width:720px){
+ .dz-card{padding:20px 18px}
+ .dz-card h2{font-size:21px}
+ .dz-code-area{min-height:300px}
+}
+</style></head><body>
+<div class="layout"><aside class="side"><a class="logo" href="../index.html"><img class="logo-ico" src="../icon-pva.svg" alt="" width="44" height="44"><span>Плотников В. А.</span></a><input type="checkbox" id="menu-toggle" aria-label="Открыть меню"><label for="menu-toggle" class="burger">Меню</label><nav class="menu" aria-label="Разделы сайта"><ul><li><a href="../index.html">Главная</a></li><li class="menu-search"><input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false"><div class="search-drop" id="search-drop" hidden></div></li><li><a href="../informatika.html">Информатика</a><ul><li><a href="../informatika-uchenikam.html">Ученикам</a></li><li><a href="../informatika-uchitelyam.html">Учителям</a></li><li><a href="../informatika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../matematika.html">Математика</a><ul><li><a href="../matematika-uchenikam.html">Ученикам</a></li><li><a href="../matematika-uchitelyam.html">Учителям</a></li><li><a href="../matematika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../kontakty.html">Контакты</a></li></ul></nav></aside><div class="col">
+<div class="lhero"><div class="lwrap">
+<div><a class="back" href="../informatika-uchenikam.html">← Информатика: ученикам</a></div>
+<span class="tag">Домашнее задание</span>
+<h1 id="pageTitle">ДЗ · Python: обработка чисел</h1>
+<p class="lead" id="pageLead">Домашнее задание по информатике для 10 класса. Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.</p>
+</div></div>
+<div class="lwrap">
+<div class="lgrid"><main>
+
+<div class="dz-card">
+  <h2 id="taskTitle">Условие задания</h2>
+  <p id="taskIntro">Напиши программу, которая запрашивает у пользователя четыре числа, а затем выводит:</p>
+  <ul>
+    <li>их сумму,</li>
+    <li>разность,</li>
+    <li>произведение,</li>
+    <li>частное (первое делить на второе),</li>
+    <li>остаток от деления первого на второе,</li>
+    <li>среднее арифметическое чисел.</li>
+  </ul>
+  <p>Выводит всё с понятными подписями, например: <span class="dz-code">Сумма: 15</span>.</p>
+  <div class="dz-note" id="floatNote" style="display:none">
+    <b>Комментарий.</b> Для выполнения этого задания необходимо вводить десятичные числа (например, <span class="dz-code">2.5</span>, <span class="dz-code">3.14</span>).
+  </div>
+</div>
+
+<div class="dz-card">
+  <h2>Решение</h2>
+  <p class="dz-meta">Заполни поле «Фамилия и имя» и «Класс», затем вставь (или напиши) код программы в окно ввода ниже. После нажатия «Отправить учителю» текстовый документ с твоим именем, классом и кодом будет загружен на Яндекс.Диск в папку <span class="dz-code">ДЗ Информатика 10 Класс Python</span>.</p>
+  <div class="dz-form">
+    <div class="dz-row">
+      <div class="dz-field">
+        <label for="dzName">Фамилия и имя</label>
+        <input id="dzName" type="text" autocomplete="off" placeholder="Например: Иванов Иван">
+      </div>
+      <div class="dz-field">
+        <label for="dzCls">Класс</label>
+        <input id="dzCls" type="text" autocomplete="off" placeholder="Например: 10А" value="10">
+      </div>
+    </div>
+    <div class="dz-field">
+      <label for="dzCode">Код программы на Python</label>
+      <textarea id="dzCode" class="dz-code-area" spellcheck="false" placeholder="# Напиши сюда свою программу на Python"></textarea>
+    </div>
+    <div class="dz-actions">
+      <button class="btn" type="button" id="dzSend">Отправить учителю →</button>
+      <button class="btn ghost" type="button" id="dzClear">Очистить поле кода</button>
+    </div>
+    <div id="dzStatus" class="dz-status"></div>
+  </div>
+</div>
+
+</main></div>
+<footer class="lfoot"><div class="lwrap">© Плотников В. А. · МБОУ Школа №7 г.о. Самара · <a href="../index.html">На главную</a> · <a href="../materials.html">Материалы</a></div></footer>
+</div></div>
+
+<script>
+/* ===== Конфигурация варианта (по hash: #int или #float) ===== */
+var DZ_CONFIG = {
+  /* тот же OAuth-токен, что и в trenazher-data.js (DZ_DISK.token) */
+  token: "y0__wgBEIza6wIY25YDIM6W2NEZMMKNy9sHJExVYrabBpylrZk3cxl912xgK8I",
+  folder: "ДЗ Информатика 10 Класс Python",
+  api: "https://cloud-api.yandex.net/v1/disk/resources/upload",
+  /* определяется по hash: "int" — обработка целых чисел, "float" — вещественных */
+  variant: "int"
+};
+
+(function(){
+"use strict";
+
+/* Выбор варианта по hash */
+function readHash(){
+  var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+  if(h === "float" || h === "int") return h;
+  return "int";
+}
+
+function applyVariant(v){
+  DZ_CONFIG.variant = v;
+  var titleEl = document.getElementById("pageTitle");
+  var leadEl = document.getElementById("pageLead");
+  var taskTitleEl = document.getElementById("taskTitle");
+  var introEl = document.getElementById("taskIntro");
+  var noteEl = document.getElementById("floatNote");
+  if(v === "float"){
+    titleEl.textContent = "ДЗ · Python: обработка вещественных чисел";
+    leadEl.textContent = "Домашнее задание по информатике для 10 класса (раздел «Обработка вещественных чисел»). Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.";
+    taskTitleEl.textContent = "Условие задания · обработка вещественных чисел";
+    introEl.innerHTML = "Напиши программу, которая запрашивает у пользователя четыре <b>вещественных</b> числа, а затем выводит:";
+    noteEl.style.display = "block";
+    try{ history.replaceState(null, "", "#float"); }catch(e){}
+    document.title = "ДЗ · Python: обработка вещественных чисел · Плотников В. А.";
+  } else {
+    titleEl.textContent = "ДЗ · Python: обработка целых чисел";
+    leadEl.textContent = "Домашнее задание по информатике для 10 класса (раздел «Обработка целых чисел»). Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.";
+    taskTitleEl.textContent = "Условие задания · обработка целых чисел";
+    introEl.innerHTML = "Напиши программу, которая запрашивает у пользователя четыре <b>целых</b> числа, а затем выводит:";
+    noteEl.style.display = "none";
+    try{ history.replaceState(null, "", "#int"); }catch(e){}
+    document.title = "ДЗ · Python: обработка целых чисел · Плотников В. А.";
+  }
+}
+
+applyVariant(readHash());
+window.addEventListener("hashchange", function(){ applyVariant(readHash()); });
+
+/* ===== Утилиты ===== */
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function stamp(){
+  var d = new Date();
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+         " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function fileStamp(){
+  var d = new Date();
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+         "_" + pad(d.getHours()) + "-" + pad(d.getMinutes());
+}
+function safeName(s){
+  return String(s || "").replace(/[\\/:*?\"<>|]+/g, " ").replace(/\s+/g, "_").trim();
+}
+function safeClass(s){
+  return String(s || "").replace(/[^0-9a-zA-Zа-яА-ЯёЁ]+/g, "").trim();
+}
+function showStatus(cls, html){
+  var el = document.getElementById("dzStatus");
+  el.className = "dz-status show " + cls;
+  el.innerHTML = html;
+}
+function hideStatus(){
+  var el = document.getElementById("dzStatus");
+  el.className = "dz-status";
+  el.innerHTML = "";
+}
+function delay(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+
+/* ===== Сборка текстового документа ===== */
+function buildTxtContent(name, cls, code, variant){
+  var variantName = variant === "float" ? "Обработка вещественных чисел" : "Обработка целых чисел";
+  var lines = [];
+  lines.push("Домашнее задание по информатике · 10 класс · Python");
+  lines.push("Тема: " + variantName);
+  lines.push("");
+  lines.push("Ученик: " + name);
+  lines.push("Класс: " + cls);
+  lines.push("Дата и время: " + stamp());
+  lines.push("");
+  lines.push("--- Программа ученика ---");
+  lines.push("");
+  lines.push(code);
+  lines.push("");
+  lines.push("--- Конец программы ---");
+  return lines.join("\n");
+}
+
+function buildFileName(name, cls, variant){
+  var variantPref = variant === "float" ? "ДЗ_Python_Вещественные" : "ДЗ_Python_Целые";
+  return variantPref + "_" + safeClass(cls) + "кл_" + safeName(name) + "_" + fileStamp() + ".txt";
+}
+
+/* ===== Загрузка на Яндекс.Диск (REST API) ===== */
+/* Запрос с повторами при HTTP 423/5xx */
+function apiFetch(url, opts, tries){
+  var n = tries || 3;
+  function attempt(k){
+    return fetch(url, opts).then(function(r){
+      if(r.status === 423 || r.status === 500 || r.status === 502 || r.status === 503 || r.status === 504){
+        if(k < n) return delay(900 * k + 600).then(function(){ return attempt(k + 1); });
+        throw new Error("HTTP " + r.status + ": Диск временно занят другой операцией — попробуй отправить ещё раз через минуту");
+      }
+      return r;
+    });
+  }
+  return attempt(1);
+}
+
+/* Проверка/создание папки */
+function ensureFolder(folder){
+  if(!folder) return Promise.resolve();
+  var furl = "https://cloud-api.yandex.net/v1/disk/resources?path=" + encodeURIComponent("/" + folder);
+  var fh = { "Authorization": "OAuth " + DZ_CONFIG.token };
+  return apiFetch(furl, { headers: fh }, 3).then(function(r){
+    if(r.status === 200) return; /* папка уже есть */
+    if(r.status === 404){
+      return apiFetch(furl, { method: "PUT", headers: fh }, 4).then(function(r2){
+        if(r2.status === 201 || r2.status === 409) return; /* создана или уже появилась */
+        return r2.text().then(function(t){ throw new Error("HTTP " + r2.status + " при создании папки: " + String(t).slice(0, 120)); });
+      });
+    }
+    return r.text().then(function(t){ throw new Error("HTTP " + r.status + " при проверке папки: " + String(t).slice(0, 120)); });
+  });
+}
+
+/* Загрузка файла */
+function uploadFile(fileName, content){
+  var path = "disk:/" + DZ_CONFIG.folder + "/" + fileName;
+  var url = DZ_CONFIG.api + "?overwrite=true&path=" + encodeURIComponent(path);
+  var headers = { "Authorization": "OAuth " + DZ_CONFIG.token };
+  return apiFetch(url, { headers: headers }, 3).then(function(r){
+    if(!r.ok) return r.text().then(function(t){ throw new Error("HTTP " + r.status + ": " + String(t).slice(0, 140)); });
+    return r.json();
+  }).then(function(j){
+    if(!j || !j.href) throw new Error("Диск не вернул ссылку загрузки");
+    var blob = new Blob([content], { type: "text/plain; charset=utf-8" });
+    return fetch(j.href, { method: "PUT", body: blob }).then(function(r2){
+      if(r2.ok) return;
+      throw new Error("HTTP " + r2.status + " при загрузке файла");
+    });
+  });
+}
+
+/* ===== Модальное окно подтверждения ===== */
+function askSend(onYes, onNo){
+  var old = document.getElementById("dzModal");
+  if(old && old.parentNode) old.parentNode.removeChild(old);
+  var m = document.createElement("div");
+  m.id = "dzModal";
+  m.className = "dz-modal";
+  m.innerHTML = "<div class='dz-modal-box'><h3>Отправить программу учителю?</h3>" +
+    "<p>Проверь, что записаны твои фамилия и имя, указан класс, а в поле кода — полная программа. После отправки изменить ответ уже нельзя.</p>" +
+    "<div class='dz-actions'><button class='btn ghost' type='button' id='dzMdNo'>Нет, перепроверить</button>" +
+    "<button class='btn' type='button' id='dzMdYes'>Да, отправить</button></div></div>";
+  document.body.appendChild(m);
+  m.addEventListener("click", function(e){ if(e.target === m){ if(m.parentNode) m.parentNode.removeChild(m); if(onNo) onNo(); } });
+  document.getElementById("dzMdYes").addEventListener("click", function(){
+    if(m.parentNode) m.parentNode.removeChild(m);
+    onYes();
+  });
+  document.getElementById("dzMdNo").addEventListener("click", function(){
+    if(m.parentNode) m.parentNode.removeChild(m);
+    if(onNo) onNo();
+  });
+}
+
+/* ===== Скачивание локально (fallback, если токен не задан или загрузка не удалась) ===== */
+function downloadLocally(fileName, content){
+  try{
+    var blob = new Blob([content], { type: "text/plain; charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 1500);
+  }catch(e){}
+}
+
+/* ===== Основной обработчик «Отправить» ===== */
+function handleSend(){
+  hideStatus();
+  var name = document.getElementById("dzName").value.trim();
+  var cls = document.getElementById("dzCls").value.trim() || "10";
+  var code = document.getElementById("dzCode").value;
+
+  if(name.length < 3){
+    showStatus("err", "Напиши фамилию и имя — без них учитель не увидит, чья работа.");
+    document.getElementById("dzName").focus();
+    return;
+  }
+  if(!code || code.trim().length < 10){
+    showStatus("err", "Поле кода пустое или слишком короткое. Напиши полную программу перед отправкой.");
+    document.getElementById("dzCode").focus();
+    return;
+  }
+
+  askSend(function(){
+    var btn = document.getElementById("dzSend");
+    btn.disabled = true;
+    showStatus("work", "Отправка на Яндекс.Диск…");
+
+    var fileName = buildFileName(name, cls, DZ_CONFIG.variant);
+    var content = buildTxtContent(name, cls, code, DZ_CONFIG.variant);
+
+    if(!DZ_CONFIG.token){
+      /* Токен не задан — скачиваем локально */
+      downloadLocally(fileName, content);
+      showStatus("ok", "Токен Яндекс.Диска не задан — файл <span class='dz-code'>" + fileName + "</span> скачан на устройство. Передай его учителю.");
+      btn.disabled = false;
+      return;
+    }
+
+    ensureFolder(DZ_CONFIG.folder).then(function(){
+      return uploadFile(fileName, content);
+    }).then(function(){
+      showStatus("ok", "✓ Программа отправлена учителю на Яндекс.Диск (папка «<span class='dz-code'>" + DZ_CONFIG.folder + "</span>»). Файл: <span class='dz-code'>" + fileName + "</span>.");
+      /* Блокируем кнопку повторной отправки */
+      btn.disabled = true;
+      btn.textContent = "Отправлено ✓";
+    }).catch(function(e){
+      /* Сбой — скачиваем локально как fallback */
+      downloadLocally(fileName, content);
+      showStatus("err", "Не удалось отправить на Диск (" + String(e && e.message || e) + "). Файл <span class='dz-code'>" + fileName + "</span> скачан на устройство — передай его учителю.");
+      btn.disabled = false;
+    });
+  });
+}
+
+/* ===== События ===== */
+document.getElementById("dzSend").addEventListener("click", handleSend);
+document.getElementById("dzClear").addEventListener("click", function(){
+  document.getElementById("dzCode").value = "";
+  document.getElementById("dzCode").focus();
+});
+
+/* Поддержка Tab в textarea (отступы в Python-коде) */
+document.getElementById("dzCode").addEventListener("keydown", function(e){
+  if(e.key === "Tab"){
+    e.preventDefault();
+    var start = this.selectionStart, end = this.selectionEnd;
+    this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+    this.selectionStart = this.selectionEnd = start + 4;
+  }
+});
+
+/* Восстановление черновика из localStorage */
+try{
+  var saved = JSON.parse(localStorage.getItem("pva-dz-python") || "null");
+  if(saved && saved.name) document.getElementById("dzName").value = saved.name;
+  if(saved && saved.cls) document.getElementById("dzCls").value = saved.cls;
+}catch(e){}
+
+/* Автосохранение имени/класса */
+function saveDraft(){
+  try{
+    localStorage.setItem("pva-dz-python", JSON.stringify({
+      name: document.getElementById("dzName").value,
+      cls: document.getElementById("dzCls").value
+    }));
+  }catch(e){}
+}
+document.getElementById("dzName").addEventListener("input", saveDraft);
+document.getElementById("dzCls").addEventListener("input", saveDraft);
+
+})();
+</script>
+<script src="../search-index.js" defer></script><script src="../search.js" defer></script></body></html>
