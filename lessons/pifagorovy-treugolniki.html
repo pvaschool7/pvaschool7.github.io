@@ -22,7 +22,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111916">
 <title>Пифагоровы тройки — интерактивный урок геометрии · Плотников В. А.</title>
 <meta name="description" content="Интерактивный урок геометрии для 8 класса «Пифагоровы треугольники»: теорема Пифагора, визуальное доказательство, пифагоровы тройки, калькулятор, проверь себя, задачи. Технологическая карта урока доступна для скачивания.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
 <style>
 .lwrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
 .lhero{position:relative;color:#fff;padding:30px 0 36px;margin-bottom:26px;overflow:hidden;background-image:radial-gradient(1.5px 1.5px at 12% 25%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 65%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 88% 70%,rgba(255,215,110,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 80%,rgba(255,255,255,.4) 50%,transparent 51%),linear-gradient(160deg,#0c1830,#16264a 55%,#20365f)}
@@ -64,7 +64,7 @@
 .calc-out.ok{background:linear-gradient(150deg,#eefaf0,#dcf5e3);border:1.5px solid var(--green);color:var(--ink)}
 .calc-out.err{background:linear-gradient(150deg,#fef0f0,#fde0e0);border:1.5px solid var(--red);color:var(--ink)}
 .calc-out.triple{background:linear-gradient(150deg,#fff8e6,#ffe9b3);border:1.5px solid var(--yellow)}
-@media(prefers-color-scheme:dark){.calc-out.ok{background:linear-gradient(150deg,#122b1e,#173828)}.calc-out.err{background:linear-gradient(150deg,#2b1212,#381717)}.calc-out.triple{background:linear-gradient(150deg,#2b2410,#383012)}}
+:where([data-theme="dark"]) .calc-out.ok{background:linear-gradient(150deg,#122b1e,#173828)}:where([data-theme="dark"]) .calc-out.err{background:linear-gradient(150deg,#2b1212,#381717)}:where([data-theme="dark"]) .calc-out.triple{background:linear-gradient(150deg,#2b2410,#383012)}
 .quiz-q{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
 .quiz-q .qq{font-weight:600;font-size:17px;margin-bottom:10px}
 .quiz-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}

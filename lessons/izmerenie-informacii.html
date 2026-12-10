@@ -22,7 +22,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111916">
 <title>Измерение информации: бортовой центр — интерактивный урок · Плотников В. А.</title>
 <meta name="description" content="Интерактивный урок информатики для 7 класса «Измерение информации: бортовой центр»: работа в парах, баллы за ответы, проверка донесений бортового ИИ, итоговый балл и предварительная отметка.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
 <style>
 /* ===== Каркас интерактивного урока ===== */
 .lwrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
@@ -247,7 +247,7 @@ select.tin{max-width:250px;font-weight:600}
 .ord-note{border-left:4px solid var(--yellow);background:var(--paper);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14.5px}
 @media(max-width:700px){.duo{grid-template-columns:1fr}}
 /* ===== Тёмная тема ===== */
-@media(prefers-color-scheme:dark){.vbtn.maybe{color:#e6c34a}.duo-form.ownB .who-tag{background:#1e3a2c}.chk{border-color:#e6c34a;background:linear-gradient(150deg,#3a2f0e,#4a3d14)}.chk.done{background:linear-gradient(150deg,#122b1e,#173828)}}
+:where([data-theme="dark"]) .vbtn.maybe{color:#e6c34a}:where([data-theme="dark"]) .duo-form.ownB .who-tag{background:#1e3a2c}:where([data-theme="dark"]) .chk{border-color:#e6c34a;background:linear-gradient(150deg,#3a2f0e,#4a3d14)}:where([data-theme="dark"]) .chk.done{background:linear-gradient(150deg,#122b1e,#173828)}
 /* ===== Компактный режим для экранов ~14" (низкие окна: 1366×768, 1536×864) ===== */
 /* Задания в паре: 2 колонки — слева задания Ученика А, справа Ученика Б.
    На узких экранах (<861px) остаётся одна колонка. */

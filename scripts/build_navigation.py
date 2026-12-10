@@ -48,6 +48,7 @@ def header(prefix, current):
 def footer(current):
     navigation = "\n        ".join(f"<li>{link(path, label, current)}</li>"
                                         for path, label in NAV.items())
+    theme_control = '\n      <div class="foot-theme"></div>' if current == "index.html" else ""
     return f"""<footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div>
@@ -55,7 +56,7 @@ def footer(current):
         <img class="logo-ico" src="icon-pva.svg" alt="" width="44" height="44">
         <span>Плотников В. А.</span>
       </a>
-      <p>Учитель информатики и математики</p>
+      <p>Учитель информатики и математики</p>{theme_control}
     </div>
     <div>
       <b class="foot-h">Разделы</b>

@@ -1,6 +1,6 @@
 /* =========================================================
    Плотников В. А. — общие стили сайта
-   Светлая и тёмная темы подстраиваются под настройки ОС
+   Светлая и тёмная темы выбираются в подвале сайта
    ========================================================= */
 
 /* ---------- Палитра ---------- */
@@ -35,41 +35,40 @@
   --offset:color-mix(in srgb,var(--line) 72%,transparent);
   --focus:color-mix(in srgb,var(--blue) 55%,transparent);
 
-  color-scheme:light dark;
+  color-scheme:light;
 }
 
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#111916;
-    --paper-2:#16211c;
-    --ink:#edf3ef;
-    --ink-soft:#d6e1da;
-    --mute:#9fb1a7;
-    --grid:#1f2d27;
-    --glow:rgba(80,140,255,.16);
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#111916;
+  --paper-2:#16211c;
+  --ink:#edf3ef;
+  --ink-soft:#d6e1da;
+  --mute:#9fb1a7;
+  --grid:#1f2d27;
+  --glow:rgba(80,140,255,.16);
 
-    --blue:#85afff;
-    --blue-strong:#a6c5ff;
-    --blue-soft:rgba(133,175,255,.14);
-    --red:#ff948c;
-    --green:#7fd4ab;
-    --warning:#ffd181;
-    --green-soft:rgba(127,212,171,.13);
-    --yellow:#5c4c14;
-    --yellow-deep:#d9b94a;
+  --blue:#85afff;
+  --blue-strong:#a6c5ff;
+  --blue-soft:rgba(133,175,255,.14);
+  --red:#ff948c;
+  --green:#7fd4ab;
+  --warning:#ffd181;
+  --green-soft:rgba(127,212,171,.13);
+  --yellow:#5c4c14;
+  --yellow-deep:#d9b94a;
 
-    --card:#19251f;
-    --card-2:#1d2b24;
-    --line:#2b3c33;
-    --line-strong:#3b5146;
-    --on-accent:#0d1a30;
+  --card:#19251f;
+  --card-2:#1d2b24;
+  --line:#2b3c33;
+  --line-strong:#3b5146;
+  --on-accent:#0d1a30;
 
-    --header-bg:rgba(20,30,25,.90);
-    --shadow:0 24px 52px -28px rgba(0,0,0,.85);
-    --shadow-sm:0 14px 30px -22px rgba(0,0,0,.78);
-    --offset:color-mix(in srgb,var(--line) 62%,transparent);
-    --focus:color-mix(in srgb,var(--blue) 65%,transparent);
-  }
+  --header-bg:rgba(20,30,25,.90);
+  --shadow:0 24px 52px -28px rgba(0,0,0,.85);
+  --shadow-sm:0 14px 30px -22px rgba(0,0,0,.78);
+  --offset:color-mix(in srgb,var(--line) 62%,transparent);
+  --focus:color-mix(in srgb,var(--blue) 65%,transparent);
 }
 
 /* ---------- База ---------- */
@@ -528,8 +527,17 @@ footer.foot::before{
 .foot-brand span{white-space:nowrap}
 .foot-bottom{
   border-top:1px dashed var(--line);padding-top:18px;
-  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;justify-content:space-between;font-size:14px;
 }
+.foot-bottom > a{margin-inline-start:auto}
+.foot-theme:not(:empty){margin-top:12px}
+.theme-toggle{
+  display:inline-grid;place-items:center;vertical-align:middle;
+  inline-size:36px;block-size:36px;padding:0;
+  border:1px solid var(--line-strong);border-radius:50%;
+  background:var(--card);color:var(--ink);font:21px/1 system-ui,sans-serif;cursor:pointer;
+}
+.theme-toggle:hover{color:var(--blue);border-color:var(--blue)}
 .foot-counter{
   margin-top:16px;text-align:center;font-size:13px;opacity:.85;
 }
