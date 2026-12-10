@@ -213,7 +213,7 @@ function genS1(rng){
   while(n===m)n=ri(rng,2,9);
   var sum=m+n;
   var expr=v+sup(m)+" · "+v+sup(n);
-  var q="<p>Представьте в виде степени произведение "+expr+"."+NOTE+"</p>";
+  var q="<p>Представьте в виде степени произведение <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   q+=mulDiagram(v,m,n,sum);
   var det="";
   det+=step("Что значит «представить в виде степени»",
@@ -245,7 +245,7 @@ function genS2(rng){
   var r=ri(rng,2,6);
   var sum=p+qe+r;
   var expr=v+sup(p)+"·"+v+sup(qe)+"·"+v+sup(r);
-  var q="<p>Представьте в виде степени произведение "+expr+"."+NOTE+"</p>";
+  var q="<p>Представьте в виде степени произведение <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+expr+"</text>";
   qsvg+=svgEnd();
@@ -295,7 +295,7 @@ function genS3(rng){
   var sum=m+item.k;
   /* выражение в HTML: base^m · factor */
   var expr=item.base+sup(m)+" · "+item.factor;
-  var q="<p>Представьте в виде степени произведение "+expr+"."+NOTE+"</p>";
+  var q="<p>Представьте в виде степени произведение <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+expr+"</text>";
   qsvg+=svgEnd();
@@ -345,7 +345,7 @@ function genS4(rng){
   var sum=m+item.k;
   var value=Math.pow(item.base,sum);
   var expr=item.base+sup(m)+" · "+item.factor;
-  var q="<p>Найдите значение выражения "+expr+"."+NOTE+"</p>";
+  var q="<p>Найдите значение выражения <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+expr+"</text>";
   qsvg+=svgEnd();
@@ -378,7 +378,7 @@ function genS5(rng){
   while(n===m)n=ri(rng,1,m-1);
   var res=m-n;
   var expr=v+sup(m)+" : "+v+sup(n);
-  var q="<p>Представьте в виде степени частное "+expr+"."+NOTE+"</p>";
+  var q="<p>Представьте в виде степени частное <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   q+=divDiagram(v,m,n,res);
   var det="";
   det+=step("Что значит «разделить»",
@@ -415,7 +415,7 @@ function genS6(rng){
   var res=m-n;
   var value=Math.pow(item.base,res);
   var expr=item.base+sup(m)+" : "+item.base+sup(n);
-  var q="<p>Найдите значение выражения "+expr+"."+NOTE+"</p>";
+  var q="<p>Найдите значение выражения <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+expr+"</text>";
   qsvg+=svgEnd();
@@ -458,7 +458,7 @@ function genS7(rng){
   var numStr=item.base+sup(m);
   var denStr=item.base+sup(n);
   var expr=frac(numStr,denStr);
-  var q="<p>Найдите значение дроби "+expr+"."+NOTE+"</p>";
+  var q="<p>Найдите значение дроби <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   /* SVG-диаграмма вычисления дроби */
   q+=fracValueDiagram(numStr,denStr,item.base+sup(res),String(value));
   var det="";
@@ -489,7 +489,7 @@ function genS8(rng){
   while(n===m)n=ri(rng,2,6);
   var prod=m*n;
   var expr="("+v+sup(m)+")"+sup(n);
-  var q="<p>Представьте выражение "+expr+" в виде степени с основанием "+v+"."+NOTE+"</p>";
+  var q="<p>Представьте выражение <span class='math'>"+expr+"</span> в виде степени с основанием "+v+"."+NOTE+"</p>";
   q+=powPowDiagram(v,m,n,prod);
   var det="";
   det+=step("Что такое "+expr,
@@ -552,7 +552,7 @@ function genS9(rng){
   var cCubedInline = (item.signC<0?"−":"")+cCubedNum+"/"+cCubedDen;
   /* выражение в вопросе */
   var expr=item.coef+"·a<sup>0</sup>·c<sup>3</sup>";
-  var q="<p>Найдите значение выражения "+expr+" при a = "+aStr+", c = "+cStr+"."+NOTE+"</p>";
+  var q="<p>Найдите значение выражения <span class='math'>"+expr+"</span> при a = "+aStr+", c = "+cStr+"."+NOTE+"</p>";
   q+=zeroPowDiagram(expr, item.coef+"·1·"+cCubedInline, String(value));
   var det="";
   det+=step("Свойство нулевой степени",
@@ -603,7 +603,7 @@ function genS10(rng){
   var numStr=item.base+sup(p)+" · "+item.base+sup(qe);
   var denStr=item.base+sup(r);
   var expr=frac(numStr,denStr);
-  var q="<p>Вычислите значение выражения "+expr+"."+NOTE+"</p>";
+  var q="<p>Вычислите значение выражения <span class='math'>"+expr+"</span>."+NOTE+"</p>";
   /* SVG-диаграмма */
   q+=fracValueDiagram(numStr,denStr,item.base+sup(res),String(value));
   var det="";

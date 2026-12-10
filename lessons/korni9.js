@@ -238,7 +238,7 @@ function genType1(rng){
     fnVal=Math.sqrt(prod);
   }
   var fn=makeConstFn(fnVal);
-  var qText="Выполните умножение: "+sqrt(a)+" · "+sqrt(b)+"."+NOTE;
+  var qText="Выполните умножение: <span class='math'>"+sqrt(a)+" · "+sqrt(b)+"</span>."+NOTE;
   var det="";
   det+=step("Правило","√a · √b = √(a·b).");
   det+=step("Решение",sqrt(a)+" · "+sqrt(b)+" = "+nthroot(2,a+"·"+b)+" = "+sqrt(prod)+".");
@@ -255,7 +255,7 @@ function genType2(rng){
   var ansText=rt(L,"a"+(expNum>1?"^"+expNum:""));
   var ansHtml=nthroot(L,"a"+(expNum>1?sup(expNum):""));
   var fn=makeExprFn("Math.pow(a,"+expNum+"/"+L+")");
-  var qText="Выполните умножение: "+nthroot(n1,"a")+" · "+nthroot(n2,"a")+"."+NOTE;
+  var qText="Выполните умножение: <span class='math'>"+nthroot(n1,"a")+" · "+nthroot(n2,"a")+"</span>."+NOTE;
   var det="";
   det+=step("Приведём к общему показателю","НОК("+n1+", "+n2+") = "+L+".");
   det+=step("Преобразуем",nthroot(n1,"a")+" = "+nthroot(L,"a"+sup(k1))+". "+nthroot(n2,"a")+" = "+nthroot(L,"a"+sup(k2))+".");
@@ -274,7 +274,7 @@ function genType3(rng){
   var ansText=rt(n,na+"/"+nb);
   var ansHtml=nthroot(n,frac(na,nb));
   var fn=makeExprFn("Math.pow("+na+"/"+nb+", 1/"+n+")");
-  var qText="Выполните деление: "+nthroot(n,a)+" : "+nthroot(n,b)+"."+NOTE;
+  var qText="Выполните деление: <span class='math'>"+nthroot(n,a)+" : "+nthroot(n,b)+"</span>."+NOTE;
   var det="";
   det+=step("Правило",nthroot(n,"a")+":"+nthroot(n,"b")+" = "+nthroot(n,frac("a","b"))+".");
   det+=step("Решение",nthroot(n,a)+" : "+nthroot(n,b)+" = "+nthroot(n,frac(a,b))+".");
@@ -289,7 +289,7 @@ function genType4(rng){
   var ansText="√(10)";
   var ansHtml=sqrt("10");
   var fn=makeConstFn(Math.sqrt(10));
-  var qText="Выполните деление: "+nthroot(3,"100")+" : "+sqrt("10")+"."+NOTE;
+  var qText="Выполните деление: <span class='math'>"+nthroot(3,"100")+" : "+sqrt("10")+"</span>."+NOTE;
   var det="";
   det+=step("Приведём к общему показателю","НОК(3, 2) = 6.");
   det+=step("Преобразуем",nthroot(3,"100")+" = "+nthroot(3,"10²")+" = "+nthroot(6,"10⁶")+". "+sqrt("10")+" = "+nthroot(6,"10³")+".");
@@ -305,7 +305,7 @@ function genType5(rng){
   var ansText=rt(L,"a");
   var ansHtml=nthroot(L,"a");
   var fn=makeExprFn("Math.pow(a, 1/"+L+")");
-  var qText="Упростите выражение: "+nthroot(n1,nthroot(n2,"a"))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+nthroot(n1,nthroot(n2,"a"))+"</span>."+NOTE;
   var det="";
   det+=step("Через степени",nthroot(n2,"a")+" = a^(1/"+n2+"). "+nthroot(n1,"a^(1/"+n2+")")+" = a^(1/"+L+").");
   det+=step("Вернём к корню","a^(1/"+L+") = "+ansHtml+".");
@@ -321,7 +321,7 @@ function genType6(rng){
   if(newDeg===1){ansText="y^"+newExp;ansHtml="y"+sup(newExp);fnStr="Math.pow(y,"+newExp+")";}
   else{ansText=rt(newDeg,"y^"+newExp);ansHtml=nthroot(newDeg,"y"+sup(newExp));fnStr="Math.pow(y,"+newExp+"/"+newDeg+")";}
   var fn=makeExprFn(fnStr);
-  var qText="Упростите выражение: "+nthroot(3,nthroot(4,"y"+sup(10)))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+nthroot(3,nthroot(4,"y"+sup(10)))+"</span>."+NOTE;
   var det="";
   det+=step("Внутренний корень",nthroot(4,"y¹⁰")+" = y^(10/4).");
   det+=step("Внешний корень","y^(10/4) под корнем 3 → y^(10/12) = y^("+newExp+"/"+newDeg+").");
@@ -336,7 +336,7 @@ function genType7(rng){
   var ansText=rt(L,"a^5");
   var ansHtml=nthroot(L,"a"+sup(5));
   var fn=makeExprFn("Math.pow(a, 5/8)");
-  var qText="Упростите выражение: "+sqrt("a · "+nthroot(n2,"a"))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+sqrt("a · "+nthroot(n2,"a"))+"</span>."+NOTE;
   var det="";
   det+=step("Преобразуем",nthroot(n2,"a")+" = a^(1/4). a · a^(1/4) = a^(5/4).");
   det+=step("Извлечём корень",sqrt("a^(5/4)")+" = a^(5/8) = "+ansHtml+".");
@@ -349,7 +349,7 @@ function genType8(rng){
   var ansText=rt(8,"x^7");
   var ansHtml=nthroot(8,"x"+sup(7));
   var fn=makeExprFn("Math.pow(x, 7/8)");
-  var qText="Упростите выражение: "+sqrt("x · "+sqrt("x · "+sqrt("x")))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+sqrt("x · "+sqrt("x · "+sqrt("x")))+"</span>."+NOTE;
   var det="";
   det+=step("Изнутри",sqrt("x")+" = x^(1/2).");
   det+=step("Следующий",sqrt("x · x^(1/2)")+" = sqrt(x^(3/2)) = x^(3/4).");
@@ -363,7 +363,7 @@ function genType9(rng){
   var ansText="2*x*y^2/(3*a^4*b^3)";
   var ansHtml=frac("2xy²","3a⁴b³");
   var fn=makeExprFn("2*x*y*y/(3*Math.pow(a,4)*Math.pow(b,3))");
-  var qText="Упростите выражение: "+nthroot(3,frac("8x³y⁶","27a¹²b⁹"))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+nthroot(3,frac("8x³y⁶","27a¹²b⁹"))+"</span>."+NOTE;
   var det="";
   det+=step("Разобьём",nthroot(3,frac("8x³y⁶","27a¹²b⁹"))+" = "+frac(nthroot(3,"8")+"·"+nthroot(3,"x³")+"·"+nthroot(3,"y⁶"),nthroot(3,"27")+"·"+nthroot(3,"a¹²")+"·"+nthroot(3,"b⁹"))+".");
   det+=step("Извлечём","³√8=2, ³√27=3, ³√x³=x, ³√a¹²=a⁴, ³√y⁶=y², ³√b⁹=b³.");
@@ -377,7 +377,7 @@ function genType10(rng){
   var ansText="2*a^4*b^2/(3*x^6)";
   var ansHtml=frac("2a⁴b²","3x⁶");
   var fn=makeExprFn("2*Math.pow(a,4)*b*b/(3*Math.pow(x,6))");
-  var qText="Упростите выражение: "+nthroot(4,frac("16a¹⁶b¹²","81x²⁴b⁴"))+"."+NOTE;
+  var qText="Упростите выражение: <span class='math'>"+nthroot(4,frac("16a¹⁶b¹²","81x²⁴b⁴"))+"</span>."+NOTE;
   var det="";
   det+=step("Разобьём",nthroot(4,frac("16a¹⁶b¹²","81x²⁴b⁴"))+" = "+frac(nthroot(4,"16")+"·"+nthroot(4,"a¹⁶")+"·"+nthroot(4,"b¹²"),nthroot(4,"81")+"·"+nthroot(4,"x²⁴")+"·"+nthroot(4,"b⁴"))+".");
   det+=step("Извлечём","⁴√16=2, ⁴√81=3, ⁴√a¹⁶=a⁴, ⁴√x²⁴=x⁶, ⁴√b¹²=b³, ⁴√b⁴=b.");

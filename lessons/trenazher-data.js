@@ -135,38 +135,38 @@ function genProc3(rng){
 function genStepen1(rng){
  var t=[];
  var a1=ri(rng,2,9),n1=ri(rng,2,3);
- t.push({type:"num",q:"Вычисли: "+a1+"<sup>"+n1+"</sup>",a:Math.pow(a1,n1),hint:"Умножь число само на себя "+n1+" раза"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>"+a1+"<sup>"+n1+"</sup></span>",a:Math.pow(a1,n1),hint:"Умножь число само на себя "+n1+" раза"});
  var n2=ri(rng,4,9);
- t.push({type:"num",q:"Вычисли: 2<sup>"+n2+"</sup>",a:Math.pow(2,n2),hint:"Степени двойки полезно выучить"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>2<sup>"+n2+"</sup></span>",a:Math.pow(2,n2),hint:"Степени двойки полезно выучить"});
  var a3=ri(rng,2,6),n3=pick(rng,[2,3,4]),v3=Math.pow(a3,n3);
  if(n3%2===1)v3=-v3;
- t.push({type:"num",q:"Вычисли: (−"+a3+")<sup>"+n3+"</sup>",a:v3,hint:"Минус в чётной степени исчезает, в нечётной — остаётся"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>(−"+a3+")<sup>"+n3+"</sup></span>",a:v3,hint:"Минус в чётной степени исчезает, в нечётной — остаётся"});
  var a4=ri(rng,1,9),b4=ri(rng,1,9);
- t.push({type:"num",q:"Вычисли: "+a4+"<sup>2</sup> + "+b4+"<sup>2</sup>",a:a4*a4+b4*b4,hint:"Сначала возведи в квадрат, потом складывай"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>"+a4+"<sup>2</sup> + "+b4+"<sup>2</sup></span>",a:a4*a4+b4*b4,hint:"Сначала возведи в квадрат, потом складывай"});
  return t;
 }
 function genStepen2(rng){
  var t=[];
  var m1=ri(rng,2,7),n1=ri(rng,2,7);
- t.push({type:"num",q:"Заполни пропуск: x<sup>"+m1+"</sup> · x<sup>"+n1+"</sup> = x<sup>?</sup>",a:m1+n1,hint:"При умножении степеней показатели складываются"});
+ t.push({type:"num",q:"Заполни пропуск: <span class='math'>x<sup>"+m1+"</sup> · x<sup>"+n1+"</sup> = x<sup>?</sup></span>",a:m1+n1,hint:"При умножении степеней показатели складываются"});
  var m2=ri(rng,2,5),n2=ri(rng,2,5);
- t.push({type:"num",q:"Заполни пропуск: (y<sup>"+m2+"</sup>)<sup>"+n2+"</sup> = y<sup>?</sup>",a:m2*n2,hint:"При возведении степени в степень показатели умножаются"});
+ t.push({type:"num",q:"Заполни пропуск: <span class='math'>(y<sup>"+m2+"</sup>)<sup>"+n2+"</sup> = y<sup>?</sup></span>",a:m2*n2,hint:"При возведении степени в степень показатели умножаются"});
  var m3=ri(rng,5,12),n3=ri(rng,2,4);
- t.push({type:"num",q:"Заполни пропуск: a<sup>"+m3+"</sup> : a<sup>"+n3+"</sup> = a<sup>?</sup>",a:m3-n3,hint:"При делении степеней показатели вычитаются"});
+ t.push({type:"num",q:"Заполни пропуск: <span class='math'>a<sup>"+m3+"</sup> : a<sup>"+n3+"</sup> = a<sup>?</sup></span>",a:m3-n3,hint:"При делении степеней показатели вычитаются"});
  var m4=ri(rng,6,12),r4=ri(rng,2,5);
- t.push({type:"num",q:"Найди x: 7<sup>"+m4+"</sup> : 7<sup>x</sup> = 7<sup>"+r4+"</sup>",a:m4-r4,hint:"Показатель слева минус x = "+r4});
+ t.push({type:"num",q:"Найди x: <span class='math'>7<sup>"+m4+"</sup> : 7<sup>x</sup> = 7<sup>"+r4+"</sup></span>",a:m4-r4,hint:"Показатель слева минус x = "+r4});
  return t;
 }
 function genStepen3(rng){
  var t=[];
  var m1=ri(rng,3,8),n1=ri(rng,3,8),k1=ri(rng,1,4);
- t.push({type:"num",q:"Заполни пропуск: (b<sup>"+m1+"</sup> · b<sup>"+n1+"</sup>) : b<sup>"+k1+"</sup> = b<sup>?</sup>",a:m1+n1-k1,hint:"Сначала сложи показатели, потом вычти "+k1});
+ t.push({type:"num",q:"Заполни пропуск: <span class='math'>(b<sup>"+m1+"</sup> · b<sup>"+n1+"</sup>) : b<sup>"+k1+"</sup> = b<sup>?</sup></span>",a:m1+n1-k1,hint:"Сначала сложи показатели, потом вычти "+k1});
  var n2=ri(rng,3,8);
- t.push({type:"num",q:"Вычисли: 2<sup>"+n2+"</sup> + 2<sup>"+n2+"</sup>",a:2*Math.pow(2,n2),hint:"Это 2 · 2<sup>n</sup> = 2<sup>n+1</sup>"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>2<sup>"+n2+"</sup> + 2<sup>"+n2+"</sup></span>",a:2*Math.pow(2,n2),hint:"Это 2 · 2<sup>n</sup> = 2<sup>n+1</sup>"});
  var a3=ri(rng,3,15);
  t.push({type:"num",q:"Сторона квадрата равна "+a3+" см. Найди его площадь.",a:a3*a3,unit:"см<sup>2</sup>",hint:"S = a<sup>2</sup>"});
  var a4=ri(rng,2,9);
- t.push({type:"num",q:"Вычисли: "+a4+"<sup>3</sup> − "+a4+"<sup>2</sup>",a:a4*a4*a4-a4*a4,hint:"Вынеси a<sup>2</sup> за скобку: a<sup>2</sup>(a − 1)"});
+ t.push({type:"num",q:"Вычисли: <span class='math'>"+a4+"<sup>3</sup> − "+a4+"<sup>2</sup></span>",a:a4*a4*a4-a4*a4,hint:"Вынеси a<sup>2</sup> за скобку: a<sup>2</sup>(a − 1)"});
  return t;
 }
 
@@ -174,11 +174,11 @@ function genStepen3(rng){
 function genUravn1(rng){
  var t=[];
  var x1=ri(rng,1,12),a1=ri(rng,2,9),b1=ri(rng,1,20);
- t.push({type:"num",q:"Реши уравнение: "+a1+"x + "+b1+" = "+(a1*x1+b1),a:x1,hint:"Перенеси число вправо и раздели обе части на "+a1});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a1+"x + "+b1+" = "+(a1*x1+b1)+"</span>",a:x1,hint:"Перенеси число вправо и раздели обе части на "+a1});
  var x2=ri(rng,2,12),a2=ri(rng,2,9),b2=ri(rng,1,a2*x2-1);
- t.push({type:"num",q:"Реши уравнение: "+a2+"x − "+b2+" = "+(a2*x2-b2),a:x2,hint:"Прибавь "+b2+" к обеим частям"});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a2+"x − "+b2+" = "+(a2*x2-b2)+"</span>",a:x2,hint:"Прибавь "+b2+" к обеим частям"});
  var k3=ri(rng,2,12),a3=pick(rng,[2,3,4,5,6]),b3=ri(rng,1,15);
- t.push({type:"num",q:"Реши уравнение: x : "+a3+" + "+b3+" = "+(k3+b3),a:a3*k3,hint:"Перенеси "+b3+" вправо и умножь на "+a3});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>x : "+a3+" + "+b3+" = "+(k3+b3)+"</span>",a:a3*k3,hint:"Перенеси "+b3+" вправо и умножь на "+a3});
  var x4=ri(rng,2,12),a4=ri(rng,2,9),b4=ri(rng,1,25);
  t.push({type:"num",q:"Задумали число, умножили его на "+a4+" и прибавили "+b4+". Получилось "+(a4*x4+b4)+". Какое число задумали?",a:x4,hint:"Составь уравнение: x · "+a4+" + "+b4+" = "+(a4*x4+b4)});
  return t;
@@ -186,13 +186,13 @@ function genUravn1(rng){
 function genUravn2(rng){
  var t=[];
  var x1=ri(rng,1,10),a1=ri(rng,2,6),n1=ri(rng,1,9);
- t.push({type:"num",q:"Реши уравнение: "+a1+"(x + "+n1+") = "+(a1*(x1+n1)),a:x1,hint:"Сначала раздели обе части на "+a1});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a1+"(x + "+n1+") = "+(a1*(x1+n1))+"</span>",a:x1,hint:"Сначала раздели обе части на "+a1});
  var x2=ri(rng,1,9),a2=ri(rng,3,7),c2=ri(rng,1,2),b2=ri(rng,1,15);
- t.push({type:"num",q:"Реши уравнение: "+a2+"x + "+b2+" = "+c2+"x + "+(a2*x2+b2-c2*x2),a:x2,hint:"Перенеси x влево, числа — вправо"});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a2+"x + "+b2+" = "+c2+"x + "+(a2*x2+b2-c2*x2)+"</span>",a:x2,hint:"Перенеси x влево, числа — вправо"});
  var k3=ri(rng,2,5),p3=ri(rng,5,30),b3=ri(rng,10,60);
  t.push({type:"num",q:"За "+k3+" одинаковых карандашей и тетрадь за "+b3+" р. заплатили "+(k3*p3+b3)+" р. Сколько рублей стоит один карандаш?",a:p3,unit:"р.",hint:"Составь уравнение: "+k3+" · x + "+b3+" = "+(k3*p3+b3)});
  var x4=ri(rng,4,12),n4=ri(rng,1,3),a4=ri(rng,2,6);
- t.push({type:"num",q:"Реши уравнение: "+a4+"(x − "+n4+") = "+(a4*(x4-n4)),a:x4,hint:"Раздели обе части на "+a4+", затем прибавь "+n4});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a4+"(x − "+n4+") = "+(a4*(x4-n4))+"</span>",a:x4,hint:"Раздели обе части на "+a4+", затем прибавь "+n4});
  return t;
 }
 function genUravn3(rng){
@@ -202,7 +202,7 @@ function genUravn3(rng){
  var c2=ri(rng,1,15),b2=ri(rng,1,10),a2=ri(rng,2,6);
  t.push({type:"num",q:"Число разделили на "+a2+", затем вычли "+b2+" и получили "+c2+". Найди это число.",a:(c2+b2)*a2,hint:"Иди в обратном порядке: сначала прибавь "+b2+", потом умножь на "+a2});
  var x3=ri(rng,2,12),a3=ri(rng,1,6),b3=ri(rng,1,6);
- t.push({type:"num",q:"Реши уравнение: "+a3+"x + "+b3+"x = "+((a3+b3)*x3),a:x3,hint:"Сложи коэффициенты при x"});
+ t.push({type:"num",q:"Реши уравнение: <span class='math'>"+a3+"x + "+b3+"x = "+((a3+b3)*x3)+"</span>",a:x3,hint:"Сложи коэффициенты при x"});
  var x4=ri(rng,2,12),b4=ri(rng,1,x4-1),a4=ri(rng,2,6);
  t.push({type:"num",q:"Задумали число, вычли из него "+b4+" и результат умножили на "+a4+". Получилось "+(a4*(x4-b4))+". Какое число задумали?",a:x4,hint:"Составь уравнение: (x − "+b4+") · "+a4+" = "+(a4*(x4-b4))});
  return t;
@@ -615,7 +615,7 @@ function genDzSum(rng){
  /* 1) полный кубический многочлен */
  a=ri(rng,1,5);b=ri(rng,-7,7);c=ri(rng,-9,9);while(c===0)c=ri(rng,-9,9);d=ri(rng,-9,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+polyHtml([[a,3],[b,2],[c,1],[d,0]])+". Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+polyHtml([[a,3],[b,2],[c,1],[d,0]])+"</span>. Найди производную f′(x)."+TRAP,
   fn:dzF3(a,b,c),atext:polyHtml([[3*a,2],[2*b,1],[c,0]]),sol:polyPlain([[3*a,2],[2*b,1],[c,0]]),
   hint:"(x<sup>n</sup>)′ = n·x<sup>n−1</sup>; производная суммы равна сумме производных",
   detailed:"<b>Шаг 1.</b> Производная суммы равна сумме производных: дифференцируем каждое слагаемое отдельно."
@@ -624,7 +624,7 @@ function genDzSum(rng){
  /* 2) x⁴ − a·x³ + b·x − c */
  a=ri(rng,2,6);b=ri(rng,1,9);c=ri(rng,1,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = x<sup>4</sup> − "+a+"x<sup>3</sup> + "+b+"x − "+c+". Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = x<sup>4</sup> − "+a+"x<sup>3</sup> + "+b+"x − "+c+"</span>. Найди производную f′(x)."+TRAP,
   fn:dzF4(a,b),atext:polyHtml([[4,3],[-3*a,2],[b,0]]),sol:polyPlain([[4,3],[-3*a,2],[b,0]]),
   hint:"(x<sup>4</sup>)′ = 4x<sup>3</sup>, (x<sup>3</sup>)′ = 3x<sup>2</sup>; свободное слагаемое исчезает",
   detailed:"<b>Шаг 1.</b> Дифференцируем по слагаемым; (x<sup>4</sup>)′ = 4x<sup>3</sup>."
@@ -633,7 +633,7 @@ function genDzSum(rng){
  /* 3) нечётные степени */
  a=ri(rng,1,4);b=ri(rng,1,5);c=ri(rng,1,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+a+"x<sup>5</sup> + "+b+"x<sup>3</sup> − "+c+"x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+a+"x<sup>5</sup> + "+b+"x<sup>3</sup> − "+c+"x</span>. Найди производную f′(x)."+TRAP,
   fn:dzF5(a,b,c),atext:polyHtml([[5*a,4],[3*b,2],[-c,0]]),sol:polyPlain([[5*a,4],[3*b,2],[-c,0]]),
   hint:"Коэффициент умножается на показатель: (a·x<sup>n</sup>)′ = a·n·x<sup>n−1</sup>",
   detailed:"<b>Шаг 1.</b> Коэффициент умножается на показатель степени: (k·x<sup>n</sup>)′ = k·n·x<sup>n−1</sup>."
@@ -642,7 +642,7 @@ function genDzSum(rng){
  /* 4) многочлен четвёртой степени */
  a=ri(rng,1,3);b=ri(rng,-5,5);c=ri(rng,-7,7);d=ri(rng,-9,9);while(d===0)d=ri(rng,-9,9);e=ri(rng,-9,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+polyHtml([[a,4],[b,3],[c,2],[d,1],[e,0]])+". Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+polyHtml([[a,4],[b,3],[c,2],[d,1],[e,0]])+"</span>. Найди производную f′(x)."+TRAP,
   fn:dzF6(a,b,c,d),atext:polyHtml([[4*a,3],[3*b,2],[2*c,1],[d,0]]),sol:polyPlain([[4*a,3],[3*b,2],[2*c,1],[d,0]]),
   hint:"Работай по слагаемым: каждое x<sup>n</sup> превращается в n·x<sup>n−1</sup>, число исчезает",
   detailed:"<b>Шаг 1.</b> Работаем по слагаемым: каждое x<sup>n</sup> превращается в n·x<sup>n−1</sup>, а число исчезает."
@@ -657,7 +657,7 @@ function genDzMul(rng){
  /* 1) x²·(ax+b) */
  a=ri(rng,2,6);b=ri(rng,-8,8);while(b===0)b=ri(rng,-8,8);
  t.push({type:"expr",
-  q:"Дана функция f(x) = x<sup>2</sup>·("+a+"x"+signed(b)+"). Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = x<sup>2</sup>·("+a+"x"+signed(b)+")</span>. Найди производную f′(x)."+TRAP,
   fn:dzM1(a,b),atext:polyHtml([[3*a,2],[2*b,1]]),sol:polyPlain([[3*a,2],[2*b,1]]),
   hint:"(u·v)′ = u′v + uv′: здесь u = x<sup>2</sup>, u′ = 2x; можно и сначала раскрыть скобки",
   detailed:"<b>Шаг 1.</b> Правило произведения: (u·v)′ = u′v + uv′. Здесь u = x<sup>2</sup>, v = ("+a+"x"+signed(b)+")."
@@ -666,7 +666,7 @@ function genDzMul(rng){
  /* 2) (x+a)·(x+…), вторая скобка с любым знаком */
  a=ri(rng,1,9);b=ri(rng,-9,9);while(b===0||b===a)b=ri(rng,-9,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = (x + "+a+")·(x"+signed(b)+"). Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = (x + "+a+")·(x"+signed(b)+")</span>. Найди производную f′(x)."+TRAP,
   fn:dzM2(a+b),atext:polyHtml([[2,1],[a+b,0]]),sol:polyPlain([[2,1],[a+b,0]]),
   hint:"(u·v)′ = u′v + uv′, где u′ = 1 и v′ = 1; или раскрой скобки и дифференцируй многочлен",
   detailed:"<b>Шаг 1.</b> Правило произведения: (u·v)′ = u′v + uv′. Здесь u = (x + "+a+"), v = (x"+signed(b)+")."
@@ -674,7 +674,7 @@ function genDzMul(rng){
  /* 3) (ax+b)/(x+d): производная — число/(x+d)² */
  a=ri(rng,2,9);d=ri(rng,1,5);b=ri(rng,1,9);k0=a*d-b;while(k0===0){b=ri(rng,1,9);k0=a*d-b}
  t.push({type:"expr",
-  q:"Дана функция f(x) = ("+a+"x"+signed(b)+")/(x + "+d+"). Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = ("+a+"x"+signed(b)+")/(x + "+d+")</span>. Найди производную f′(x)."+TRAP,
   fn:dzQ1(k0,d),
   atext:(k0<0?"−":"")+Math.abs(k0)+"/(x + "+d+")<sup>2</sup>",
   sol:(k0<0?"-":"")+Math.abs(k0)+"/(x+"+d+")^2",
@@ -685,7 +685,7 @@ function genDzMul(rng){
  /* 4) (x²−A)/(x+B) */
  A=ri(rng,1,9);B=ri(rng,1,4);
  t.push({type:"expr",
-  q:"Дана функция f(x) = (x<sup>2</sup> − "+A+")/(x + "+B+"). Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = (x<sup>2</sup> − "+A+")/(x + "+B+")</span>. Найди производную f′(x)."+TRAP,
   fn:dzQ2(B,A),
   atext:"("+polyHtml([[1,2],[2*B,1],[A,0]])+")/(x + "+B+")<sup>2</sup>",
   sol:"("+polyPlain([[1,2],[2*B,1],[A,0]])+")/(x+"+B+")^2",
@@ -707,7 +707,7 @@ function genDzElem1(rng){
  /* 1) y = x^n (натуральный показатель, как 4.38) */
  n=ri(rng,5,20);
  t.push({type:"expr",
-  q:"Дана функция f(x) = x<sup>"+n+"</sup>. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = x<sup>"+n+"</sup></span>. Найди производную f′(x)."+TRAP,
   fn:(function(nn){return function(x){return nn*Math.pow(x,nn-1)}})(n),
   atext:n+"x<sup>"+(n-1)+"</sup>",sol:n+"x^"+(n-1),
   hint:"(x<sup>n</sup>)′ = n·x<sup>n−1</sup> — формула степенной функции",
@@ -717,7 +717,7 @@ function genDzElem1(rng){
  /* 2) y = многочлен 4-й степени (как 4.39) */
  a=ri(rng,2,9);b=ri(rng,-7,7);while(b===0)b=ri(rng,-7,7);c=ri(rng,-9,9);while(c===0)c=ri(rng,-9,9);d=ri(rng,-12,12);while(d===0)d=ri(rng,-12,12);e=ri(rng,-30,30);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+polyHtml([[a,4],[b,3],[c,2],[d,1],[e,0]])+". Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+polyHtml([[a,4],[b,3],[c,2],[d,1],[e,0]])+"</span>. Найди производную f′(x)."+TRAP,
   fn:(function(aa,bb,cc,dd){return function(x){return 4*aa*Math.pow(x,3)+3*bb*x*x+2*cc*x+dd}})(a,b,c,d),
   atext:polyHtml([[4*a,3],[3*b,2],[2*c,1],[d,0]]),sol:polyPlain([[4*a,3],[3*b,2],[2*c,1],[d,0]]),
   hint:"(k·x<sup>n</sup>)′ = k·n·x<sup>n−1</sup>; производная константы равна 0",
@@ -727,7 +727,7 @@ function genDzElem1(rng){
  /* 3) y = x^(-n) (отрицательный показатель, как 4.40) */
  n=ri(rng,3,12);
  t.push({type:"expr",
-  q:"Дана функция f(x) = x<sup>−"+n+"</sup>. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = x<sup>−"+n+"</sup></span>. Найди производную f′(x)."+TRAP,
   fn:(function(nn){return function(x){return -nn*Math.pow(x,-nn-1)}})(n),
   atext:"−"+n+"x<sup>−"+(n+1)+"</sup>",sol:"-"+n+"x^-"+(n+1),
   hint:"Формула (x<sup>n</sup>)′ = n·x<sup>n−1</sup> верна и для отрицательных n",
@@ -737,7 +737,7 @@ function genDzElem1(rng){
  /* 4) y = k/x^n (как 4.41) */
  k=ri(rng,2,9);n=ri(rng,2,8);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+k+"/x<sup>"+n+"</sup>. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+k+"/x<sup>"+n+"</sup></span>. Найди производную f′(x)."+TRAP,
   fn:(function(kk,nn){return function(x){return -kk*nn*Math.pow(x,-nn-1)}})(k,n),
   atext:"−"+(k*n)+"x<sup>−"+(n+1)+"</sup>",sol:"-"+(k*n)+"x^-"+(n+1),
   hint:"Запиши как k·x<sup>−n</sup> и примени (x<sup>n</sup>)′ = n·x<sup>n−1</sup>",
@@ -753,7 +753,7 @@ function genDzElem2(rng){
  /* 5) y = a^x (как 4.43) */
  a=ri(rng,2,20);while(a===1)a=ri(rng,2,20);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+a+"<sup>x</sup>. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+a+"<sup>x</sup></span>. Найди производную f′(x)."+TRAP,
   fn:(function(aa){return function(x){return Math.pow(aa,x)*Math.log(aa)}})(a),
   atext:a+"<sup>x</sup>·ln "+a,sol:a+"^x*ln("+a+")",
   hint:"(a<sup>x</sup>)′ = a<sup>x</sup>·ln a",
@@ -767,7 +767,7 @@ function genDzElem2(rng){
  var sol6poly=polyPlain([[2*b,1],[c,0]]);
  var sol6=a+"^x*ln("+a+")"+(sol6poly.charAt(0)==="-"?sol6poly:"+"+sol6poly);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+a+"<sup>x</sup>"+signed(b)+"x<sup>2</sup>"+signed(c)+"x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+a+"<sup>x</sup>"+signed(b)+"x<sup>2</sup>"+signed(c)+"x</span>. Найди производную f′(x)."+TRAP,
   fn:(function(aa,bb,cc){return function(x){return Math.pow(aa,x)*Math.log(aa)+2*bb*x+cc}})(a,b,c),
   atext:a+"<sup>x</sup>·ln "+a+signed(2*b)+"x"+signed(c),
   sol:sol6,
@@ -778,7 +778,7 @@ function genDzElem2(rng){
  /* 7) y = log_a(x) (как 4.45) */
  a=ri(rng,2,10);while(a===1)a=ri(rng,2,10);
  t.push({type:"expr",
-  q:"Дана функция f(x) = log<sub>"+a+"</sub> x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = log<sub>"+a+"</sub> x</span>. Найди производную f′(x)."+TRAP,
   fn:(function(aa){return function(x){return 1/(x*Math.log(aa))}})(a),
   atext:"1/(x·ln "+a+")",sol:"1/(x*ln("+a+"))",
   hint:"(log<sub>a</sub> x)′ = 1/(x·ln a)",
@@ -788,7 +788,7 @@ function genDzElem2(rng){
  /* 8) y = k·ln(x) (натуральный логарифм, как 4.45) */
  k=ri(rng,2,9);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+k+"·ln x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+k+"·ln x</span>. Найди производную f′(x)."+TRAP,
   fn:(function(kk){return function(x){return kk/x}})(k),
   atext:k+"/x",sol:k+"/x",
   hint:"(ln x)′ = 1/x; постоянный множитель выносится: (k·ln x)′ = k·(ln x)′",
@@ -804,7 +804,7 @@ function genDzElem3(rng){
  /* 9) y = sin x или y = cos x (как 4.46) */
  if(rng()<0.5){
   t.push({type:"expr",
-   q:"Дана функция f(x) = sin x. Найди производную f′(x)."+TRAP,
+   q:"Дана функция <span class='math'>f(x) = sin x</span>. Найди производную f′(x)."+TRAP,
    fn:function(x){return Math.cos(x)},
    atext:"cos x",sol:"cos(x)",
    hint:"(sin x)′ = cos x",
@@ -812,7 +812,7 @@ function genDzElem3(rng){
     +"<br><b>Ответ:</b> f′(x) = cos x."});
  }else{
   t.push({type:"expr",
-   q:"Дана функция f(x) = cos x. Найди производную f′(x)."+TRAP,
+   q:"Дана функция <span class='math'>f(x) = cos x</span>. Найди производную f′(x)."+TRAP,
    fn:function(x){return -Math.sin(x)},
    atext:"−sin x",sol:"-sin(x)",
    hint:"(cos x)′ = −sin x",
@@ -823,7 +823,7 @@ function genDzElem3(rng){
  k=ri(rng,2,9);
  if(rng()<0.5){
   t.push({type:"expr",
-   q:"Дана функция f(x) = "+k+"·sin x. Найди производную f′(x)."+TRAP,
+   q:"Дана функция <span class='math'>f(x) = "+k+"·sin x</span>. Найди производную f′(x)."+TRAP,
    fn:(function(kk){return function(x){return kk*Math.cos(x)}})(k),
    atext:k+"·cos x",sol:k+"*cos(x)",
    hint:"(sin x)′ = cos x; множитель выносится: (k·sin x)′ = k·cos x",
@@ -832,7 +832,7 @@ function genDzElem3(rng){
     +"<br><b>Ответ:</b> f′(x) = "+k+"·cos x."});
  }else{
   t.push({type:"expr",
-   q:"Дана функция f(x) = "+k+"·cos x. Найди производную f′(x)."+TRAP,
+   q:"Дана функция <span class='math'>f(x) = "+k+"·cos x</span>. Найди производную f′(x)."+TRAP,
    fn:(function(kk){return function(x){return -kk*Math.sin(x)}})(k),
    atext:"−"+k+"·sin x",sol:"-"+k+"*sin(x)",
    hint:"(cos x)′ = −sin x; множитель выносится: (k·cos x)′ = −k·sin x",
@@ -842,7 +842,7 @@ function genDzElem3(rng){
  }
  /* 11) y = tg x (как 4.47) */
  t.push({type:"expr",
-  q:"Дана функция f(x) = tg x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = tg x</span>. Найди производную f′(x)."+TRAP,
   fn:function(x){var c=Math.cos(x);return 1/(c*c)},
   atext:"1/cos<sup>2</sup> x",sol:"1/cos(x)^2",
   hint:"(tg x)′ = 1/cos<sup>2</sup> x",
@@ -851,7 +851,7 @@ function genDzElem3(rng){
  /* 12) y = многочлен + тригонометрическая функция (смешанное, как 4.48) */
  a=ri(rng,2,7);b=ri(rng,2,9);c=ri(rng,-6,6);while(c===0)c=ri(rng,-6,6);
  t.push({type:"expr",
-  q:"Дана функция f(x) = "+a+"x<sup>2</sup>"+signed(b)+"·sin x"+signed(c)+"x. Найди производную f′(x)."+TRAP,
+  q:"Дана функция <span class='math'>f(x) = "+a+"x<sup>2</sup>"+signed(b)+"·sin x"+signed(c)+"x</span>. Найди производную f′(x)."+TRAP,
   fn:(function(aa,bb,cc){return function(x){return 2*aa*x+bb*Math.cos(x)+cc}})(a,b,c),
   atext:(2*a)+"x"+signed(b)+"·cos x"+signed(c),
   sol:(2*a)+"x+"+b+"*cos(x)+"+c,
@@ -1153,7 +1153,7 @@ function genFunc1(rng){
    +"<tr><th>x</th>"+detX+"</tr>"
    +"<tr><th>y</th>"+detY+"</tr></table>";
   t.push({type:"table",
-   q:"Функция задана формулой y = x(x"+nsign+"). Заполни таблицу значений функции."+tableHtml,
+   q:"Функция задана формулой <span class='math'>y = x(x"+nsign+")</span>. Заполни таблицу значений функции."+tableHtml,
    xs:xs,answers:ys,
    hint:"Подставляй каждое значение x в формулу: y = x·(x"+nsign+")",
    detailed:"Подставляем каждое значение x в формулу y = x(x"+nsign+") и заполняем таблицу:"+detTable});
@@ -1180,7 +1180,7 @@ function genFunc2(rng){
   var funcStr=fmtLinear(k,b);
   var yCalc=k*a+b;
   t.push({type:"mc",
-   q:"Принадлежит ли точка ("+a+"; "+c+") графику функции "+funcStr+"?",
+   q:"Принадлежит ли точка ("+a+"; "+c+") графику функции <span class='math'>"+funcStr+"</span>?",
    opts:shuf(rng,["да","нет"]),
    c:onGraph?"да":"нет",
    hint:"Подставь x = "+a+" в формулу и сравни полученный y с "+c,
@@ -1257,7 +1257,7 @@ function genFunc3(rng){
     var svg=drawLinearGraph(p.k,p.b,p.askX);
     return {
       type:"num",
-      q:"На рисунке изображён график функции "+funcStr+". Пользуясь графиком, найди значение функции при x = "+p.askX+"."+svg,
+      q:"На рисунке изображён график функции <span class='math'>"+funcStr+"</span>. Пользуясь графиком, найди значение функции при x = "+p.askX+"."+svg,
       a:ansY,unit:"",
       hint:"Найди на оси x значение "+p.askX+", поднимись по пунктирной линии до графика, затем по горизонтальному пунктиру прочитай значение y",
       detailed:"На графике находим x = "+p.askX+" (вертикальный пунктир), поднимаемся до графика функции и по горизонтальному пунктиру читаем значение на оси y: y = "+yStr+"."

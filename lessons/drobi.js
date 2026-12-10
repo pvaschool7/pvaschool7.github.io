@@ -277,7 +277,7 @@ function genType1(rng){
   if(!fn)return genType1(rng);
 
   /* Заголовок задания */
-  var qText="Представьте в виде дроби: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Представьте в виде дроби: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   /* Подсказка формата ответа */
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу, например <span class='dz-code'>(2*a-3)/(12*a^3)</span>)</span>";
 
@@ -368,7 +368,7 @@ function genType2(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType2(rng);
 
-  var qText="Представьте в виде дроби: "+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Представьте в виде дроби: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу, например <span class='dz-code'>(...)/(...)</span>)</span>";
 
   var det="";
@@ -441,7 +441,7 @@ function genType3(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType3(rng);
 
-  var qText="Представьте в виде дроби: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Представьте в виде дроби: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -518,7 +518,7 @@ function genType4(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType4(rng);
 
-  var qText="Представьте в виде дроби: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Представьте в виде дроби: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -581,7 +581,7 @@ function genType5(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType5(rng);
 
-  var qText="Преобразуйте в дробь выражение: "+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml())+" + "+frac(n3.toHtml(),den3.toHtml());
+  var qText="Преобразуйте в дробь выражение: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml())+" + "+frac(n3.toHtml(),den3.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -641,7 +641,7 @@ function genType6(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType6(rng);
 
-  var qText="Преобразуйте в дробь выражение: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+" − "+frac(n3.toHtml(),den3.toHtml());
+  var qText="Преобразуйте в дробь выражение: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+" − "+frac(n3.toHtml(),den3.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -701,7 +701,7 @@ function genType7(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType7(rng);
 
-  var qText="Преобразуйте в дробь выражение: "+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml())+" − "+frac(n3.toHtml(),den3.toHtml());
+  var qText="Преобразуйте в дробь выражение: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" + "+frac(n2.toHtml(),den2.toHtml())+" − "+frac(n3.toHtml(),den3.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -767,7 +767,7 @@ function genType8(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType8(rng);
 
-  var qText="Преобразуйте в дробь выражение: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+" + "+frac(n3.toHtml(),den3.toHtml());
+  var qText="Преобразуйте в дробь выражение: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+" + "+frac(n3.toHtml(),den3.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -823,7 +823,7 @@ function genType9(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType9(rng);
 
-  var qText="Выполните вычитание дробей: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Выполните вычитание дробей: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";
@@ -896,7 +896,7 @@ function genType10(rng){
   var fn=makeFn(resNum,resDen);
   if(!fn)return genType10(rng);
 
-  var qText="Выполните вычитание дробей: "+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml());
+  var qText="Выполните вычитание дробей: <span class='math'>"+frac(n1.toHtml(),den1.toHtml())+" − "+frac(n2.toHtml(),den2.toHtml())+"</span>";
   var note=" <span style='color:var(--mute);font-size:14px'>(введите формулу)</span>";
 
   var det="";

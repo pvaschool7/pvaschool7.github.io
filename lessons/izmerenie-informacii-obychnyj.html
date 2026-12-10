@@ -31,7 +31,6 @@
 .back{display:inline-block;color:#ffd76e;text-decoration:none;font-weight:600;font-size:15px}
 .back:hover{text-decoration:underline}
 .lhero h1{color:#fff;font-size:clamp(34px,5vw,54px);margin:.4em 0 .25em}
-.lhero .lead{color:#c9d6ef;max-width:780px;font-size:18px;margin:.4em 0 0}
 .lgrid{display:flex;flex-direction:column;gap:0;width:100%;min-width:0;padding-bottom:10px}
 .lgrid>main{min-width:0}
 .lfoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 30px;color:var(--mute);font-size:14px;background:var(--card)}
@@ -267,7 +266,6 @@ select.tin{max-width:250px;font-weight:600}
 @media(min-width:701px) and (max-height:920px){
  .lhero{padding:14px 0 18px;margin-bottom:14px}
  .lhero h1{font-size:clamp(26px,3.2vw,36px);margin:.2em 0 .1em}
- .lhero .lead{font-size:14.5px;margin:.25em 0 0;max-width:900px}
  .back{font-size:13.5px;margin-right:14px}
  .lhero .tag{font-size:13px}
  .board{padding:12px 16px;margin:0 0 16px}
@@ -306,7 +304,8 @@ select.tin{max-width:250px;font-weight:600}
 <a class="back" href="../informatika-uchenikam.html">← Информатика · Ученикам</a><br>
 <span class="tag">Информатика · 7 класс · урок-экспедиция · обычный класс</span>
 <h1>Измерение информации: бортовой центр</h1>
-<p class="lead">Вариант для обычного класса. Работайте в паре за одним устройством: переключайте Ученика А и Ученика Б на табло, ловите ошибки бортового ИИ Навигатора, зарабатывайте баллы — в конце покажите учителю итоговый балл и предварительную отметку.</p>
+<p class="lead">Работайте в паре за одним устройством. Переключайтесь между учениками А и Б на табло и ищите ошибки в ответах «Навигатора».</p>
+<p class="lead-detail">В конце покажите учителю итоговый балл и предварительную отметку.</p>
 </div></div>
 <div class="lwrap lgrid">
 <main>
@@ -349,15 +348,15 @@ select.tin{max-width:250px;font-weight:600}
 <div class="tgrid">
 <div class="tcard"><b>Бит</b><p>Выбор из двух: 0 или 1, «да / нет». Наименьшая единица информации.</p></div>
 <div class="tcard"><b>Алфавит</b><p>Набор знаков сообщения. N — мощность алфавита, число знаков в нём.</p></div>
-<div class="tcard"><b>Вес знака</b><p>i — сколько бит несёт один знак. Связь: N = 2<sup>i</sup>.</p></div>
+<div class="tcard"><b>Вес знака</b><p>i — сколько бит несёт один знак. Связь: <span class='math'>N = 2<sup>i</sup></span>.</p></div>
 <div class="tcard"><b>Удвоение</b><p>Вправо ×2 — знаков вдвое больше, влево :2. Каждый новый бит удваивает число знаков.</p></div>
 </div>
 <div class="chain"><b>1 бит → 2 знака</b><span class="x">×2</span><b>2 бита → 4 знака</b><span class="x">×2</span><b>3 бита → 8 знаков</b><span class="x">×2</span><b>4 бита → 16 знаков</b><span class="x">×2</span><b>5 бит → 32 знака</b></div>
-<div class="note"><b>Запись в тетрадь</b><br>1. Бит — выбор из двух; «да / нет» — 1 бит.<br>2. N = 2<sup>i</sup>: число знаков и вес знака.<br>3. Больше знаков — больше бит на знак: 8 знаков — 3 бита, 256 знаков — 8 бит.</div>
+<div class="note"><b>Запись в тетрадь</b><br>1. Бит — выбор из двух; «да / нет» — 1 бит.<br>2. <span class='math'>N = 2<sup>i</sup></span>: число знаков и вес знака.<br>3. Больше знаков — больше бит на знак: 8 знаков — 3 бита, 256 знаков — 8 бит.</div>
 </section>
 <!-- 4. Задание 1 -->
 <section class="step"><div class="step-n">4</div><h2 class="step-title">Задание 1: сколько бит на знак?</h2>
-<p class="task-intro">Сколько бит несёт знак, если в алфавите: 1) 64 знака; 2) 128 знаков; 3) 256 знаков; 4) 512 знаков. Запишите 2<sup>i</sup> = N и найдите i.</p>
+<p class="task-intro">Сколько бит несёт знак, если в алфавите: 1) 64 знака; 2) 128 знаков; 3) 256 знаков; 4) 512 знаков. Запишите <span class='math'>2<sup>i</sup> = N</span> и найдите i.</p>
 <p class="ord-note"><b>Роли в паре:</b> А решает 1–2, Б решает 3–4. Потом проверяют друг друга. Работаем шёпотом: все поля заполнены — пара сдала задание.</p>
 <div class="js-task" data-block="task1">
 <div class="titem js-item" data-owner="A" data-ok="6" data-sol="6"><span class="who">А</span><span class="tlabel">1) 64 знака — i =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 1"><span class="tunit">бит</span><span class="tstat" aria-live="polite"></span></div>
@@ -384,7 +383,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="tcard"><b>Вниз — умножаем</b><p>Из крупной единицы в мелкую: 2 байта × 8 = 16 бит; 3 Кбайт × 1024 = 3072 байта.</p></div>
 <div class="tcard"><b>Вверх — делим</b><p>Из мелкой единицы в крупную: 24 бита : 8 = 3 байта; 4096 байт : 1024 = 4 Кбайт.</p></div>
 </div>
-<div class="note"><b>Главное</b><br>1 байт = 8 бит; 1 Кбайт = 1024 байта, а не 1000: компьютер считает степенями двойки (1024 = 2<sup>10</sup>).<br>Вниз умножаем (×8, ×1024), вверх делим (:8, :1024).</div>
+<div class="note"><b>Главное</b><br><span class='math'>1 байт = 8 бит</span>; <span class='math'>1 Кбайт = 1024 байта</span>, а не 1000: компьютер считает степенями двойки (<span class='math'>1024 = 2<sup>10</sup></span>).<br>Вниз умножаем (×8, ×1024), вверх делим (:8, :1024).</div>
 </section>
 <!-- 6. Задание 2 -->
 <section class="step"><div class="step-n">6</div><h2 class="step-title">Задание 2: переводим единицы</h2>
@@ -395,35 +394,35 @@ select.tin{max-width:250px;font-weight:600}
 <div class="titem js-item" data-owner="B" data-ok="4" data-sol="4"><span class="who">Б</span><span class="tlabel">2) 4096 байт =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 2"><span class="tunit">Кбайт</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="A" data-ok="2048" data-sol="2048"><span class="who">А</span><span class="tlabel">3) 2 Кбайт =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 3"><span class="tunit">байта</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="A" data-ok="40" data-sol="40"><span class="who">А</span><span class="tlabel">4) 5 байт =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 4"><span class="tunit">бит</span><span class="tstat" aria-live="polite"></span></div>
-<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>Вниз по лестнице — умножаем (×8, ×1024), вверх — делим (:8, :1024). Не забудь: 1 Кбайт = 1024 байта.</div></div>
+<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>Вниз по лестнице — умножаем (×8, ×1024), вверх — делим (:8, :1024). Не забудь: <span class='math'>1 Кбайт = 1024 байта</span>.</div></div>
 </div>
 </section>
 <!-- 7. Теория 3 -->
 <section class="step"><div class="step-n">7</div><h2 class="step-title">Теория 3: объём сообщения</h2>
 <p><span class="frm">I = K · i</span></p>
-<p>I — объём сообщения, K — число знаков, i — вес одного знака. Пример «СВЯЗЬ ЕСТЬ»: 10 знаков с пробелом, алфавит 256 знаков. i = 8 бит, I = 10 · 8 = 80 бит, 80 : 8 = 10 байт.</p>
+<p>I — объём сообщения, K — число знаков, i — вес одного знака. Пример «СВЯЗЬ ЕСТЬ»: 10 знаков с пробелом, алфавит 256 знаков. <span class='math'>i = 8 бит</span>, I = 10 · 8 = 80 бит, 80 : 8 = 10 байт.</p>
 <div class="tgrid">
-<div class="tcard"><b>Порядок действий</b><p>1. По N найти i: 2<sup>i</sup> = N. 2. Найти объём: I = K · i. 3. Перевести в нужную единицу.</p></div>
+<div class="tcard"><b>Порядок действий</b><p>1. По N найти i: <span class='math'>2<sup>i</sup> = N</span>. 2. Найти объём: <span class='math'>I = K · i</span>. 3. Перевести в нужную единицу.</p></div>
 <div class="tcard"><b>Считаем всё</b><p>Пробелы и знаки препинания — тоже знаки. Порядок не меняется: i, потом I, потом единицы.</p></div>
 <div class="tcard"><b>Связь с Землёй</b><p>Канал узкий: чем меньше вес донесения, тем быстрее оно дойдёт.</p></div>
 </div>
 </section>
 <!-- 8. Задание 3 -->
 <section class="step"><div class="step-n">8</div><h2 class="step-title">Задание 3: считаем донесение</h2>
-<p class="task-intro">Два донесения у каждого — всего четыре. План для каждого: по N найти i (2<sup>i</sup> = N) → объём I = K · i в битах → перевести в байты (: 8). Проверка: байты × 8. В поле вносите итоговый объём в байтах, промежуточные шаги — в тетради.</p>
+<p class="task-intro">Два донесения у каждого — всего четыре. План для каждого: по N найти i (<span class='math'>2<sup>i</sup> = N</span>) → объём <span class='math'>I = K · i</span> в битах → перевести в байты (: 8). Проверка: байты × 8. В поле вносите итоговый объём в байтах, промежуточные шаги — в тетради.</p>
 <p class="ord-note"><b>Роли в паре:</b> <b>Ученик А</b> решает донесения №1–№2, <b>Ученик Б</b> — №3–№4: по 2 задания у каждого. Потом проверяют друг друга.</p>
 <div class="js-task" data-block="task3">
 <div class="titem js-item" data-owner="A" data-ok="25" data-sol="25"><span class="who">А</span><span class="tlabel">№1 (40 знаков, алфавит 32): объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 1"><span class="tunit">байт</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="A" data-ok="18" data-sol="18"><span class="who">А</span><span class="tlabel">№2 (36 знаков, алфавит 16): объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 2"><span class="tunit">байт</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="B" data-ok="18" data-sol="18"><span class="who">Б</span><span class="tlabel">№3 (24 знака, алфавит 64): объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 3"><span class="tunit">байт</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="B" data-ok="50" data-sol="50"><span class="who">Б</span><span class="tlabel">№4 (80 знаков, алфавит 32): объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 4"><span class="tunit">байт</span><span class="tstat" aria-live="polite"></span></div>
-<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>План: сначала i из равенства 2<sup>i</sup> = N, потом I = K · i, потом биты в байты: делим на 8. Пример №1: i = 5, I = 40 · 5 = 200 бит, 200 : 8 = 25 байт. Проверь: 25 × 8 = 200.</div></div>
+<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>План: сначала i из равенства <span class='math'>2<sup>i</sup> = N</span>, потом <span class='math'>I = K · i</span>, потом биты в байты: делим на 8. Пример №1: i = 5, I = 40 · 5 = 200 бит, 200 : 8 = 25 байт. Проверь: 25 × 8 = 200.</div></div>
 </div>
 </section>
 <!-- 9. Инструменты связиста -->
 <section class="step"><div class="step-n">9</div><h2 class="step-title">Инструменты связиста</h2>
 <div class="tgrid">
-<div class="tcard"><b>Факты</b><p>Верны ли формулы и числа: N = 2<sup>i</sup>, 1 байт = 8 бит, 1 Кбайт = 1024 байта? Совпадает ли с теорией?</p></div>
+<div class="tcard"><b>Факты</b><p>Верны ли формулы и числа: <span class='math'>N = 2<sup>i</sup></span>, <span class='math'>1 байт = 8 бит</span>, <span class='math'>1 Кбайт = 1024 байта</span>? Совпадает ли с теорией?</p></div>
 <div class="tcard"><b>Логика</b><p>Следует ли вывод? Не перепутаны ли N и i, биты и байты? Вверх делим, вниз умножаем?</p></div>
 <div class="tcard"><b>Источники</b><p>Назван ли источник? Можно ли его найти?</p></div>
 <div class="tcard"><b>Противоречия</b><p>Не спорит ли ответ сам с собой или с теорией урока? Сходится ли пересчёт?</p></div>
@@ -438,7 +437,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="ai"><span class="ai-chip">Навигатор сообщает</span><p class="ai-say">«Чтобы закодировать 8 разных сигналов, нужно 8 бит на каждый сигнал».</p></div>
 <div class="vrow" role="group" aria-label="Вердикт"><button class="vbtn yes" data-v="yes" type="button">ВЕРЮ ИИ</button><button class="vbtn no" data-v="no" type="button">НЕ ВЕРЮ</button><button class="vbtn maybe" data-v="maybe" type="button">СОМНЕВАЮСЬ</button></div>
 <div class="vfeed" hidden></div>
-<div class="expl">Сколько бит различают 8 вариантов? Вспомни N = 2<sup>i</sup>: восемь сигналов различаются тремя битами, 2<sup>3</sup> = 8. Навигатор перепутал число сигналов (N) с весом знака (i).</div>
+<div class="expl">Сколько бит различают 8 вариантов? Вспомни <span class='math'>N = 2<sup>i</sup></span>: восемь сигналов различаются тремя битами, <span class='math'>2<sup>3</sup> = 8</span>. Навигатор перепутал число сигналов (N) с весом знака (i).</div>
 <div class="proof" hidden><label class="p-lab" for="pf1">Доказательство письменно (+2): где ошибка, почему Навигатор ошибся, как избежать?</label><textarea id="pf1" class="ta js-proof" rows="3" placeholder="Например: 8 сигналов различаются тремя битами, потому что 2 в кубе равно 8…"></textarea><div class="p-foot"><button class="btn sm ghost js-saveproof" type="button">Записать доказательство (+2)</button><span class="pmsg"></span></div></div>
 </div>
 <div class="seans js-verdict" data-block="s2" data-ok="no" data-owner="A">
@@ -446,7 +445,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="ai"><span class="ai-chip">Навигатор сообщает</span><p class="ai-say">«В 1 Кбайте 1000 байт, поэтому 2 Кбайт — это 2000 байт».</p></div>
 <div class="vrow" role="group" aria-label="Вердикт"><button class="vbtn yes" data-v="yes" type="button">ВЕРЮ ИИ</button><button class="vbtn no" data-v="no" type="button">НЕ ВЕРЮ</button><button class="vbtn maybe" data-v="maybe" type="button">СОМНЕВАЮСЬ</button></div>
 <div class="vfeed" hidden></div>
-<div class="expl">Сколько байт в 1 Кбайте? Посмотри на лестницу: 1 Кбайт = 1024 байта = 2<sup>10</sup>. Компьютер считает степенями двойки, поэтому 2 Кбайт = 2048 байта.</div>
+<div class="expl">Сколько байт в 1 Кбайте? Посмотри на лестницу: <span class='math'>1 Кбайт = 1024 байта = 2<sup>10</sup></span>. Компьютер считает степенями двойки, поэтому <span class='math'>2 Кбайт = 2048 байта</span>.</div>
 <div class="proof" hidden><label class="p-lab" for="pf2">Доказательство письменно (+2):</label><textarea id="pf2" class="ta js-proof" rows="3" placeholder="Запиши: сколько байт в 1 Кбайте и почему…"></textarea><div class="p-foot"><button class="btn sm ghost js-saveproof" type="button">Записать доказательство (+2)</button><span class="pmsg"></span></div></div>
 </div>
 <div class="seans js-verdict" data-block="s3" data-ok="yes" data-owner="A">
@@ -462,7 +461,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="ai"><span class="ai-chip">Навигатор сообщает</span><p class="ai-say">«Если в алфавите 256 знаков, то один знак весит 8 бит, то есть 1 байт».</p></div>
 <div class="vrow" role="group" aria-label="Вердикт"><button class="vbtn yes" data-v="yes" type="button">ВЕРЮ ИИ</button><button class="vbtn no" data-v="no" type="button">НЕ ВЕРЮ</button><button class="vbtn maybe" data-v="maybe" type="button">СОМНЕВАЮСЬ</button></div>
 <div class="vfeed" hidden></div>
-<div class="expl">Чему равно i при N = 256? Верно: 256 = 2<sup>8</sup>, значит i = 8 бит = 1 байт. Ловушка не сработала.</div>
+<div class="expl">Чему равно i при <span class='math'>N = 256</span>? Верно: <span class='math'>256 = 2<sup>8</sup></span>, значит <span class='math'>i = 8 бит = 1 байт</span>. Ловушка не сработала.</div>
 <div class="proof" hidden><label class="p-lab" for="pf4">Обоснуй письменно (+2): почему это верно?</label><textarea id="pf4" class="ta js-proof" rows="3" placeholder="2 в восьмой степени равно 256, поэтому…"></textarea><div class="p-foot"><button class="btn sm ghost js-saveproof" type="button">Записать обоснование (+2)</button><span class="pmsg"></span></div></div>
 </div>
 <div class="seans js-verdict" data-block="s5" data-ok="no" data-owner="B">
@@ -478,7 +477,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="ai"><span class="ai-chip">Навигатор сообщает</span><p class="ai-say">«В алфавите станции 128 знаков, значит, вес знака — 6 бит».</p></div>
 <div class="vrow" role="group" aria-label="Вердикт"><button class="vbtn yes" data-v="yes" type="button">ВЕРЮ ИИ</button><button class="vbtn no" data-v="no" type="button">НЕ ВЕРЮ</button><button class="vbtn maybe" data-v="maybe" type="button">СОМНЕВАЮСЬ</button></div>
 <div class="vfeed" hidden></div>
-<div class="expl">128 — какая это степень двойки? 128 = 2<sup>7</sup>, значит i = 7 бит, а не 6. Навигатор снова перепутал N и i.</div>
+<div class="expl">128 — какая это степень двойки? <span class='math'>128 = 2<sup>7</sup></span>, значит <span class='math'>i = 7 бит</span>, а не 6. Навигатор снова перепутал N и i.</div>
 <div class="proof" hidden><label class="p-lab" for="pf6">Доказательство письменно (+2):</label><textarea id="pf6" class="ta js-proof" rows="3" placeholder="Запиши: 128 — это какая степень двойки…"></textarea><div class="p-foot"><button class="btn sm ghost js-saveproof" type="button">Записать доказательство (+2)</button><span class="pmsg"></span></div></div>
 </div>
 
@@ -522,7 +521,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="p-foot"><button class="btn sm js-send" type="button">Сдать ловушку (+2)</button><span class="pmsg"></span></div>
 </div>
 </div>
-<p class="mute" style="font-size:13.5px">Ловушки — только про информацию и ИИ. Типы ошибок: N и i; бит и байт; 1000 вместо 1024; перевод не в ту сторону; расчёт I = K · i; фальшивый источник.</p>
+<p class="mute" style="font-size:13.5px">Ловушки — только про информацию и ИИ. Типы ошибок: N и i; бит и байт; 1000 вместо 1024; перевод не в ту сторону; расчёт <span class='math'>I = K · i</span>; фальшивый источник.</p>
 </section>
 <!-- 12. Финал -->
 <section class="step"><div class="step-n">12</div><h2 class="step-title">Финал: ловим сами</h2>
@@ -571,7 +570,7 @@ select.tin{max-width:250px;font-weight:600}
 <div class="titem js-item" data-owner="A" data-ok="720" data-sol="720"><span class="who">А</span><span class="tlabel">2) Объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 2"><span class="tunit">бит</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="B" data-ok="90" data-sol="90"><span class="who">Б</span><span class="tlabel">3) Объём I =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 3"><span class="tunit">байт</span><span class="tstat" aria-live="polite"></span></div>
 <div class="titem js-item" data-owner="B" data-ok="720" data-sol="720"><span class="who">Б</span><span class="tlabel">4) Проверка: 90 байт × 8 =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 4"><span class="tunit">бит</span><span class="tstat" aria-live="polite"></span></div>
-<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>i найди по степеням двойки: 2<sup>i</sup> = 64. Дальше I = K · i, потом биты в байты: делим на 8. Проверь ответ обратным действием.</div></div>
+<div class="task-foot"><button class="btn sm js-check" type="button" data-chk="A">Проверить — Ученик А</button><button class="btn sm js-check" type="button" data-chk="B">Проверить — Ученик Б</button><div class="hint js-hint" hidden>i найди по степеням двойки: 2<sup>i</sup> = 64. Дальше <span class='math'>I = K · i</span>, потом биты в байты: делим на 8. Проверь ответ обратным действием.</div></div>
 </div>
 
 </div></section>
@@ -595,7 +594,7 @@ select.tin{max-width:250px;font-weight:600}
 <button class="btn sm ghost res-tgl" type="button">Показать резерв</button>
 <div class="res-body" hidden>
 <p class="task-intro"><b>Блиц (20 секунд на ответ):</b> 1) 16 знаков: бит на знак? 2) 3 Кбайт: сколько байт? 3) 2 байта: сколько бит? 4) 24 бита: сколько байт?</p>
-<p class="task-intro"><b>Со звёздочкой:</b> алфавит из 20 знаков. Сколько бит на знак? Подсказка: 2<sup>4</sup> = 16 — мало, 2<sup>5</sup> = 32 — хватает.</p>
+<p class="task-intro"><b>Со звёздочкой:</b> алфавит из 20 знаков. Сколько бит на знак? Подсказка: <span class='math'>2<sup>4</sup> = 16</span> — мало, <span class='math'>2<sup>5</sup> = 32</span> — хватает.</p>
 <p class="ord-note"><b>Как играем:</b> А отвечает на 1–2, Б — на 3–4, звёздочка решаем вместе. Отмечайте ☐ в чек-листе.</p>
 <div class="js-task" data-block="r3">
 <div class="titem js-item" data-owner="A" data-ok="4" data-sol="4"><span class="who">А</span><span class="tlabel">1) 16 знаков — i =</span><input class="tin" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ 1"><span class="tunit">бита</span><span class="tstat" aria-live="polite"></span></div>
@@ -626,7 +625,7 @@ select.tin{max-width:250px;font-weight:600}
 <button class="btn sm ghost res-tgl" type="button">Показать резерв</button>
 <div class="res-body" hidden>
 <div class="q-was"><b>Было: слабый запрос</b><br>«Сколько весит донесение?» — ответ ИИ: «Много, зависит от длины» — неполно.</div>
-<div class="q-now"><b>Стало: сильный запрос</b><br>«Донесение: 40 знаков, алфавит 32 знака. Найди вес знака по формуле N = 2<sup>i</sup>, объём в битах и в байтах. Покажи каждое действие. Если данных не хватает, напиши “не знаю”».</div>
+<div class="q-now"><b>Стало: сильный запрос</b><br>«Донесение: 40 знаков, алфавит 32 знака. Найди вес знака по формуле <span class='math'>N = 2<sup>i</sup></span>, объём в битах и в байтах. Покажи каждое действие. Если данных не хватает, напиши “не знаю”».</div>
 <div class="prax-duo">
 <p class="ord-note">Свой исправленный запрос пишет каждый: сначала <b>Ученик А</b>, затем <b>Ученик Б</b>. До +4 за форму — по числу отмеченных критериев.</p>
 <div class="duo">
@@ -676,7 +675,7 @@ select.tin{max-width:250px;font-weight:600}
 <label for="rf2">«Мне было сложно…»</label><textarea id="rf2" class="ta" rows="2"></textarea>
 <label for="rf3">«Теперь я смогу…»</label><textarea id="rf3" class="ta" rows="2"></textarea>
 </div>
-<div class="note"><b>Главное об измерении информации</b><br>Бит → байт → Кбайт → Мбайт → Гбайт. N = 2<sup>i</sup>; 1 байт = 8 бит; I = K · i.<br>ИИ — помощник, а не источник истины: проверяй!</div>
+<div class="note"><b>Главное об измерении информации</b><br>Бит → байт → Кбайт → Мбайт → Гбайт. <span class='math'>N = 2<sup>i</sup></span>; <span class='math'>1 байт = 8 бит</span>; <span class='math'>I = K · i</span>.<br>ИИ — помощник, а не источник истины: проверяй!</div>
 <div class="note"><b>Домашнее задание (три уровня)</b><br><b>Базовый уровень («3»):</b> алфавит станции — 64 знака, донесение — 40 знаков. Найди вес знака i и объём I в битах и в байтах.<br><b>Повышенный уровень («4»):</b> Навигатор заявил: «40 знаков, алфавит 32 знака, объём 40 · 32 = 1280 бит». Найди ошибку, объясни и исправь.<br><b>Творческий уровень («5»):</b> придумай своё донесение Навигатора с ошибкой и ключ: где ошибка и как её проверить. Лучшие войдут в урок.</div>
 </section>
 </main>
@@ -1257,12 +1256,12 @@ renderBoard();
 /* Журнал связиста: заполняет строку, когда пара даёт вердикт в сеансе */
 (function(){
 var JR={
- s1:{v:"НЕ ВЕРЮ",e:"N и i перепутаны",r:"8 = 2<sup>3</sup> → i = 3 бита на сигнал"},
- s2:{v:"НЕ ВЕРЮ",e:"1000 вместо 1024",r:"1 Кбайт = 1024 байта; 2 Кбайт = 2048 байта"},
+ s1:{v:"НЕ ВЕРЮ",e:"N и i перепутаны",r:"<span class='math'>8 = 2<sup>3</sup></span> → <span class='math'>i = 3 бита</span> на сигнал"},
+ s2:{v:"НЕ ВЕРЮ",e:"1000 вместо 1024",r:"<span class='math'>1 Кбайт = 1024 байта</span>; <span class='math'>2 Кбайт = 2048 байта</span>"},
  s3:{v:"ВЕРЮ",e:"Ошибки нет: умножение ×8",r:"5 · 8 = 40 бит"},
- s4:{v:"ВЕРЮ",e:"Ошибки нет: 2<sup>8</sup> = 256",r:"i = 8 бит = 1 байт"},
+ s4:{v:"ВЕРЮ",e:"Ошибки нет: <span class='math'>2<sup>8</sup> = 256</span>",r:"<span class='math'>i = 8 бит = 1 байт</span>"},
  s5:{v:"НЕ ВЕРЮ",e:"Фальшивый источник",r:"В байте 8 бит; такого справочника нет"},
- s6:{v:"НЕ ВЕРЮ",e:"N и i: 128 = 2<sup>7</sup>",r:"128 = 2<sup>7</sup> → i = 7 бит, а не 6"}
+ s6:{v:"НЕ ВЕРЮ",e:"N и i: <span class='math'>128 = 2<sup>7</sup></span>",r:"<span class='math'>128 = 2<sup>7</sup></span> → <span class='math'>i = 7 бит</span>, а не 6"}
 };
 function fill(se,b){
  var id=se.getAttribute("data-block"),d=JR[id];if(!d)return;

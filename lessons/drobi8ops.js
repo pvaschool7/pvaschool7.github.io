@@ -119,7 +119,7 @@ function genO1(rng){
   var g=gcd(a1+a2,d);
   var rN=mono((a1+a2)/g,{v:1}); rN.vars={}; rN.vars[v]=1;
   var rD=mono(d/g,{});
-  var q="<p>Выполните сложение: "+frac(monoToStr(n1),String(d))+" + "+frac(monoToStr(n2),String(d))+"."+NOTE+"</p>";
+  var q="<p>Выполните сложение: <span class='math'>"+frac(monoToStr(n1),String(d))+" + "+frac(monoToStr(n2),String(d))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),String(d))+" + "+frac(monoToStr(n2),String(d))+"</text>";
   qsvg+=svgEnd();
@@ -155,7 +155,7 @@ function genO2(rng){
   var g=gcd(diff,d);
   var rN=mono(diff/g,{}); rN.vars={}; rN.vars[v]=1;
   var rD=mono(d/g,{});
-  var q="<p>Выполните вычитание: "+frac(monoToStr(n1),String(d))+" − "+frac(monoToStr(n2),String(d))+"."+NOTE+"</p>";
+  var q="<p>Выполните вычитание: <span class='math'>"+frac(monoToStr(n1),String(d))+" − "+frac(monoToStr(n2),String(d))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),String(d))+" − "+frac(monoToStr(n2),String(d))+"</text>";
   qsvg+=svgEnd();
@@ -195,7 +195,7 @@ function genO3(rng){
   var rC=resNumC/g, rD=L/g;
   var rN=mono(rC,{}); rN.vars={}; rN.vars[v]=1;
   var rDM=mono(rD,{});
-  var q="<p>Выполните действие: "+frac(monoToStr(n1),String(m))+" "+op+" "+frac(monoToStr(n2),String(n))+"."+NOTE+"</p>";
+  var q="<p>Выполните действие: <span class='math'>"+frac(monoToStr(n1),String(m))+" "+op+" "+frac(monoToStr(n2),String(n))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),String(m))+" "+op+" "+frac(monoToStr(n2),String(n))+"</text>";
   qsvg+=svgEnd();
@@ -241,7 +241,7 @@ function genO4(rng){
   var denCommonText=v1+"^2"+v2;
   var g=gcd(Math.abs(op==="+"?a+b:a-b),1); /* всегда 1 для алгебраической */
   var solText=frac(numStr,denCommon);
-  var q="<p>Выполните действие: "+frac(a,v1+v2)+" "+op+" "+frac(b,v1+"<sup>2</sup>"+v2)+"."+NOTE+"</p>";
+  var q="<p>Выполните действие: <span class='math'>"+frac(a,v1+v2)+" "+op+" "+frac(b,v1+"<sup>2</sup>"+v2)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(a,v1+v2)+" "+op+" "+frac(b,v1+"<sup>2</sup>"+v2)+"</text>";
   qsvg+=svgEnd();
@@ -278,7 +278,7 @@ function genO5(rng){
   pN.c=pN.c/g; pD.c=pD.c/g;
   for(var k in pN.vars){if(pD.vars[k]){var mn=Math.min(pN.vars[k],pD.vars[k]);pN.vars[k]-=mn;pD.vars[k]-=mn;}}
   if(pD.c<0){pN.c=-pN.c;pD.c=-pD.c;}
-  var q="<p>Выполните умножение: "+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+"."+NOTE+"</p>";
+  var q="<p>Выполните умножение: <span class='math'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+"</text>";
   qsvg+=svgEnd();
@@ -311,7 +311,7 @@ function genO6(rng){
   var den1Str=va;
   var num2Str=va;
   var den2Str=v1+"+"+v2;
-  var q="<p>Выполните умножение: "+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"."+NOTE+"</p>";
+  var q="<p>Выполните умножение: <span class='math'>"+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,100,"Дано");
   qsvg+="<text x='320' y='60' font-size='18' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"</text>";
   qsvg+=svgEnd();
@@ -348,7 +348,7 @@ function genO7(rng){
   pN.c=pN.c/g; pD.c=pD.c/g;
   for(var k in pN.vars){if(pD.vars[k]){var mn=Math.min(pN.vars[k],pD.vars[k]);pN.vars[k]-=mn;pD.vars[k]-=mn;}}
   if(pD.c<0){pN.c=-pN.c;pD.c=-pD.c;}
-  var q="<p>Выполните деление: "+frac(monoToStr(n1),monoToStr(d1))+" ÷ "+frac(monoToStr(n2),monoToStr(d2))+"."+NOTE+"</p>";
+  var q="<p>Выполните деление: <span class='math'>"+frac(monoToStr(n1),monoToStr(d1))+" ÷ "+frac(monoToStr(n2),monoToStr(d2))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),monoToStr(d1))+" ÷ "+frac(monoToStr(n2),monoToStr(d2))+"</text>";
   qsvg+=svgEnd();
@@ -392,7 +392,7 @@ function genO8(rng){
   pN.c=pN.c/g; pD.c=pD.c/g;
   for(var k in pN.vars){if(pD.vars[k]){var mn=Math.min(pN.vars[k],pD.vars[k]);pN.vars[k]-=mn;pD.vars[k]-=mn;}}
   if(pD.c<0){pN.c=-pN.c;pD.c=-pD.c;}
-  var q="<p>Выполните действия: "+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" ÷ "+frac(monoToStr(n3),monoToStr(d3))+"."+NOTE+"</p>";
+  var q="<p>Выполните действия: <span class='math'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" ÷ "+frac(monoToStr(n3),monoToStr(d3))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,100,"Дано");
   qsvg+="<text x='320' y='60' font-size='17' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" ÷ "+frac(monoToStr(n3),monoToStr(d3))+"</text>";
   qsvg+=svgEnd();
@@ -421,7 +421,7 @@ function genO9(rng){
   var v1=pick(rng,["a","x","m"]), v2=pick(rng,["b","y","n"]);
   while(v2===v1)v2=pick(rng,["b","y","n"]);
   /* v1/v2 + v2/v1 = (v1² + v2²)/(v1·v2) */
-  var q="<p>Упростите выражение: "+frac(v1,v2)+" + "+frac(v2,v1)+"."+NOTE+"</p>";
+  var q="<p>Упростите выражение: <span class='math'>"+frac(v1,v2)+" + "+frac(v2,v1)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(v1,v2)+" + "+frac(v2,v1)+"</text>";
   qsvg+=svgEnd();
@@ -449,7 +449,7 @@ function genO10(rng){
   while(v2===v1)v2=pick(rng,["b","y","n"]);
   var av=ri(rng,3,12), bv=ri(rng,1,av-1);
   var res=av-bv;
-  var q="<p>Упростите выражение "+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+" и найдите его значение при "+v1+" = "+av+", "+v2+" = "+bv+"."+NOTE+"</p>";
+  var q="<p>Упростите выражение <span class='math'>"+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+"</span> и найдите его значение при "+v1+" = "+av+", "+v2+" = "+bv+"."+NOTE+"</p>";
   var qsvg=svgCanvas(640,110,"Дано");
   qsvg+="<text x='320' y='55' font-size='18' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+"</text>";
   qsvg+="<text x='320' y='92' font-size='15' fill='#5d6b7a' text-anchor='middle'>при "+v1+" = "+av+", "+v2+" = "+bv+"</text>";

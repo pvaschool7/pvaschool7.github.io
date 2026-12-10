@@ -288,7 +288,7 @@ function gen5_6a(rng){
   var dStr="f'(x) = "+(3*a)+"x² + "+(2*b)+"x = x("+(3*a)+"x + "+(2*b)+")";
   var critStr="x = 0, x = "+fmtFrac(-2*b/(3*a));
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+fHtml+" на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+fHtml+"</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,
     sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"Найдите f'(x), приравняйте к нулю, проверьте концы и критические точки",
@@ -303,7 +303,7 @@ function gen5_6b(rng){
   var ex=findExtrema(f,lo,hi);
   var fHtml=a+"x<sup>3</sup> "+(b<0?"−":"+")+" "+Math.abs(b)+"x";
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+fHtml+" на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+fHtml+"</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,
     sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 3ax² + b — квадратное уравнение",
@@ -319,7 +319,7 @@ function gen5_6v(rng){
   var ex=findExtrema(f,lo,hi);
   var fHtml=a+"x<sup>4</sup> "+(b<0?"−":"+")+" "+Math.abs(b)+"x<sup>3</sup> + "+c;
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+fHtml+" на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+fHtml+"</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,
     sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 4ax³ + 3bx² = x²(4ax + 3b)",
@@ -334,7 +334,7 @@ function gen5_6g(rng){
   var fHtml="x<sup>4</sup> − "+A+"x<sup>2</sup>";
   var sq=Math.sqrt(A/2);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+fHtml+" на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+fHtml+"</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,
     sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 4x³ − "+(2*A)+"x = 2x(2x² − "+A+")",
@@ -351,7 +351,7 @@ function gen5_7a(rng){
   var f=function(x){return Math.cbrt(x);};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = ∛x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = ∛x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"Функция монотонно возрастает — экстремумы на концах",
     detailed:buildSolution(f,lo,hi,ex,"∛x","f'(x) = 1/(3∛<span style='text-decoration:overline;text-decoration-thickness:1.5px'>x²</span>) > 0 — монотонно возрастает","нет (функция монотонна)")
@@ -362,7 +362,7 @@ function gen5_7b(rng){
   var f=function(x){return Math.sign(x)*Math.pow(Math.abs(x),1/5);};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = ⁵√x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = ⁵√x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"Функция монотонно возрастает — экстремумы на концах",
     detailed:buildSolution(f,lo,hi,ex,"⁵√x","f'(x) = 1/(5·⁵√<span style='text-decoration:overline;text-decoration-thickness:1.5px'>x⁴</span>) > 0 — монотонно возрастает","нет (функция монотонна)")
@@ -374,7 +374,7 @@ function gen5_7v(rng){
   var ex=findExtrema(f,1e-9,hi); /* (0; hi] */
   var crit=A*A/4;
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+A+"√x − x на промежутке (0; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+A+"√x − x</span> на промежутке (0; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = "+A+"/(2√x) − 1 = 0 → x = "+fmt(crit),
     detailed:buildSolution(f,1e-9,hi,ex,A+"√x − x","f'(x) = "+A+"/(2√x) − 1 = 0 → x = "+fmt(crit),"x = "+fmt(crit))
@@ -386,7 +386,7 @@ function gen5_7g(rng){
   var ex=findExtrema(f,1e-9,hi);
   var crit=A*A/4;
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = "+A+"√x − x на промежутке (0; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = "+A+"√x − x</span> на промежутке (0; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = "+A+"/(2√x) − 1 = 0 → x = "+fmt(crit),
     detailed:buildSolution(f,1e-9,hi,ex,A+"√x − x","f'(x) = "+A+"/(2√x) − 1 = 0 → x = "+fmt(crit),"x = "+fmt(crit))
@@ -402,7 +402,7 @@ function gen5_8a(rng){
   var f=function(x){return Math.exp(x)-x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = eˣ − x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = eˣ − x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = eˣ − 1 = 0 → x = 0",
     detailed:buildSolution(f,lo,hi,ex,"eˣ − x","f'(x) = eˣ − 1 = 0 → x = 0","x = 0")
@@ -413,7 +413,7 @@ function gen5_8b(rng){
   var f=function(x){return Math.exp(x)-x*Math.E;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = eˣ − xe на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = eˣ − xe</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = eˣ − e = 0 → x = 1",
     detailed:buildSolution(f,lo,hi,ex,"eˣ − xe","f'(x) = eˣ − e = 0 → x = 1","x = 1")
@@ -423,7 +423,7 @@ function gen5_8v(rng){
   var f=function(x){return Math.sin(2*x)-x;};
   var ex=findExtrema(f,-Math.PI,Math.PI);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = sin 2x − x на отрезке [−π; π]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = sin 2x − x</span> на отрезке [−π; π]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 2cos 2x − 1 = 0 → cos 2x = ½ → 2x = ±π/3",
     detailed:buildSolution(f,-Math.PI,Math.PI,ex,"sin 2x − x","f'(x) = 2cos 2x − 1 = 0 → cos 2x = ½ → x = ±π/6","x = ±π/6")
@@ -433,7 +433,7 @@ function gen5_8g(rng){
   var f=function(x){return Math.cos(2*x)+x;};
   var ex=findExtrema(f,-Math.PI,Math.PI);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = cos 2x + x на отрезке [−π; π]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = cos 2x + x</span> на отрезке [−π; π]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = −2sin 2x + 1 = 0 → sin 2x = ½",
     detailed:buildSolution(f,-Math.PI,Math.PI,ex,"cos 2x + x","f'(x) = −2sin 2x + 1 = 0 → sin 2x = ½","x = π/12, x = 5π/12")
@@ -449,7 +449,7 @@ function gen5_10a(rng){
   var f=function(x){return x*x*x-3*x*x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = x³ − 3x² на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = x³ − 3x²</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 3x² − 6x = 3x(x − 2)",
     detailed:buildSolution(f,lo,hi,ex,"x³ − 3x²","f'(x) = 3x² − 6x = 3x(x − 2) = 0","x = 0, x = 2")
@@ -460,7 +460,7 @@ function gen5_10b(rng){
   var f=function(x){return x*x*x+3*x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = x³ + 3x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = x³ + 3x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 3x² + 3 > 0 — монотонно возрастает",
     detailed:buildSolution(f,lo,hi,ex,"x³ + 3x","f'(x) = 3x² + 3 > 0 — монотонно возрастает","нет (монотонна)")
@@ -471,7 +471,7 @@ function gen5_10v(rng){
   var f=function(x){return 2*x*x*x-6*x*x+9;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = 2x³ − 6x² + 9 на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = 2x³ − 6x² + 9</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 6x² − 12x = 6x(x − 2)",
     detailed:buildSolution(f,lo,hi,ex,"2x³ − 6x² + 9","f'(x) = 6x² − 12x = 6x(x − 2) = 0","x = 0, x = 2")
@@ -482,7 +482,7 @@ function gen5_10g(rng){
   var f=function(x){return x*x*x-3*x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = x³ − 3x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = x³ − 3x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 3x² − 3 = 3(x² − 1)",
     detailed:buildSolution(f,lo,hi,ex,"x³ − 3x","f'(x) = 3x² − 3 = 3(x² − 1) = 0","x = ±1")
@@ -498,7 +498,7 @@ function gen5_11a(rng){
   var f=function(x){return 2*x*x*x-x*x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = 2x³ − x² на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = 2x³ − x²</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 6x² − 2x = 2x(3x − 1)",
     detailed:buildSolution(f,lo,hi,ex,"2x³ − x²","f'(x) = 6x² − 2x = 2x(3x − 1) = 0","x = 0, x = 1/3")
@@ -509,7 +509,7 @@ function gen5_11b(rng){
   var f=function(x){return 2*x*x*x+x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = 2x³ + x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = 2x³ + x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 6x² + 1 > 0 — монотонно возрастает",
     detailed:buildSolution(f,lo,hi,ex,"2x³ + x","f'(x) = 6x² + 1 > 0 — монотонно возрастает","нет (монотонна)")
@@ -520,7 +520,7 @@ function gen5_11v(rng){
   var f=function(x){return 2*x*x*x+6*x*x+8;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = 2x³ + 6x² + 8 на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = 2x³ + 6x² + 8</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 6x² + 12x = 6x(x + 2)",
     detailed:buildSolution(f,lo,hi,ex,"2x³ + 6x² + 8","f'(x) = 6x² + 12x = 6x(x + 2) = 0","x = 0, x = −2")
@@ -531,7 +531,7 @@ function gen5_11g(rng){
   var f=function(x){return x*x*x+6*x;};
   var ex=findExtrema(f,lo,hi);
   return mkMaxmin({
-    q:"Найдите наибольшее и наименьшее значения функции y = x³ + 6x на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
+    q:"Найдите наибольшее и наименьшее значения функции <span class='math'>y = x³ + 6x</span> на отрезке ["+lo+"; "+hi+"]."+ROUND_NOTE,
     max:ex.max,min:ex.min,sol:"max = "+fmt(ex.max)+", min = "+fmt(ex.min),
     hint:"f'(x) = 3x² + 6 > 0 — монотонно возрастает",
     detailed:buildSolution(f,lo,hi,ex,"x³ + 6x","f'(x) = 3x² + 6 > 0 — монотонно возрастает","нет (монотонна)")

@@ -132,7 +132,7 @@ function genA1(rng){
   var d=ri(rng,-7,7); if(d===0)d=2;
   var n=ri(rng,8,30);
   var an=a1+(n-1)*d;
-  var q="<p>Арифметическая прогрессия задана первым членом a₁ = "+fmt(a1)+" и разностью d = "+fmt(d)+". Найдите a"+sub1(n)+".</p>";
+  var q="<p>Арифметическая прогрессия задана первым членом <span class='math'>a₁ = "+fmt(a1)+"</span> и разностью <span class='math'>d = "+fmt(d)+"</span>. Найдите a"+sub1(n)+".</p>";
   var qsvg=svgCanvas(640,180,"Дано: a₁ = "+fmt(a1)+", d = "+fmt(d));
   qsvg+=termsStrip(a1,d,5,640);
   qsvg+=textAt(320,150,"…  найти a"+sub1(n),14,"#c43c34","middle","600");
@@ -159,7 +159,7 @@ function genA2(rng){
   var n=ri(rng,5,15);
   var an=a1+(n-1)*d;
   /* чтобы было одно d — переупростим */
-  var q="<p>В арифметической прогрессии a₁ = "+fmt(a1)+", a"+sub1(n)+" = "+fmt(an)+". Найдите разность d.</p>";
+  var q="<p>В арифметической прогрессии <span class='math'>a₁ = "+fmt(a1)+"</span>, <span class='math'>a"+sub1(n)+" = "+fmt(an)+"</span>. Найдите разность d.</p>";
   var qsvg=svgCanvas(640,180,"Дано: a₁ = "+fmt(a1)+", a"+sub1(n)+" = "+fmt(an));
   qsvg+=termsStrip(a1,d,4,640);
   qsvg+=textAt(320,150,"…  найти d",14,"#c43c34","middle","600");
@@ -185,7 +185,7 @@ function genA3(rng){
   var d=ri(rng,-5,5); if(d===0)d=2;
   var n=ri(rng,6,16);
   var an=a1+(n-1)*d;
-  var q="<p>В арифметической прогрессии разность d = "+fmt(d)+", a"+sub1(n)+" = "+fmt(an)+". Найдите первый член a₁.</p>";
+  var q="<p>В арифметической прогрессии разность <span class='math'>d = "+fmt(d)+"</span>, <span class='math'>a"+sub1(n)+" = "+fmt(an)+"</span>. Найдите первый член a₁.</p>";
   var qsvg=svgCanvas(640,180,"Дано: d = "+fmt(d)+", a"+sub1(n)+" = "+fmt(an));
   qsvg+=termsStrip(a1,d,4,640);
   qsvg+=textAt(320,150,"…  найти a₁",14,"#c43c34","middle","600");
@@ -217,7 +217,7 @@ function genA4(rng){
     /* X+1 не член (если d>1) */
     X=X+1; k=-1;
   }
-  var q="<p>Является ли число "+fmt(X)+" членом арифметической прогрессии a₁ = "+fmt(a1)+", d = "+fmt(d)+"? Если да, укажите его номер.</p>";
+  var q="<p>Является ли число "+fmt(X)+" членом арифметической прогрессии <span class='math'>a₁ = "+fmt(a1)+"</span>, <span class='math'>d = "+fmt(d)+"</span>? Если да, укажите его номер.</p>";
   var qsvg=svgCanvas(640,180,"Дано: a₁ = "+fmt(a1)+", d = "+fmt(d)+", X = "+fmt(X));
   qsvg+=termsStrip(a1,d,5,640);
   qsvg+=textAt(320,150,"X = "+fmt(X)+" — член?",14,"#c43c34","middle","600");
@@ -260,7 +260,7 @@ function genA5(rng){
   var d=-ri(rng,2,7);
   /* число положительных членов = ceil(a1/|d|) */
   var num=Math.ceil(a1/(-d));
-  var q="<p>Арифметическая прогрессия задана условиями: a₁ = "+fmt(a1)+", d = "+fmt(d)+". Сколько у неё положительных членов?</p>";
+  var q="<p>Арифметическая прогрессия задана условиями: <span class='math'>a₁ = "+fmt(a1)+"</span>, <span class='math'>d = "+fmt(d)+"</span>. Сколько у неё положительных членов?</p>";
   var qsvg=svgCanvas(640,200,"Дано: a₁ = "+fmt(a1)+", d = "+fmt(d));
   /* первые несколько членов на числовой прямой */
   var vals=[];
@@ -290,7 +290,7 @@ function genA6(rng){
   var a1=-ri(rng,8,30);
   var d=ri(rng,2,7);
   var num=Math.ceil(-a1/d);
-  var q="<p>Арифметическая прогрессия задана условиями: a₁ = "+fmt(a1)+", d = "+fmt(d)+". Сколько у неё отрицательных членов?</p>";
+  var q="<p>Арифметическая прогрессия задана условиями: <span class='math'>a₁ = "+fmt(a1)+"</span>, <span class='math'>d = "+fmt(d)+"</span>. Сколько у неё отрицательных членов?</p>";
   var qsvg=svgCanvas(640,200,"Дано: a₁ = "+fmt(a1)+", d = "+fmt(d));
   var vals=[];
   for(var i=1;i<=Math.min(num+2,7);i++)vals.push({n:i,v:a1+(i-1)*d,mark:false});
@@ -321,7 +321,7 @@ function genA7(rng){
   var m=ri(rng,3,10), k=ri(rng,11,20);
   var am=a1+(m-1)*d, ak=a1+(k-1)*d;
   var sum=am+ak;
-  var q="<p>В арифметической прогрессии с первым членом a₁ = "+fmt(a1)+" и разностью d = "+fmt(d)+" найдите сумму a"+sub1(m)+" + a"+sub1(k)+".</p>";
+  var q="<p>В арифметической прогрессии с первым членом <span class='math'>a₁ = "+fmt(a1)+"</span> и разностью <span class='math'>d = "+fmt(d)+"</span> найдите сумму <span class='math'>a"+sub1(m)+" + a"+sub1(k)+"</span>.</p>";
   var qsvg=svgCanvas(640,180,"Дано: a₁ = "+fmt(a1)+", d = "+fmt(d));
   qsvg+=termsStrip(a1,d,5,640);
   qsvg+=textAt(320,150,"найти a"+sub1(m)+" + a"+sub1(k),14,"#c43c34","middle","600");
@@ -352,7 +352,7 @@ function genA8(rng){
   var Q=ri(rng,-9,9);
   /* aₙ = P·n + Q → a₁ = P+Q, d = P */
   var a1=P+Q, d=P;
-  var q="<p>Докажите, что последовательность, заданная формулой a<sub>n</sub> = "+fmt(P)+"n "+(Q>=0?"+ "+fmt(Q):"− "+fmt(-Q))+", является арифметической прогрессией. Найдите её первый член и разность.</p>";
+  var q="<p>Докажите, что последовательность, заданная формулой <span class='math'>a<sub>n</sub> = "+fmt(P)+"n "+(Q>=0?"+ "+fmt(Q):"− "+fmt(-Q))+"</span>, является арифметической прогрессией. Найдите её первый член и разность.</p>";
   var qsvg=svgCanvas(640,180,"Дано: aₙ = "+fmt(P)+"n "+(Q>=0?"+ "+fmt(Q):"− "+fmt(-Q)));
   qsvg+=termsStrip(a1,d,5,640);
   qsvg+=svgEnd();
@@ -413,7 +413,7 @@ function genA10(rng){
   var d=ri(rng,-5,5); if(d===0)d=2;
   var m=ri(rng,2,5), k=ri(rng,7,14);
   var am=a1+(m-1)*d, ak=a1+(k-1)*d;
-  var q="<p>В арифметической прогрессии известно, что a"+sub1(m)+" = "+fmt(am)+" и a"+sub1(k)+" = "+fmt(ak)+". Найдите первый член a₁ и разность d.</p>";
+  var q="<p>В арифметической прогрессии известно, что <span class='math'>a"+sub1(m)+" = "+fmt(am)+"</span> и <span class='math'>a"+sub1(k)+" = "+fmt(ak)+"</span>. Найдите первый член a₁ и разность d.</p>";
   var qsvg=svgCanvas(640,180,"Дано: a"+sub1(m)+" = "+fmt(am)+", a"+sub1(k)+" = "+fmt(ak));
   qsvg+=textAt(320,90,"a"+sub1(m)+" = "+fmt(am)+"   a"+sub1(k)+" = "+fmt(ak),16,"#c43c34","middle","700");
   qsvg+=textAt(320,130,"найти a₁ и d",14,"#5d6b7a","middle","600");

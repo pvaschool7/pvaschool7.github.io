@@ -24,13 +24,12 @@
 <meta name="description" content="Интерактивный урок геометрии для 8 класса «Пифагоровы треугольники»: теорема Пифагора, визуальное доказательство, пифагоровы тройки, калькулятор, проверь себя, задачи. Технологическая карта урока доступна для скачивания.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
 <style>
-.lwrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
+.lwrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
 .lhero{position:relative;color:#fff;padding:30px 0 36px;margin-bottom:26px;overflow:hidden;background-image:radial-gradient(1.5px 1.5px at 12% 25%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 65%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 88% 70%,rgba(255,215,110,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 80%,rgba(255,255,255,.4) 50%,transparent 51%),linear-gradient(160deg,#0c1830,#16264a 55%,#20365f)}
 .lhero .tag{background:var(--yellow);color:var(--ink);border:none}
 .back{display:inline-block;color:#ffd76e;text-decoration:none;font-weight:600;font-size:15px;margin-right:20px}
 .back:hover{text-decoration:underline}
 .lhero h1{color:#fff;font-size:clamp(34px,5vw,54px);margin:.4em 0 .25em}
-.lhero .lead{color:#c9d6ef;max-width:780px;font-size:18px;margin:.4em 0 0}
 .lfoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 30px;color:var(--mute);font-size:14px;background:var(--card)}
 .lfoot a{color:var(--blue)}
 .lsec{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:5px 6px 0 var(--line);padding:28px clamp(20px,3vw,38px);margin:0 auto 22px;max-width:1160px}
@@ -39,7 +38,9 @@
 .lsec p{margin:.5em 0;line-height:1.65}
 .lsec .note{border-left:4px solid var(--blue);padding:8px 16px;margin:14px 0;background:var(--paper);border-radius:0 8px 8px 0}
 .lsec .formula{display:inline-block;background:var(--paper);border:1.5px solid var(--blue);border-radius:8px;padding:4px 14px;font-size:20px;font-weight:600;margin:8px 0}
+.diagram-caption{font-size:15px;text-align:center;color:var(--mute)}
 .lsec .formula sup{font-size:.65em}
+.lesson-table-scroll{overflow-x:auto}
 .tk-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
 .tk-table th,.tk-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .tk-table th{background:var(--paper);font-weight:600}
@@ -53,10 +54,11 @@
 .svg-center svg{max-width:100%;height:auto}
 .calc-box{background:var(--paper);border:2px solid var(--blue);border-radius:14px;padding:20px 24px;margin:16px 0}
 .calc-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:10px 0}
+.calc-row>div{min-width:0;max-width:100%}
 .calc-row label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
 .calc-row input{font:600 18px "Golos Text",sans-serif;padding:8px 12px;border:2px solid var(--blue);border-radius:8px;background:var(--card);color:var(--ink);width:90px;text-align:center}
 .calc-row input:focus{outline:none;border-color:var(--green)}
-.calc-row select{font:600 16px "Golos Text",sans-serif;padding:8px 12px;border:2px solid var(--blue);border-radius:8px;background:var(--card);color:var(--ink)}
+.calc-row select{max-width:100%;font:600 16px "Golos Text",sans-serif;padding:8px 12px;border:2px solid var(--blue);border-radius:8px;background:var(--card);color:var(--ink)}
 .calc-out{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:17px;line-height:1.6}
 .calc-out.ok{background:linear-gradient(150deg,#eefaf0,#dcf5e3);border:1.5px solid var(--green);color:var(--ink)}
 .calc-out.err{background:linear-gradient(150deg,#fef0f0,#fde0e0);border:1.5px solid var(--red);color:var(--ink)}
@@ -64,7 +66,7 @@
 @media(prefers-color-scheme:dark){.calc-out.ok{background:linear-gradient(150deg,#122b1e,#173828)}.calc-out.err{background:linear-gradient(150deg,#2b1212,#381717)}.calc-out.triple{background:linear-gradient(150deg,#2b2410,#383012)}}
 .quiz-q{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
 .quiz-q .qq{font-weight:600;font-size:17px;margin-bottom:10px}
-.quiz-opts{display:grid;gap:8px}
+.quiz-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .quiz-opt{text-align:left;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);font:600 16px "Golos Text",sans-serif;color:var(--ink);cursor:pointer;transition:.12s}
 .quiz-opt:hover{border-color:var(--blue)}
 .quiz-opt.sel{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
@@ -83,7 +85,7 @@
 .prob .sol{margin-top:10px;padding:10px 14px;background:var(--card);border-left:4px solid var(--green);border-radius:0 8px 8px 0;font-size:15px;line-height:1.6}
 .dl-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--on-accent);text-decoration:none;font:600 17px "Golos Text",sans-serif;padding:12px 24px;border-radius:12px;box-shadow:3px 4px 0 var(--line);transition:.15s}
 .dl-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 var(--line)}
-.dl-btn svg{width:20px;height:20px}
+.dl-btn svg{flex:none;width:20px;height:20px}
 .collapse-toggle{display:inline-block;cursor:pointer;background:var(--paper);border:2px solid var(--blue);border-radius:10px;padding:8px 18px;font-weight:600;color:var(--blue);margin:8px 0 0;font-size:15px}
 .collapse-toggle:hover{background:var(--blue);color:var(--on-accent)}
 .collapse-body{display:none;margin-top:14px}
@@ -122,7 +124,8 @@
 <a class="back" href="../matematika-uchenikam.html">← Математика: ученикам</a>
 <span class="tag">Геометрия · 8 класс · ЦОР</span>
 <h1>Пифагоровы тройки</h1>
-<p class="lead">Интерактивный урок геометрии с использованием ЦОР: теорема Пифагора и её визуальное доказательство, пифагоровы тройки, калькулятор для вычисления сторон прямоугольного треугольника, проверочная викторина и задачи для самостоятельного решения. Технологическая карта, сценарный план и презентация урока доступны для скачивания.</p>
+<p class="lead">Разбери теорему Пифагора по чертежу, познакомься с пифагоровыми тройками и проверь себя в викторине и задачах. Стороны прямоугольного треугольника можно вычислить в калькуляторе.</p>
+<p class="lead-detail">Технологическая карта, сценарный план и презентация доступны для скачивания.</p>
 </div>
 
 <!-- ====== ТЕХНОЛОГИЧЕСКАЯ КАРТА ====== -->
@@ -132,7 +135,7 @@
 <div class="note"><b>Тема урока:</b> Пифагоровы тройки (теорема Пифагора, целочисленные прямоугольные треугольники).<br><b>Класс:</b> 8 класс, базовый уровень.<br><b>Предмет:</b> Геометрия.<br><b>Тип урока:</b> урок открытия новых знаний с элементами практикума и учебного эксперимента.<br><b>Продолжительность:</b> 40 минут.<br><b>Технология:</b> смешанное обучение: фронтальная работа с демонстрацией ЦОР, работа в парах на устройствах, самопроверка.<br><b>Место в разделе:</b> после изучения теоремы Пифагора и обратной теоремы.<br><b>Автор:</b> Плотников В. А., учитель математики и информатики, МБОУ «Школа №7» г.о. Самара.</div>
 <h3>Цель и задачи урока</h3>
 <p><b>Цель:</b> сформировать понятие пифагорова треугольника и пифагоровой тройки, научить получать и распознавать тройки и применять теорему Пифагора к вычислению сторон треугольника.</p>
-<p><b>Образовательные:</b> повторить теорему Пифагора и обратную ей; вывести формулу Евклида a = m² − n², b = 2mn, c = m² + n² и применять её; научиться проверять, является ли тройка чисел пифагоровой и примитивной.</p>
+<p><b>Образовательные:</b> повторить теорему Пифагора и обратную ей; вывести формулу Евклида <span class="math">a = m² − n²</span>, <span class="math">b = 2mn</span>, <span class="math">c = m² + n²</span> и применять её; научиться проверять, является ли тройка чисел пифагоровой и примитивной.</p>
 <p><b>Развивающие:</b> развивать пространственное и логическое мышление при работе с чертежами; формировать вероятностное и статистическое мышление (случайный эксперимент, относительная частота и вероятность, сбор и обработка данных класса); развивать цифровую грамотность при работе с ЦОР.</p>
 <p><b>Воспитательные:</b> пробудить интерес к математике через историю (египетский треугольник, пирамида Хефрена); воспитывать культуру совместной работы в паре и самооценки.</p>
 <h3>Планируемые результаты</h3>
@@ -145,17 +148,19 @@
 <h3>Методики и ресурсы</h3>
 <p>Проблемный метод, эвристическая беседа и визуализация, метод учебного эксперимента, парная работа и взаимопроверка, формирующее оценивание (викторина, лист самооценки). Ресурсы: страница урока (ЦОР), презентация, проектор или интерактивная панель, устройства учащихся, тетради, линейка, раздаточный лист.</p>
 <h3>Этапы урока</h3>
+<div class="lesson-table-scroll">
 <table class="tk-table">
 <tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учащихся</th><th>ЦОР и слайды</th><th>УУД и контроль</th></tr>
 <tr><td class="tk-stage">1. Организационный</td><td class="tk-time">1 мин</td><td>Приветствие, настрой, объявление плана</td><td>Готовятся к уроку</td><td>Слайды 1–2</td><td>Л: самоорганизация</td></tr>
 <tr><td class="tk-stage">2. Мотивация и постановка проблемы</td><td class="tk-time">3 мин</td><td>Рассказ о египетском треугольнике (верёвка с узлами 3, 4, 5), пирамиде Хефрена; вопрос: «Всегда ли гипотенуза — целое число? Как находить такие треугольники?»</td><td>Выдвигают гипотезы, формулируют цель урока</td><td>Слайды 3–4: египетский треугольник, чертёж сечения пирамиды</td><td>П: постановка проблемы; Р: целеполагание</td></tr>
 <tr><td class="tk-stage">3. Актуализация знаний</td><td class="tk-time">3 мин</td><td>Фронтальный опрос: катеты и гипотенуза, формулировка теоремы и обратной теоремы; мини-задача: катеты 6 и 8</td><td>Отвечают, решают устно</td><td>Слайд 5; чертёж теоремы с квадратами на сторонах</td><td>П: воспроизведение; контроль: устный ответ</td></tr>
-<tr><td class="tk-stage">4. Открытие нового знания</td><td class="tk-time">13 мин</td><td>(а) Формулирует теорему Пифагора и обратную ей, показывает на чертеже квадраты на сторонах треугольника 3–4–5 (9 + 16 = 25); (б) знакомит с пифагоровыми и примитивными тройками, формулой Евклида, египетским (священным) треугольником и пирамидой Хефрена, свойствами</td><td>Записывают чертёж и вывод; в паре проверяют в интерактиве при a = 3, b = 4 и при своих числах; заполняют таблицу троек по формуле Евклида</td><td>Слайды 6–8: чертёж, формула Евклида, таблица троек; раздел «Теорема Пифагора», таблицы троек</td><td>П: моделирование, вывод; К: аргументация</td></tr>
+<tr><td class="tk-stage">4. Открытие нового знания</td><td class="tk-time">13 мин</td><td>(а) Формулирует теорему Пифагора и обратную ей, показывает на чертеже квадраты на сторонах треугольника 3–4–5 (<span class="math">9 + 16 = 25</span>); (б) знакомит с пифагоровыми и примитивными тройками, формулой Евклида, египетским (священным) треугольником и пирамидой Хефрена, свойствами</td><td>Записывают чертёж и вывод; в паре проверяют в интерактиве при <span class="math">a = 3</span>, <span class="math">b = 4</span> и при своих числах; заполняют таблицу троек по формуле Евклида</td><td>Слайды 6–8: чертёж, формула Евклида, таблица троек; раздел «Теорема Пифагора», таблицы троек</td><td>П: моделирование, вывод; К: аргументация</td></tr>
 <tr><td class="tk-stage">5. Первичное закрепление и эксперимент</td><td class="tk-time">8 мин</td><td>Ставит вопрос: «Как часто пара случайных катетов даёт целую гипотенузу?» Организует эксперимент и разбор</td><td>В паре: калькулятор Пифагора (3 примера), проверка тройки, эксперимент при N = 20 и 20 опытах (можно больше, если позволяет время); записывают частоты в таблицу класса</td><td>Слайд 11; калькулятор, проверка тройки, раздел «Эксперимент»</td><td>П: использование ЦОР; Р: самоконтроль</td></tr>
 <tr><td class="tk-stage">6. Самостоятельная работа</td><td class="tk-time">8 мин</td><td>Выдаёт задание: викторина (7 вопросов) и 2 задачи (лестница; площадь треугольника 7–24–25)</td><td>Работают индивидуально на устройстве или листе, сверяют по раскрытым решениям</td><td>Слайды 9–10 (образец: лестница), слайд 12; викторина «Проверь себя», раздел «Задачи»</td><td>Р: самоконтроль; оценивание по критериям</td></tr>
 <tr><td class="tk-stage">7. Рефлексия и итоги</td><td class="tk-time">2 мин</td><td>Обсуждает итоги эксперимента, собирает число верных ответов викторины для статистики класса</td><td>Называют главное; заполняют лист самооценки</td><td>Слайд 13; таблица результатов</td><td>Р: самооценка</td></tr>
 <tr><td class="tk-stage">8. Домашнее задание</td><td class="tk-time">2 мин</td><td>Объясняет задание (раздел «Домашнее задание»), базовый и повышенный уровни</td><td>Записывают</td><td>Слайд 13; раздел «Домашнее задание»</td><td>Р: планирование</td></tr>
 </table>
+</div>
 <div style="margin-top:16px">
 <a class="dl-btn" href="../materials/tehnologicheskaya-karta-pifagorovy-treugolniki.docx" download>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -207,22 +212,24 @@
 
 <h3>Пифагоровы треугольники и тройки</h3>
 <p><b>Пифагоров треугольник</b> — это прямоугольный треугольник, длины всех трёх сторон которого выражаются целыми числами. Такие тройки чисел называются <b>пифагоровыми тройками</b>.</p>
-<p>Тройка (a, b, c) называется пифагоровой, если выполняется равенство a² + b² = c².</p>
+<p>Тройка (a, b, c) называется пифагоровой, если выполняется равенство <span class="math">a² + b² = c²</span>.</p>
+<div class="lesson-table-scroll">
 <table class="triples-table">
 <tr><th>№</th><th>a</th><th>b</th><th>c</th><th>Проверка</th><th>Тип</th></tr>
-<tr><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td><td class="prim">примитивная</td></tr>
-<tr><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td><td class="prim">примитивная</td></tr>
-<tr><td>3</td><td>8</td><td>15</td><td>17</td><td>64 + 225 = 289</td><td class="prim">примитивная</td></tr>
-<tr><td>4</td><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td><td class="prim">примитивная</td></tr>
-<tr><td>5</td><td>6</td><td>8</td><td>10</td><td>36 + 64 = 100</td><td>кратная (3·2, 4·2, 5·2)</td></tr>
-<tr><td>6</td><td>9</td><td>12</td><td>15</td><td>81 + 144 = 225</td><td>кратная (3·3, 4·3, 5·3)</td></tr>
+<tr><td>1</td><td>3</td><td>4</td><td>5</td><td><span class="math">9 + 16 = 25</span></td><td class="prim">примитивная</td></tr>
+<tr><td>2</td><td>5</td><td>12</td><td>13</td><td><span class="math">25 + 144 = 169</span></td><td class="prim">примитивная</td></tr>
+<tr><td>3</td><td>8</td><td>15</td><td>17</td><td><span class="math">64 + 225 = 289</span></td><td class="prim">примитивная</td></tr>
+<tr><td>4</td><td>7</td><td>24</td><td>25</td><td><span class="math">49 + 576 = 625</span></td><td class="prim">примитивная</td></tr>
+<tr><td>5</td><td>6</td><td>8</td><td>10</td><td><span class="math">36 + 64 = 100</span></td><td>кратная (3·2, 4·2, 5·2)</td></tr>
+<tr><td>6</td><td>9</td><td>12</td><td>15</td><td><span class="math">81 + 144 = 225</span></td><td>кратная (3·3, 4·3, 5·3)</td></tr>
 </table>
+</div>
 <p><b>Примитивная тройка</b> — тройка, у которой наибольший общий делитель всех трёх чисел равен 1 (например, (3, 4, 5)). Остальные тройки получаются умножением примитивной на натуральное число.</p>
 <div class="note"><b>Египетский треугольник</b> — треугольник со сторонами 3, 4, 5. По распространённой версии, древние египтяне использовали его для построения прямых углов при разметке полей: верёвка с узлами на расстояниях 3, 4 и 5 единиц натягивалась в треугольник, и угол между сторонами 3 и 4 оказывался прямым.</div>
 
 <h4>Священный и «золотой» треугольник</h4>
 <p>В истории архитектуры египетский треугольник часто называют <b>священным</b> (или <b>сакральным</b>) — за универсальные пропорции, которые древние зодчие считали образцом гармонии. В популярной литературе его иногда именуют и «золотым», однако здесь нужна оговорка: в строгой геометрии под <b>золотым треугольником</b> понимают равнобедренный треугольник, связанный с золотым сечением (с углами 36°–72°–72° или 108°–36°–36°), — это другое понятие. Поэтому называть треугольник 3-4-5 «золотым» можно лишь в образном, архитектурном смысле, а не как математический термин.</p>
-<p>Самое известное воплощение египетского треугольника — <b>пирамида Хефрена</b> (Хафры) в Гизе. Её вертикальное осевое сечение плоскостью, проходящей через вершину и середины противоположных сторон, представляет собой равнобедренный треугольник, половина которого — прямоугольный треугольник с отношением катетов 3 : 4. Половина основания равна трём частям, высота — четырём, а апофема (наклонная высота грани) — пяти, поскольку 3² + 4² = 5². Угол наклона грани при этом равен arctg(4/3) ≈ 53°07′48″, что почти в точности совпадает с измеренным углом грани пирамиды Хефрена (≈ 53°10′).</p>
+<p>Самое известное воплощение египетского треугольника — <b>пирамида Хефрена</b> (Хафры) в Гизе. Её вертикальное осевое сечение плоскостью, проходящей через вершину и середины противоположных сторон, представляет собой равнобедренный треугольник, половина которого — прямоугольный треугольник с отношением катетов 3 : 4. Половина основания равна трём частям, высота — четырём, а апофема (наклонная высота грани) — пяти, поскольку <span class="math">3² + 4² = 5²</span>. Угол наклона грани при этом равен <span class="math">arctg(4/3) ≈ 53</span>°07′48″, что почти в точности совпадает с измеренным углом грани пирамиды Хефрена (≈ 53°10′).</p>
 <div class="svg-center">
 <svg width="380" height="300" viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" style="font-family:Golos Text,sans-serif">
 <!-- осевое сечение пирамиды: половина = египетский треугольник -->
@@ -245,46 +252,50 @@
 <text x="290" y="120" font-size="12" fill="var(--red)" text-anchor="start">апофема = 5</text>
 </svg>
 </div>
-<p class="lead" style="font-size:15px;text-align:center;color:var(--mute)">Осевое сечение пирамиды Хефрена: половина — египетский треугольник 3-4-5 (угол наклона грани ≈ 53°08′)</p>
+<p class="diagram-caption">Осевое сечение пирамиды Хефрена: половина — египетский треугольник 3-4-5 (угол наклона грани ≈ 53°08′)</p>
 
 <h4>Коэффициент подобия и радиус вписанной окружности</h4>
 <p>У прямоугольного треугольника есть изящная формула радиуса вписанной окружности:</p>
 <div class="formula">r = (a + b − c) / 2</div>
-<p>где a и b — катеты, c — гипотенуза. Выводится она просто: площадь прямоугольного треугольника S = ab/2, с другой стороны S = r·p, где p = (a + b + c)/2 — полупериметр. Приравнивая, получаем r = ab/(a + b + c) = (a + b − c)/2 (последний переход — домножение на сопряжённое). Для египетского треугольника (3, 4, 5): r = (3 + 4 − 5)/2 = 1.</p>
+<p>где a и b — катеты, c — гипотенуза. Выводится она просто: площадь прямоугольного треугольника <span class="math">S = ab/2</span>, с другой стороны <span class="math">S = r·p</span>, где <span class="math">p = (a + b + c)/2</span> — полупериметр. Приравнивая, получаем <span class="math">r = ab/(a + b + c) = (a + b − c)/2</span> (последний переход — домножение на сопряжённое). Для египетского треугольника (3, 4, 5): <span class="math">r = (3 + 4 − 5)/2 = 1</span>.</p>
 <p>Теперь возьмём <b>кратную</b> тройку (3k, 4k, 5k), полученную умножением египетского на коэффициент k. Её радиус вписанной окружности:</p>
 <div class="formula">r = (3k + 4k − 5k) / 2 = 2k / 2 = k</div>
-<p>Получается замечательный факт: <b>коэффициент подобия k кратной тройки в точности равен радиусу вписанной окружности</b>. Для египетского треугольника k = 1 и r = 1; для (6, 8, 10) k = 2 и r = 2; для (9, 12, 15) k = 3 и r = 3 — и так далее. По радиусу вписанной окружности сразу виден «масштаб» треугольника.</p>
+<p>Получается замечательный факт: <b>коэффициент подобия k кратной тройки в точности равен радиусу вписанной окружности</b>. Для египетского треугольника <span class="math">k = 1</span> и <span class="math">r = 1</span>; для (6, 8, 10) <span class="math">k = 2</span> и <span class="math">r = 2</span>; для (9, 12, 15) <span class="math">k = 3</span> и <span class="math">r = 3</span> — и так далее. По радиусу вписанной окружности сразу виден «масштаб» треугольника.</p>
+<div class="lesson-table-scroll">
 <table class="triples-table">
 <caption style="caption-side:top;text-align:left;font-size:15px;color:var(--mute);margin-bottom:6px">Радиус вписанной окружности для кратных египетскому треугольников</caption>
-<tr><th>Тройка (a, b, c)</th><th>k — коэффициент</th><th>r = (a + b − c)/2</th><th>Равенство k = r</th></tr>
-<tr><td>(3, 4, 5)</td><td>1</td><td>(3 + 4 − 5)/2 = 1</td><td class="prim">k = r = 1</td></tr>
-<tr><td>(6, 8, 10)</td><td>2</td><td>(6 + 8 − 10)/2 = 2</td><td class="prim">k = r = 2</td></tr>
-<tr><td>(9, 12, 15)</td><td>3</td><td>(9 + 12 − 15)/2 = 3</td><td class="prim">k = r = 3</td></tr>
-<tr><td>(12, 16, 20)</td><td>4</td><td>(12 + 16 − 20)/2 = 4</td><td class="prim">k = r = 4</td></tr>
-<tr><td>(15, 20, 25)</td><td>5</td><td>(15 + 20 − 25)/2 = 5</td><td class="prim">k = r = 5</td></tr>
+<tr><th>Тройка (a, b, c)</th><th>k — коэффициент</th><th><span class="math">r = (a + b − c)/2</span></th><th>Равенство <span class="math">k = r</span></th></tr>
+<tr><td>(3, 4, 5)</td><td>1</td><td><span class="math">(3 + 4 − 5)/2 = 1</span></td><td class="prim"><span class="math">k = r = 1</span></td></tr>
+<tr><td>(6, 8, 10)</td><td>2</td><td><span class="math">(6 + 8 − 10)/2 = 2</span></td><td class="prim"><span class="math">k = r = 2</span></td></tr>
+<tr><td>(9, 12, 15)</td><td>3</td><td><span class="math">(9 + 12 − 15)/2 = 3</span></td><td class="prim"><span class="math">k = r = 3</span></td></tr>
+<tr><td>(12, 16, 20)</td><td>4</td><td><span class="math">(12 + 16 − 20)/2 = 4</span></td><td class="prim"><span class="math">k = r = 4</span></td></tr>
+<tr><td>(15, 20, 25)</td><td>5</td><td><span class="math">(15 + 20 − 25)/2 = 5</span></td><td class="prim"><span class="math">k = r = 5</span></td></tr>
 </table>
-<div class="note"><b>Обобщение через формулу Евклида.</b> Для любой пифагоровой тройки, заданной формулой Евклида a = m²−n², b = 2mn, c = m²+n², радиус вписанной окружности равен r = n(m − n). Это легко проверить: r = (a + b − c)/2 = (m²−n² + 2mn − m²−n²)/2 = (2mn − 2n²)/2 = n(m − n). Для египетского (m=2, n=1) это даёт r = 1·(2−1) = 1.</div>
+</div>
+<div class="note"><b>Обобщение через формулу Евклида.</b> Для любой пифагоровой тройки, заданной формулой Евклида <span class="math">a = m²−n²</span>, <span class="math">b = 2mn</span>, <span class="math">c = m²+n²</span>, радиус вписанной окружности равен <span class="math">r = n(m − n)</span>. Это легко проверить: <span class="math">r = (a + b − c)/2 = (m²−n² + 2mn − m²−n²)/2 = (2mn − 2n²)/2 = n(m − n)</span>. Для египетского (m=2, n=1) это даёт <span class="math">r = 1·(2−1) = 1</span>.</div>
 
 
 <h4>Как получить все пифагоровы тройки: формула Евклида</h4>
 <p>Существует простой способ порождать пифагоровы тройки (по нему получаются все примитивные тройки, а умножением на k — все остальные). Возьмём два натуральных числа <b>m</b> и <b>n</b>, причём <b>m &gt; n</b>. Тогда тройка чисел</p>
 <div class="formula">a = m² − n²,&nbsp;&nbsp; b = 2mn,&nbsp;&nbsp; c = m² + n²</div>
-<p>всегда является пифагоровой. Проверим это, подставив в равенство a² + b² = c²:</p>
-<p>a² + b² = (m² − n²)² + (2mn)² = (m⁴ − 2m²n² + n⁴) + 4m²n² = m⁴ + 2m²n² + n⁴ = (m² + n²)² = c². ∎</p>
-<p>Например, при m = 2, n = 1 получаем a = 4 − 1 = 3, b = 2·2·1 = 4, c = 4 + 1 = 5 — знакомая тройка (3, 4, 5). При m = 3, n = 2: a = 9 − 4 = 5, b = 2·3·2 = 12, c = 9 + 4 = 13 — тройка (5, 12, 13).</p>
+<p>всегда является пифагоровой. Проверим это, подставив в равенство <span class="math">a² + b² = c²</span>:</p>
+<p><span class="math">a² + b² = (m² − n²)² + (2mn)² = (m⁴ − 2m²n² + n⁴) + 4m²n² = m⁴ + 2m²n² + n⁴ = (m² + n²)² = c²</span>. ∎</p>
+<p>Например, при <span class="math">m = 2</span>, <span class="math">n = 1</span> получаем <span class="math">a = 4 − 1 = 3</span>, <span class="math">b = 2·2·1 = 4</span>, <span class="math">c = 4 + 1 = 5</span> — знакомая тройка (3, 4, 5). При <span class="math">m = 3</span>, <span class="math">n = 2</span>: <span class="math">a = 9 − 4 = 5</span>, <span class="math">b = 2·3·2 = 12</span>, <span class="math">c = 9 + 4 = 13</span> — тройка (5, 12, 13).</p>
+<div class="lesson-table-scroll">
 <table class="triples-table">
 <caption style="caption-side:top;text-align:left;font-size:15px;color:var(--mute);margin-bottom:6px">Примитивные тройки, полученные по формуле Евклида при разных m и n</caption>
-<tr><th>m</th><th>n</th><th>a = m²−n²</th><th>b = 2mn</th><th>c = m²+n²</th><th>Проверка a² + b² = c²</th></tr>
-<tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td></tr>
-<tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td></tr>
-<tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td>225 + 64 = 289</td></tr>
-<tr><td>4</td><td>3</td><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td></tr>
-<tr><td>5</td><td>2</td><td>21</td><td>20</td><td>29</td><td>441 + 400 = 841</td></tr>
-<tr><td>5</td><td>4</td><td>9</td><td>40</td><td>41</td><td>81 + 1600 = 1681</td></tr>
-<tr><td>6</td><td>1</td><td>35</td><td>12</td><td>37</td><td>1225 + 144 = 1369</td></tr>
-<tr><td>6</td><td>5</td><td>11</td><td>60</td><td>61</td><td>121 + 3600 = 3721</td></tr>
+<tr><th>m</th><th>n</th><th><span class="math">a = m²−n²</span></th><th><span class="math">b = 2mn</span></th><th><span class="math">c = m²+n²</span></th><th>Проверка <span class="math">a² + b² = c²</span></th></tr>
+<tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td><span class="math">9 + 16 = 25</span></td></tr>
+<tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td><span class="math">25 + 144 = 169</span></td></tr>
+<tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td><span class="math">225 + 64 = 289</span></td></tr>
+<tr><td>4</td><td>3</td><td>7</td><td>24</td><td>25</td><td><span class="math">49 + 576 = 625</span></td></tr>
+<tr><td>5</td><td>2</td><td>21</td><td>20</td><td>29</td><td><span class="math">441 + 400 = 841</span></td></tr>
+<tr><td>5</td><td>4</td><td>9</td><td>40</td><td>41</td><td><span class="math">81 + 1600 = 1681</span></td></tr>
+<tr><td>6</td><td>1</td><td>35</td><td>12</td><td>37</td><td><span class="math">1225 + 144 = 1369</span></td></tr>
+<tr><td>6</td><td>5</td><td>11</td><td>60</td><td>61</td><td><span class="math">121 + 3600 = 3721</span></td></tr>
 </table>
-<p>Если m и n взаимно просты и ровно одно из них чётно (а другое нечётно), то полученная тройка будет <b>примитивной</b> — её нельзя получить умножением другой тройки на число. Умножая все три числа примитивной тройки на одно и то же натуральное число k, получаем новые (кратные) тройки: например, из (3, 4, 5) при k = 2 получаем (6, 8, 10), при k = 3 — (9, 12, 15).</p>
+</div>
+<p>Если m и n взаимно просты и ровно одно из них чётно (а другое нечётно), то полученная тройка будет <b>примитивной</b> — её нельзя получить умножением другой тройки на число. Умножая все три числа примитивной тройки на одно и то же натуральное число k, получаем новые (кратные) тройки: например, из (3, 4, 5) при <span class="math">k = 2</span> получаем (6, 8, 10), при <span class="math">k = 3</span> — (9, 12, 15).</p>
 <div class="note"><b>Свойства пифагоровых троек:</b><br>
 • в примитивной тройке ровно один катет чётный, а гипотенуза и другой катет нечётны (в формуле Евклида чётный катет — b = 2mn);<br>
 • одно из чисел a и b обязательно делится на 3, а одно — на 4;<br>
@@ -343,7 +354,7 @@ function calcPif(){
   var c2=av*av+bv*bv;
   var cr=Math.sqrt(c2);
   var isInt=Math.abs(cr-Math.round(cr))<1e-9;
-  html="<b>Решение:</b><br>По теореме Пифагора: c² = a² + b²<br>c² = "+av+"² + "+bv+"² = "+(av*av)+" + "+(bv*bv)+" = "+c2+"<br>c = √"+c2+" = "+cr.toFixed(4).replace(/\.?0+$/,"");
+  html="<b>Решение:</b><br>По теореме Пифагора: <span class='math'>c² = a² + b²</span><br><span class='math'>c² = "+av+"² + "+bv+"² = "+(av*av)+" + "+(bv*bv)+" = "+c2+"</span><br><span class='math'>c = √"+c2+" = "+cr.toFixed(4).replace(/\.?0+$/,"")+"</span>";
   if(isInt){
    html+="<br><b style='color:var(--green)'>Это целое число! ("+Math.round(cr)+")</b> — тройка ("+av+", "+bv+", "+Math.round(cr)+") является пифагоровой.";
    out.className="calc-out ok triple";
@@ -359,7 +370,7 @@ function calcPif(){
   var b2=cv*cv-av*av;
   var br=Math.sqrt(b2);
   var isInt=Math.abs(br-Math.round(br))<1e-9;
-  html="<b>Решение:</b><br>По теореме Пифагора: b² = c² − a²<br>b² = "+cv+"² − "+av+"² = "+(cv*cv)+" − "+(av*av)+" = "+b2+"<br>b = √"+b2+" = "+br.toFixed(4).replace(/\.?0+$/,"");
+  html="<b>Решение:</b><br>По теореме Пифагора: <span class='math'>b² = c² − a²</span><br><span class='math'>b² = "+cv+"² − "+av+"² = "+(cv*cv)+" − "+(av*av)+" = "+b2+"</span><br><span class='math'>b = √"+b2+" = "+br.toFixed(4).replace(/\.?0+$/,"")+"</span>";
   if(isInt){
    html+="<br><b style='color:var(--green)'>Это целое число! ("+Math.round(br)+")</b> — тройка ("+av+", "+Math.round(br)+", "+cv+") является пифагоровой.";
    out.className="calc-out ok triple";
@@ -374,7 +385,7 @@ function calcPif(){
   var a2=cv*cv-bv*bv;
   var ar=Math.sqrt(a2);
   var isInt=Math.abs(ar-Math.round(ar))<1e-9;
-  html="<b>Решение:</b><br>По теореме Пифагора: a² = c² − b²<br>a² = "+cv+"² − "+bv+"² = "+(cv*cv)+" − "+(bv*bv)+" = "+a2+"<br>a = √"+a2+" = "+ar.toFixed(4).replace(/\.?0+$/,"");
+  html="<b>Решение:</b><br>По теореме Пифагора: <span class='math'>a² = c² − b²</span><br><span class='math'>a² = "+cv+"² − "+bv+"² = "+(cv*cv)+" − "+(bv*bv)+" = "+a2+"</span><br><span class='math'>a = √"+a2+" = "+ar.toFixed(4).replace(/\.?0+$/,"")+"</span>";
   if(isInt){
    html+="<br><b style='color:var(--green)'>Это целое число! ("+Math.round(ar)+")</b> — тройка ("+Math.round(ar)+", "+bv+", "+cv+") является пифагоровой.";
    out.className="calc-out ok triple";
@@ -420,7 +431,7 @@ function checkTriple(){
  var html="";
  if(isPith){
   html="<b style='color:var(--green);font-size:20px'>✓ Это пифагорова тройка!</b><br>";
-  html+="Проверка: "+x+"² + "+y+"² = "+(x*x)+" + "+(y*y)+" = "+sum+" = "+z+"² = "+sq+".<br>";
+  html+="Проверка: <span class='math'>"+x+"² + "+y+"² = "+(x*x)+" + "+(y*y)+" = "+sum+" = "+z+"² = "+sq+"</span>.<br>";
   html+="Катеты: "+x+" и "+y+", гипотенуза: "+z+".<br>";
   if(isPrim){
    html+="<b>Примитивная тройка</b> (НОД = 1) — не получается умножением другой тройки.";
@@ -431,7 +442,7 @@ function checkTriple(){
   }
  } else {
   html="<b style='color:var(--red);font-size:20px'>✗ Не пифагорова тройка</b><br>";
-  html+="Проверка: "+x+"² + "+y+"² = "+(x*x)+" + "+(y*y)+" = "+sum+" ≠ "+z+"² = "+sq+".<br>";
+  html+="Проверка: <span class='math'>"+x+"² + "+y+"² = "+(x*x)+" + "+(y*y)+" = "+sum+" ≠ "+z+"² = "+sq+"</span>.<br>";
   html+="Сумма квадратов двух меньших чисел не равна квадрату наибольшего.";
   out.className="calc-out err";
  }
@@ -449,13 +460,13 @@ function checkTriple(){
 <div id="quiz-score" class="quiz-score" style="display:none"></div>
 <script>
 var quiz=[
- {q:"Чему равна гипотенуза прямоугольного треугольника с катетами 6 и 8?",opts:["10","12","14","100"],c:0,fb:"c² = 6² + 8² = 36 + 64 = 100, c = √100 = 10. Это пифагорова тройка (6, 8, 10)."},
- {q:"Какая из троек является пифагоровой?",opts:["(2, 3, 4)","(5, 12, 13)","(4, 5, 6)","(1, 2, 3)"],c:1,fb:"5² + 12² = 25 + 144 = 169 = 13². Тройка (5, 12, 13) — примитивная пифагорова."},
- {q:"Стороны треугольника равны 3, 4 и 5. Какой это треугольник?",opts:["Остроугольный","Тупоугольный","Прямоугольный","Равносторонний"],c:2,fb:"3² + 4² = 9 + 16 = 25 = 5². По теореме, обратной теореме Пифагора, треугольник прямоугольный. Это египетский треугольник."},
- {q:"Катет прямоугольного треугольника равен 9, гипотенуза — 15. Чему равен второй катет?",opts:["6","12","10","144"],c:1,fb:"b² = c² − a² = 15² − 9² = 225 − 81 = 144, b = √144 = 12. Тройка (9, 12, 15) — кратная, получена из (3, 4, 5) умножением на 3."},
+ {q:"Чему равна гипотенуза прямоугольного треугольника с катетами 6 и 8?",opts:["10","12","14","100"],c:0,fb:"<span class='math'>c² = 6² + 8² = 36 + 64 = 100</span>, <span class='math'>c = √100 = 10</span>. Это пифагорова тройка (6, 8, 10)."},
+ {q:"Какая из троек является пифагоровой?",opts:["(2, 3, 4)","(5, 12, 13)","(4, 5, 6)","(1, 2, 3)"],c:1,fb:"<span class='math'>5² + 12² = 25 + 144 = 169 = 13²</span>. Тройка (5, 12, 13) — примитивная пифагорова."},
+ {q:"Стороны треугольника равны 3, 4 и 5. Какой это треугольник?",opts:["Остроугольный","Тупоугольный","Прямоугольный","Равносторонний"],c:2,fb:"<span class='math'>3² + 4² = 9 + 16 = 25 = 5²</span>. По теореме, обратной теореме Пифагора, треугольник прямоугольный. Это египетский треугольник."},
+ {q:"Катет прямоугольного треугольника равен 9, гипотенуза — 15. Чему равен второй катет?",opts:["6","12","10","144"],c:1,fb:"<span class='math'>b² = c² − a² = 15² − 9² = 225 − 81 = 144</span>, <span class='math'>b = √144 = 12</span>. Тройка (9, 12, 15) — кратная, получена из (3, 4, 5) умножением на 3."},
  {q:"Что называется пифагоровым треугольником?",opts:["Любой прямоугольный треугольник","Прямоугольный треугольник с целыми сторонами","Треугольник со сторонами 3, 4, 5","Равнобедренный прямоугольный треугольник"],c:1,fb:"Пифагоров треугольник — прямоугольный треугольник, все стороны которого выражаются целыми числами."},
- {q:"Является ли тройка (10, 24, 26) примитивной?",opts:["Да","Нет"],c:1,fb:"НОД(10, 24, 26) = 2 ≠ 1. Тройка не примитивная, получена из (5, 12, 13) умножением на 2."},
- {q:"Диагональ квадрата равна 6√2. Чему равна сторона квадрата, и образует ли это пифагорову тройку?",opts:["6 — тройка не пифагорова (6√2 не целое)","6 — тройка (6, 6, 6√2) пифагорова","12 — тройка пифагорова","6√2 — тройка пифагорова"],c:0,fb:"Диагональ d делит квадрат на два равнобедренных прямоугольных треугольника, поэтому по теореме Пифагора d² = a² + a² = 2a². Отсюда a² = d²/2 = (6√2)²/2 = 72/2 = 36, a = 6. Проверка: 6² + 6² = 36 + 36 = 72 = (6√2)². Теорема Пифагора выполняется, но тройка (6, 6, 6√2) НЕ является пифагоровой: пифагорова тройка состоит из трёх натуральных (целых) чисел, а 6√2 ≈ 8,49 — иррациональное число. Вообще диагональ квадрата со стороной a всегда равна a√2, поэтому при целом a она иррациональна — и равнобедренный прямоугольный треугольник никогда не даёт пифагоровой тройки. Этот пример показывает разницу: теорема Пифагора применима к любому прямоугольному треугольнику, а пифагорова тройка — лишь когда все три стороны целые."}
+ {q:"Является ли тройка (10, 24, 26) примитивной?",opts:["Да","Нет"],c:1,fb:"<span class='math'>НОД(10, 24, 26) = 2 ≠ 1</span>. Тройка не примитивная, получена из (5, 12, 13) умножением на 2."},
+ {q:"Диагональ квадрата равна 6√2. Чему равна сторона квадрата, и образует ли это пифагорову тройку?",opts:["6 — тройка не пифагорова (6√2 не целое)","6 — тройка (6, 6, 6√2) пифагорова","12 — тройка пифагорова","6√2 — тройка пифагорова"],c:0,fb:"Диагональ d делит квадрат на два равнобедренных прямоугольных треугольника, поэтому по теореме Пифагора <span class='math'>d² = a² + a² = 2a²</span>. Отсюда <span class='math'>a² = d²/2 = (6√2)²/2 = 72/2 = 36</span>, <span class='math'>a = 6</span>. Проверка: <span class='math'>6² + 6² = 36 + 36 = 72 = (6√2)²</span>. Теорема Пифагора выполняется, но тройка (6, 6, 6√2) НЕ является пифагоровой: пифагорова тройка состоит из трёх натуральных (целых) чисел, а <span class='math'>6√2 ≈ 8</span>,49 — иррациональное число. Вообще диагональ квадрата со стороной a всегда равна a√2, поэтому при целом a она иррациональна — и равнобедренный прямоугольный треугольник никогда не даёт пифагоровой тройки. Этот пример показывает разницу: теорема Пифагора применима к любому прямоугольному треугольнику, а пифагорова тройка — лишь когда все три стороны целые."}
 ];
 var quizAns=[];
 function renderQuiz(){
@@ -521,37 +532,37 @@ renderQuiz();
 <div class="prob">
 <div class="pq">1. Найдите гипотенузу прямоугольного треугольника с катетами 9 и 12.</div>
 <details><summary>Показать решение</summary>
-<div class="sol">c² = 9² + 12² = 81 + 144 = 225<br>c = √225 = <b>15</b><br>Это пифагорова тройка (9, 12, 15), кратная тройке (3, 4, 5).</div>
+<div class="sol"><span class="math">c² = 9² + 12² = 81 + 144 = 225</span><br><span class="math">c = √225 = <b>15</b></span><br>Это пифагорова тройка (9, 12, 15), кратная тройке (3, 4, 5).</div>
 </details>
 </div>
 <div class="prob">
 <div class="pq">2. Катет прямоугольного треугольника равен 15, гипотенуза — 17. Найдите второй катет.</div>
 <details><summary>Показать решение</summary>
-<div class="sol">b² = c² − a² = 17² − 15² = 289 − 225 = 64<br>b = √64 = <b>8</b><br>Получили примитивную пифагорову тройку (8, 15, 17).</div>
+<div class="sol"><span class="math">b² = c² − a² = 17² − 15² = 289 − 225 = 64</span><br><span class="math">b = √64 = <b>8</b></span><br>Получили примитивную пифагорову тройку (8, 15, 17).</div>
 </details>
 </div>
 <div class="prob">
 <div class="pq">3. Является ли треугольник со сторонами 5, 12, 13 прямоугольным?</div>
 <details><summary>Показать решение</summary>
-<div class="sol">Проверяем: 5² + 12² = 25 + 144 = 169 = 13².<br>По теореме, обратной теореме Пифагора, треугольник <b>прямоугольный</b>.<br>Это примитивная пифагорова тройка.</div>
+<div class="sol">Проверяем: <span class="math">5² + 12² = 25 + 144 = 169 = 13²</span>.<br>По теореме, обратной теореме Пифагора, треугольник <b>прямоугольный</b>.<br>Это примитивная пифагорова тройка.</div>
 </details>
 </div>
 <div class="prob">
 <div class="pq">4. Лестница длиной 13 м приставлена к стене так, что её нижний конец находится на расстоянии 5 м от стены. На какой высоте находится верхний конец лестницы?</div>
 <details><summary>Показать решение</summary>
-<div class="sol">Стена, земля и лестница образуют прямоугольный треугольник: стена и земля — катеты (a и b = 5), лестница — гипотенуза (c = 13).<br>a² = c² − b² = 13² − 5² = 169 − 25 = 144<br>a = √144 = <b>12 м</b><br>Верхний конец лестницы находится на высоте 12 м. Использована тройка (5, 12, 13).</div>
+<div class="sol">Стена, земля и лестница образуют прямоугольный треугольник: стена и земля — катеты (a и <span class="math">b = 5</span>), лестница — гипотенуза <span class="math">(c = 13)</span>.<br><span class="math">a² = c² − b² = 13² − 5² = 169 − 25 = 144</span><br><span class="math">a = √144 = <b>12 м</b></span><br>Верхний конец лестницы находится на высоте 12 м. Использована тройка (5, 12, 13).</div>
 </details>
 </div>
 <div class="prob">
 <div class="pq">5. Диагональ прямоугольника равна 10, одна сторона — 6. Найдите вторую сторону и площадь прямоугольника.</div>
 <details><summary>Показать решение</summary>
-<div class="sol">Диагональ делит прямоугольник на два прямоугольных треугольника.<br>b² = d² − a² = 10² − 6² = 100 − 36 = 64<br>b = √64 = <b>8</b><br>Площадь: S = a · b = 6 · 8 = <b>48</b><br>Использована пифагорова тройка (6, 8, 10).</div>
+<div class="sol">Диагональ делит прямоугольник на два прямоугольных треугольника.<br><span class="math">b² = d² − a² = 10² − 6² = 100 − 36 = 64</span><br><span class="math">b = √64 = <b>8</b></span><br>Площадь: <span class="math">S = a · b = 6 · 8 = <b>48</b></span><br>Использована пифагорова тройка (6, 8, 10).</div>
 </details>
 </div>
 <div class="prob">
 <div class="pq">6. Стороны треугольника равны 7, 24 и 25. Найдите площадь треугольника.</div>
 <details><summary>Показать решение</summary>
-<div class="sol">Проверяем: 7² + 24² = 49 + 576 = 625 = 25². Треугольник прямоугольный.<br>Катеты: 7 и 24. Площадь: S = (a · b) / 2 = (7 · 24) / 2 = <b>84</b>.</div>
+<div class="sol">Проверяем: <span class="math">7² + 24² = 49 + 576 = 625 = 25²</span>. Треугольник прямоугольный.<br>Катеты: 7 и 24. Площадь: <span class="math">S = (a · b) / 2 = (7 · 24) / 2 = <b>84</b></span>.</div>
 </details>
 </div>
 </section>

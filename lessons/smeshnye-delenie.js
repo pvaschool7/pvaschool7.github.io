@@ -170,7 +170,7 @@ function genType1(rng){
     if(res.den>20)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите частное: "+frac(a,b)+" : "+frac(c,d)+NOTE;
+    var qText="Найдите частное: <span class='math'>"+frac(a,b)+" : "+frac(c,d)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", frac(a,b)+" : "+frac(c,d));
     det+=step("Заменим деление на умножение",
@@ -205,7 +205,7 @@ function genType2(rng){
     if(res.den>20)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите частное: "+frac(a,b)+" : "+k+NOTE;
+    var qText="Найдите частное: <span class='math'>"+frac(a,b)+" : "+k+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", frac(a,b)+" : "+k);
     det+=step("Представим целое как дробь",
@@ -238,7 +238,7 @@ function genType3(rng){
     if(res.den>20 && !res.isInt())continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите частное: "+k+" : "+frac(a,b)+NOTE;
+    var qText="Найдите частное: <span class='math'>"+k+" : "+frac(a,b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", k+" : "+frac(a,b));
     det+=step("Представим целое как дробь",
@@ -270,7 +270,7 @@ function genType4(rng){
     var res=new Frac(k,m);
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите частное: "+k+" : "+m+NOTE;
+    var qText="Найдите частное: <span class='math'>"+k+" : "+m+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", k+" : "+m);
     det+=step("Представим как дробь",
@@ -304,7 +304,7 @@ function genType5(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите частное: "+mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b)+NOTE;
+    var qText="Найдите частное: <span class='math'>"+mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b));
     det+=step("Переведём смешанные в неправильные дроби",
@@ -347,7 +347,7 @@ function genType6(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Выполните действия: "+mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b)+" · "+k+NOTE;
+    var qText="Выполните действия: <span class='math'>"+mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b)+" · "+k+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", mixed(m1.w,m1.a,m1.b)+" : "+mixed(m2.w,m2.a,m2.b)+" · "+k);
     det+=step("Переведём смешанные в неправильные дроби",
@@ -390,7 +390,7 @@ function genType7(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Выполните действия: "+mixed(m1.w,m1.a,m1.b)+" : "+frac(f2.num,f2.den)+" : "+mixed(m3.w,m3.a,m3.b)+NOTE;
+    var qText="Выполните действия: <span class='math'>"+mixed(m1.w,m1.a,m1.b)+" : "+frac(f2.num,f2.den)+" : "+mixed(m3.w,m3.a,m3.b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", mixed(m1.w,m1.a,m1.b)+" : "+frac(f2.num,f2.den)+" : "+mixed(m3.w,m3.a,m3.b));
     det+=step("Переведём смешанные в неправильные",
@@ -431,7 +431,7 @@ function genType8(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Выполните действия: "+mixed(m1.w,m1.a,m1.b)+" · "+mixed(m2.w,m2.a,m2.b)+" : "+mixed(m3.w,m3.a,m3.b)+NOTE;
+    var qText="Выполните действия: <span class='math'>"+mixed(m1.w,m1.a,m1.b)+" · "+mixed(m2.w,m2.a,m2.b)+" : "+mixed(m3.w,m3.a,m3.b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", mixed(m1.w,m1.a,m1.b)+" · "+mixed(m2.w,m2.a,m2.b)+" : "+mixed(m3.w,m3.a,m3.b));
     det+=step("Переведём смешанные в неправильные",
@@ -473,7 +473,7 @@ function genType9(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Вычислите: ("+mixed(m1.w,m1.a,m1.b)+" + "+mixed(m2.w,m2.a,m2.b)+") : "+mixed(m3.w,m3.a,m3.b)+NOTE;
+    var qText="Вычислите: <span class='math'>("+mixed(m1.w,m1.a,m1.b)+" + "+mixed(m2.w,m2.a,m2.b)+") : "+mixed(m3.w,m3.a,m3.b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", "("+mixed(m1.w,m1.a,m1.b)+" + "+mixed(m2.w,m2.a,m2.b)+") : "+mixed(m3.w,m3.a,m3.b));
     det+=step("Переведём смешанные в неправильные",
@@ -521,7 +521,7 @@ function genType10(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Найдите значение выражения: (("+mixed(m1.w,m1.a,m1.b)+")² − "+frac(f2.num,f2.den)+") : "+frac(f3.num,f3.den)+NOTE;
+    var qText="Найдите значение выражения: <span class='math'>(("+mixed(m1.w,m1.a,m1.b)+")² − "+frac(f2.num,f2.den)+") : "+frac(f3.num,f3.den)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", "(("+mixed(m1.w,m1.a,m1.b)+")² − "+frac(f2.num,f2.den)+") : "+frac(f3.num,f3.den));
     det+=step("Переведём смешанное в неправильную дробь",
@@ -574,7 +574,7 @@ function genType11(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Выполните действия: ("+mixed(m1.w,m1.a,m1.b)+" + "+frac(f2.num,f2.den)+") : ("+mixed(m4.w,m4.a,m4.b)+" − "+frac(f3.num,f3.den)+")"+NOTE;
+    var qText="Выполните действия: <span class='math'>("+mixed(m1.w,m1.a,m1.b)+" + "+frac(f2.num,f2.den)+") : ("+mixed(m4.w,m4.a,m4.b)+" − "+frac(f3.num,f3.den)+")</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", "("+mixed(m1.w,m1.a,m1.b)+" + "+frac(f2.num,f2.den)+") : ("+mixed(m4.w,m4.a,m4.b)+" − "+frac(f3.num,f3.den)+")");
     det+=step("Переведём смешанные в неправильные",
@@ -628,7 +628,7 @@ function genType12(rng){
     if(res.isZero() || Math.abs(res.num)>50)continue;
     var fn=makeConstFn(res.toNumber());
     if(!fn)continue;
-    var qText="Вычислите: ("+frac(f1.num,f1.den)+" + "+dec+" + "+frac(f3.num,f3.den)+") : "+mixed(m4.w,m4.a,m4.b)+NOTE;
+    var qText="Вычислите: <span class='math'>("+frac(f1.num,f1.den)+" + "+dec+" + "+frac(f3.num,f3.den)+") : "+mixed(m4.w,m4.a,m4.b)+"</span>"+NOTE;
     var det="";
     det+=step("Запишем исходное выражение", "("+frac(f1.num,f1.den)+" + "+dec+" + "+frac(f3.num,f3.den)+") : "+mixed(m4.w,m4.a,m4.b));
     det+=step("Переведём десятичную дробь в обыкновенную",

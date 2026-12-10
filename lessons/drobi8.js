@@ -183,7 +183,7 @@ function genD1(rng){
   var den={c:c2,vars:{}}; den.vars[ex]=e2x; den.vars[ey]=e2y;
   var r=monoReduce(num,den);
   var numStr=monoToStr(num), denStr=monoToStr(den);
-  var q="<p>Сократите дробь "+frac(numStr,denStr)+"."+NOTE+"</p>";
+  var q="<p>Сократите дробь <span class='math'>"+frac(numStr,denStr)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"</text>";
   qsvg+=svgEnd();
@@ -218,7 +218,7 @@ function genD2(rng){
   var den={c:1,vars:{}}; den.vars[v1]=e2a; den.vars[v2]=e2b;
   var r=monoReduce(num,den);
   var numStr=monoToStr(num), denStr=monoToStr(den);
-  var q="<p>Сократите дробь "+frac(numStr,denStr)+"."+NOTE+"</p>";
+  var q="<p>Сократите дробь <span class='math'>"+frac(numStr,denStr)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"</text>";
   qsvg+=svgEnd();
@@ -254,7 +254,7 @@ function genD3(rng){
   var den={c:c2,vars:{}}; den.vars[v]=e2; den.vars[v2]=f2;
   var r=monoReduce(num,den);
   var numStr=monoToStr(num), denStr=monoToStr(den);
-  var q="<p>Сократите дробь "+frac(numStr,denStr)+"."+NOTE+"</p>";
+  var q="<p>Сократите дробь <span class='math'>"+frac(numStr,denStr)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"</text>";
   qsvg+=svgEnd();
@@ -285,7 +285,7 @@ function genD4(rng){
   /* (k·x² − k·y²) / (x − y) = k(x+y); используем разность квадратов */
   var numStr=k+v1+"<sup>2</sup> − "+k+v2+"<sup>2</sup>";
   var denStr=v1+" − "+v2;
-  var q="<p>Сократите дробь "+frac(numStr,denStr)+"."+NOTE+"</p>";
+  var q="<p>Сократите дробь <span class='math'>"+frac(numStr,denStr)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"</text>";
   qsvg+=svgEnd();
@@ -315,7 +315,7 @@ function genD5(rng){
   /* (a² − 2ab + b²) / (a − b) = (a − b)² / (a − b) = a − b */
   var numStr=v1+"<sup>2</sup> − "+kk+v1+v2+" + "+v2+"<sup>2</sup>";
   var denStr=v1+" − "+v2;
-  var q="<p>Сократите дробь "+frac(numStr,denStr)+"."+NOTE+"</p>";
+  var q="<p>Сократите дробь <span class='math'>"+frac(numStr,denStr)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,90,"Дано");
   qsvg+="<text x='320' y='55' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"</text>";
   qsvg+=svgEnd();
@@ -357,7 +357,7 @@ function genD6(rng){
   var pNum=monoMul(num1,num2);
   var pDen=monoMul(den1,den2);
   var r=monoReduce(pNum,pDen);
-  var q="<p>Выполните умножение "+frac(monoToStr(num1),monoToStr(den1))+" · "+frac(monoToStr(num2),monoToStr(den2))+"."+NOTE+"</p>";
+  var q="<p>Выполните умножение <span class='math'>"+frac(monoToStr(num1),monoToStr(den1))+" · "+frac(monoToStr(num2),monoToStr(den2))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,110,"Дано");
   qsvg+="<text x='320' y='65' font-size='20' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(num1),monoToStr(den1))+" · "+frac(monoToStr(num2),monoToStr(den2))+"</text>";
   qsvg+=svgEnd();
@@ -392,7 +392,7 @@ function genD7(rng){
   var num2Str=ri(rng,2,6)+v2;
   var num2c=parseInt(num2Str,10);
   var den2Str=v1+" + "+v2;
-  var q="<p>Выполните умножение "+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"."+NOTE+"</p>";
+  var q="<p>Выполните умножение <span class='math'>"+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,110,"Дано");
   qsvg+="<text x='320' y='65' font-size='18' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(num1Str,den1Str)+" · "+frac(num2Str,den2Str)+"</text>";
   qsvg+=svgEnd();
@@ -437,7 +437,7 @@ function genD8(rng){
   pN=monoMul(monoMul(n1,n2),n3);
   pD=monoMul(monoMul(d1,d2),d3);
   r=monoReduce(pN,pD);
-  var q="<p>Упростите выражение "+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" · "+frac(monoToStr(n3),monoToStr(d3))+"."+NOTE+"</p>";
+  var q="<p>Упростите выражение <span class='math'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" · "+frac(monoToStr(n3),monoToStr(d3))+"</span>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,110,"Дано");
   qsvg+="<text x='320' y='65' font-size='16' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(monoToStr(n1),monoToStr(d1))+" · "+frac(monoToStr(n2),monoToStr(d2))+" · "+frac(monoToStr(n3),monoToStr(d3))+"</text>";
   qsvg+=svgEnd();
@@ -468,7 +468,7 @@ function genD9(rng){
   var p=ri(rng,2,5);
   var numStr=numC+v1, denStr=denC+v2;
   var resNumC=Math.pow(numC,p), resDenC=Math.pow(denC,p);
-  var q="<p>Возведите в степень "+frac(numStr,denStr)+"<sup>"+p+"</sup>."+NOTE+"</p>";
+  var q="<p>Возведите в степень <span class='math'>"+frac(numStr,denStr)+"<sup>"+p+"</sup>."+NOTE+"</p>";
   var qsvg=svgCanvas(640,100,"Дано");
   qsvg+="<text x='320' y='60' font-size='22' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(numStr,denStr)+"<tspan font-size='14' baseline-shift='super'>"+p+"</tspan></text>";
   qsvg+=svgEnd();
@@ -502,7 +502,7 @@ function genD10(rng){
   while(v2===v1)v2=pick(rng,["b","y"]);
   var av=ri(rng,2,9), bv=ri(rng,1,8);
   /* (a²−b²)/(a+b) = a−b. Подставим a=av, b=bv → av−bv */
-  var q="<p>Упростите выражение "+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+" и найдите его значение при "+v1+" = "+av+", "+v2+" = "+bv+"."+NOTE+"</p>";
+  var q="<p>Упростите выражение <span class='math'>"+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+"</span> и найдите его значение при "+v1+" = "+av+", "+v2+" = "+bv+"."+NOTE+"</p>";
   var qsvg=svgCanvas(640,110,"Дано");
   qsvg+="<text x='320' y='55' font-size='18' font-weight='700' fill='#1c2633' text-anchor='middle'>"+frac(v1+"<sup>2</sup>−"+v2+"<sup>2</sup>",v1+"+"+v2)+"</text>";
   qsvg+="<text x='320' y='92' font-size='15' fill='#5d6b7a' text-anchor='middle'>при "+v1+" = "+av+", "+v2+" = "+bv+"</text>";

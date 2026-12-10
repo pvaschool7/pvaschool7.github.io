@@ -126,6 +126,19 @@ h3{font-size:clamp(23px,2.2vw,27px)}
 /* ---------- Главный экран ---------- */
 .hero{padding:clamp(54px,7vw,86px) 0 clamp(40px,5.5vw,58px);position:relative}
 .hero p.lead{font-size:clamp(18px,1.5vw,20.5px);max-width:660px;color:var(--mute);margin:.8em 0 1.4em}
+
+.lhero .lead,.lhero .lead-detail{max-width:64ch;text-wrap:pretty}
+.lhero .lead{color:#eaf0fc;font-size:clamp(16px,1.7vw,19px);line-height:1.55;margin:.7em 0 0}
+.lhero .lead-detail{color:#c9d6ef;font-size:clamp(14px,1.4vw,16px);line-height:1.5;margin:.65em 0 0}
+
+/* Wrap a whole expression, including operators, in .math. */
+.math,.frm,.lsec .formula,.dz-code{
+  display:inline-block;
+  max-width:100%;
+  overflow-x:auto;
+  white-space:nowrap;
+  vertical-align:middle;
+}
 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 .12em;border-radius:2px}
 .formula{
   display:inline-block;font:italic 22px "PT Serif",Georgia,serif;
