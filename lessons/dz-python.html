@@ -11,6 +11,7 @@
 .back{display:inline-block;color:#ffd76e;text-decoration:none;font-weight:600;font-size:15px;margin-right:18px}
 .back:hover{text-decoration:underline}
 .lhero h1{color:#fff;font-size:clamp(30px,4.6vw,48px);margin:.4em 0 .25em}
+.lhero .lead{color:#c9d6ef;max-width:780px;font-size:17px;margin:.4em 0 0}
 .lgrid{display:flex;flex-direction:column;gap:0;width:100%;min-width:0;padding-bottom:30px}
 .lgrid>main{min-width:0}
 .lfoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 30px;color:var(--mute);font-size:14px;background:var(--card)}
@@ -80,8 +81,7 @@
 <div><a class="back" href="../informatika-uchenikam.html">← Информатика: ученикам</a></div>
 <span class="tag">Домашнее задание</span>
 <h1 id="pageTitle">ДЗ · Python: обработка чисел</h1>
-<p class="lead">Напиши программу на Python в поле ниже и отправь её учителю.</p>
-<p class="lead-detail">Твой код сохранится как текстовый документ на Яндекс.Диске.</p>
+<p class="lead" id="pageLead">Домашнее задание по информатике для 10 класса. Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.</p>
 </div></div>
 <div class="lwrap">
 <div class="lgrid"><main>
@@ -157,11 +157,13 @@ function readHash(){
 function applyVariant(v){
   DZ_CONFIG.variant = v;
   var titleEl = document.getElementById("pageTitle");
+  var leadEl = document.getElementById("pageLead");
   var taskTitleEl = document.getElementById("taskTitle");
   var introEl = document.getElementById("taskIntro");
   var noteEl = document.getElementById("floatNote");
   if(v === "float"){
     titleEl.textContent = "ДЗ · Python: обработка вещественных чисел";
+    leadEl.textContent = "Домашнее задание по информатике для 10 класса (раздел «Обработка вещественных чисел»). Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.";
     taskTitleEl.textContent = "Условие задания · обработка вещественных чисел";
     introEl.innerHTML = "Напиши программу, которая запрашивает у пользователя четыре <b>вещественных</b> числа, а затем выводит:";
     noteEl.style.display = "block";
@@ -169,6 +171,7 @@ function applyVariant(v){
     document.title = "ДЗ · Python: обработка вещественных чисел · Плотников В. А.";
   } else {
     titleEl.textContent = "ДЗ · Python: обработка целых чисел";
+    leadEl.textContent = "Домашнее задание по информатике для 10 класса (раздел «Обработка целых чисел»). Напиши программу на Python в окне ввода ниже и отправь её учителю — текстовый документ с твоим кодом будет загружен на Яндекс.Диск.";
     taskTitleEl.textContent = "Условие задания · обработка целых чисел";
     introEl.innerHTML = "Напиши программу, которая запрашивает у пользователя четыре <b>целых</b> числа, а затем выводит:";
     noteEl.style.display = "none";
