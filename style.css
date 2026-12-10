@@ -18,6 +18,7 @@
   --blue-soft:rgba(44,99,200,.10);
   --red:#c43c34;
   --green:#2a7857;
+  --warning:#865000;
   --green-soft:rgba(42,120,87,.10);
   --yellow:#ffe58a;
   --yellow-deep:#e7c24a;
@@ -28,7 +29,7 @@
   --line-strong:#d5ccba;
   --on-accent:#ffffff;
 
-  --side-bg:rgba(253,251,245,.88);
+  --header-bg:rgba(253,251,245,.88);
   --shadow:0 20px 44px -26px rgba(28,38,51,.42);
   --shadow-sm:0 12px 26px -20px rgba(28,38,51,.38);
   --offset:color-mix(in srgb,var(--line) 72%,transparent);
@@ -52,6 +53,7 @@
     --blue-soft:rgba(133,175,255,.14);
     --red:#ff948c;
     --green:#7fd4ab;
+    --warning:#ffd181;
     --green-soft:rgba(127,212,171,.13);
     --yellow:#5c4c14;
     --yellow-deep:#d9b94a;
@@ -62,7 +64,7 @@
     --line-strong:#3b5146;
     --on-accent:#0d1a30;
 
-    --side-bg:rgba(20,30,25,.90);
+    --header-bg:rgba(20,30,25,.90);
     --shadow:0 24px 52px -28px rgba(0,0,0,.85);
     --shadow-sm:0 14px 30px -22px rgba(0,0,0,.78);
     --offset:color-mix(in srgb,var(--line) 62%,transparent);
@@ -115,14 +117,10 @@ h3{font-size:clamp(23px,2.2vw,27px)}
 
 /* ---------- Каркас ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
-.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
-.col{position:relative;min-width:0;display:flex;flex-direction:column}
+.layout{display:flex;flex-direction:column;min-height:100vh}
+.col{min-width:0;flex:1;display:flex;flex-direction:column}
 .col>main{flex:1 0 auto}
-.col::before{
-  content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;
-  background:linear-gradient(180deg,transparent,var(--blue) 12%,var(--green) 50%,var(--yellow) 84%,transparent);
-  opacity:.16;pointer-events:none;
-}
+.col>main.wrap{width:100%}
 .logo{font-family:"Marck Script",cursive;font-size:25px;color:var(--ink);text-decoration:none}
 
 /* ---------- Главный экран ---------- */
@@ -155,7 +153,7 @@ section{padding:clamp(34px,4vw,52px) 0}
 .btn.ghost:hover{background:var(--blue-soft);color:var(--blue-strong);box-shadow:0 3px 0 var(--blue-soft)}
 
 /* ---------- Карточки ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:clamp(18px,2vw,26px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:clamp(18px,2vw,26px)}
 .card{
   position:relative;display:block;
   background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -169,14 +167,14 @@ a.card:hover{
   border-color:color-mix(in srgb,var(--blue) 38%,var(--line));
   box-shadow:6px 9px 0 var(--offset),var(--shadow);
 }
-.card.soon{opacity:.72;border-style:dashed;box-shadow:none;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.card.soon{border-style:dashed;box-shadow:none;background:color-mix(in srgb,var(--card) 72%,transparent)}
 .tag{
   display:inline-flex;align-items:center;
   font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1;
   padding:6px 12px;border-radius:99px;margin:0 6px 12px 0;
   background:color-mix(in srgb,var(--yellow) 78%,var(--card));
   border:1px solid color-mix(in srgb,var(--yellow-deep) 45%,var(--line));
-  color:color-mix(in srgb,var(--ink) 88%,#000);
+  color:var(--ink);
 }
 .card h3{font-size:24px;margin-bottom:.35em}
 .card p{margin:.35em 0;color:var(--mute);font-size:15.5px;line-height:1.55}
@@ -243,67 +241,72 @@ summary:hover{color:var(--blue)}
 .crumb a:hover{border-bottom-color:currentColor}
 svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
 
-/* ---------- Боковое меню ---------- */
-.side{
-  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
-  padding:clamp(22px,2.4vw,32px) clamp(16px,1.8vw,22px);
-  border-right:1px solid var(--line);
-  background:var(--side-bg);
-  backdrop-filter:blur(10px) saturate(1.08);
-  z-index:5;
+/* ---------- Верхнее меню ---------- */
+.site-header{
+  position:relative;z-index:50;
+  background:var(--header-bg);border-bottom:1px solid var(--line);
 }
-.side .logo{
-  display:flex;align-items:center;gap:13px;font-size:25px;line-height:1.15;
-  margin-bottom:30px;padding:6px 8px;border-radius:12px;
-  transition:background .15s ease;
+.site-header-inner{
+  display:grid;grid-template-columns:auto 1fr minmax(165px,250px);
+  align-items:center;gap:12px 24px;padding-block:12px;
 }
-.side .logo:hover{background:var(--blue-soft)}
-.side .logo span{white-space:nowrap}
-.menu ul{list-style:none;margin:0;padding:0}
-.menu>ul>li{margin-bottom:16px}
-.menu a{
-  display:block;color:var(--ink);text-decoration:none;
-  padding:8px 13px;border-radius:10px;font-size:16px;
-  transition:background .15s ease,color .15s ease,box-shadow .15s ease;
-}
-.menu>ul>li>a{font-weight:600;font-size:17.5px;letter-spacing:.01em}
-.menu ul ul{margin:4px 0 0 12px;padding-left:11px;border-left:2px dashed var(--line)}
-.menu ul ul a{font-size:14.8px;color:var(--mute);padding:6px 12px}
-.menu a:hover{color:var(--blue);background:var(--blue-soft)}
-.menu a[aria-current="page"]{
-  background:color-mix(in srgb,var(--blue) 12%,var(--card));
-  color:var(--blue);font-weight:600;
-  box-shadow:inset 3px 0 0 var(--blue);
-}
-.menu a:focus-visible,.burger:focus-visible,#menu-toggle:focus-visible+.burger{
-  outline:3px solid var(--focus);outline-offset:2px;
-}
-#menu-toggle{position:absolute;opacity:0;pointer-events:none}
-.burger{
-  display:none;padding:9px 17px;border:2px solid var(--blue);border-radius:11px;
-  color:var(--blue);font-weight:600;cursor:pointer;background:var(--card);
-  transition:background .15s ease,color .15s ease;
-}
-.burger:hover{background:var(--blue-soft)}
-#menu-toggle:checked+.burger{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
-@media(max-width:900px){
-  body{background-attachment:scroll}
-  .layout{display:block}
-  .col::before{display:none}
-  .side{
-    height:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    padding:10px clamp(16px,4vw,22px);border-right:0;border-bottom:1px solid var(--line);
-    gap:12px;
-  }
-  .side .logo{margin:0;font-size:24px;padding:4px 6px}
-  .burger{display:inline-block}
-  .menu{display:none;flex-basis:100%;max-height:70vh;overflow-y:auto;padding-top:12px}
-  #menu-toggle:checked~.menu{display:block}
-  section{scroll-margin-top:80px}
-}
-
+.site-header .logo{display:flex;align-items:center;gap:10px;line-height:1.15;white-space:nowrap}
 .logo-ico{width:44px;height:44px;border-radius:12px;flex:none}
-@media(max-width:900px){.side .logo{font-size:24px;gap:10px}.logo-ico{width:36px;height:36px;border-radius:10px}}
+.site-nav,.section-links{display:flex;flex-wrap:wrap;gap:4px 8px}
+.site-nav a,.section-links a{
+  padding:7px 11px;border-radius:10px;color:var(--ink);text-decoration:none;
+  font-size:15px;font-weight:600;
+}
+.site-nav a:first-child{color:var(--blue);border:1px solid var(--line-strong)}
+.site-nav a[aria-current],.section-links a[aria-current]{
+  background:var(--blue-soft);color:var(--blue);
+}
+.site-nav a:hover,.section-links a:hover{background:var(--blue-soft);color:var(--blue-strong)}
+@media(max-width:850px){
+  body{background-attachment:scroll}
+  .site-header-inner{grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+  .site-search-box{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .site-header-inner{grid-template-columns:1fr}
+  .site-nav{gap:2px 6px}
+  .logo-ico{width:36px;height:36px;border-radius:10px}
+}
+@media print{.site-header{display:none}}
+
+/* ---------- Каталог ---------- */
+.catalog-intro{padding:clamp(28px,5vw,62px) 0 0}
+.crumb+.catalog-intro{padding-top:12px}
+.catalog-intro h1{margin-bottom:.16em}
+.catalog-intro .lead{color:var(--mute);max-width:710px;margin:0 0 24px}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.catalog-practice{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog-subject{display:flex;flex-direction:column;align-items:flex-start}
+.catalog-subject h2,.catalog-grid .card h2{margin-bottom:.15em}
+.catalog-grid h2 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
+.catalog-grid h2 a:hover{color:var(--blue)}
+.catalog-matematika .formula{color:var(--green);border-color:var(--green);transform:rotate(1.5deg)}
+.catalog-grid .catalog-grades{justify-content:flex-start;margin:12px 0}
+.catalog-grid .grade-tab{font-size:14px;padding:4px 10px 4px 4px;gap:5px}
+.catalog-grid .grade-tab .n{width:24px;height:24px;font-size:17px}
+.catalog-subject .section-links{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);width:100%}
+.catalog-subject .section-links a{background:var(--paper-2)}
+.catalog-subject .section-links a:hover{background:var(--blue-soft)}
+.catalog-featured{padding:clamp(26px,4vw,46px) 0 0}
+.teacher-preview{
+  display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;
+  gap:clamp(14px,3vw,26px);margin-top:clamp(28px,4vw,50px);
+}
+.teacher-preview img{display:block;aspect-ratio:1;object-fit:cover;object-position:50% 29%;border-radius:14px}
+.teacher-preview h2{margin:0}
+.home-contact{margin-top:22px}
+@media(max-width:720px){
+  .catalog-grid,.catalog-practice{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .teacher-preview{grid-template-columns:1fr}
+  .teacher-preview img{width:76px}
+}
 
 /* ---------- Обо мне ---------- */
 .about{max-width:780px}
@@ -383,7 +386,7 @@ details[open]>summary .chev{transform:rotate(45deg)}
 .subsec[open]>summary{border-bottom:1px dashed var(--line)}
 .subsec-body{padding:20px}
 @media(max-width:900px){
-  .grade-bar{top:58px;padding:7px;border-radius:14px}
+  .grade-bar{top:8px;padding:7px;border-radius:14px}
   .grade-nav{gap:6px}
   .grade-tab{font-size:14px;padding:3px 13px 3px 4px;gap:6px}
   .grade-tab .n{width:25px;height:25px;font-size:16px}
@@ -534,7 +537,7 @@ footer.foot::before{
 }
 
 /* ---------- Поиск по сайту ---------- */
-.menu-search{position:relative;margin:12px 0 4px}
+.site-search-box{position:relative;min-width:0}
 .site-search{width:100%;box-sizing:border-box;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper-2);color:var(--ink);font:inherit;font-size:14.5px}
 .site-search::placeholder{color:var(--mute)}
 .site-search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,99,200,.12)}

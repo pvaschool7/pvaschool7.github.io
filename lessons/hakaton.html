@@ -118,7 +118,7 @@
 /* --- хакатон v2: вкладки, состав, синхронизация --- */
 .hk-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 .hk-tab{border:1.5px solid var(--line,var(--blue));background:var(--card);color:var(--ink,var(--text));border-radius:22px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;font-size:14.5px}
-.hk-tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hk-tab.on{background:var(--blue);color:var(--on-accent);border-color:var(--blue)}
 .hk-roster{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .hk-rost-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--line,var(--blue));border-radius:12px;padding:9px 12px;background:var(--card)}
 .hk-rost-name{font-weight:600;min-width:150px}
@@ -129,14 +129,34 @@
 .hk-joincard{border:1.5px solid var(--blue);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--card)}
 .hk-joinhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hk-sync-ok{color:var(--green)!important;background:color-mix(in srgb,var(--green) 12%,var(--card))!important}
-.hk-sync-off{color:#a05a00!important;background:color-mix(in srgb,#a05a00 10%,var(--card))!important}
+.hk-sync-off{color:var(--warning)!important;background:color-mix(in srgb,var(--warning) 10%,var(--card))!important}
 .btn.ghost.sm{padding:5px 12px;font-size:13.5px}
 </style>
 </head><body>
 <!-- Yandex.Metrika noscript -->
 <noscript><div><img src="https://mc.yandex.ru/watch/114240294" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika noscript -->
-<div class="layout"><aside class="side"><a class="logo" href="../index.html"><img class="logo-ico" src="../icon-pva.svg" alt="" width="44" height="44"><span>Плотников В. А.</span></a><input type="checkbox" id="menu-toggle" aria-label="Открыть меню"><label for="menu-toggle" class="burger">Меню</label><nav class="menu" aria-label="Разделы сайта"><ul><li><a href="../index.html">Главная</a></li><li class="menu-search"><input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false"><div class="search-drop" id="search-drop" hidden></div></li><li><a href="../informatika.html">Информатика</a><ul><li><a href="../informatika-uchenikam.html">Ученикам</a></li><li><a href="../informatika-uchitelyam.html">Учителям</a></li><li><a href="../informatika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../matematika.html">Математика</a><ul><li><a href="../matematika-uchenikam.html">Ученикам</a></li><li><a href="../matematika-uchitelyam.html">Учителям</a></li><li><a href="../matematika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../kontakty.html">Контакты</a></li></ul></nav></aside><div class="col">
+<div class="layout">
+<!-- BEGIN site-header -->
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="logo" href="../index.html" aria-label="Плотников В. А. — главная">
+      <img class="logo-ico" src="../icon-pva.svg" alt="" width="44" height="44">
+      <span>Плотников В. А.</span>
+    </a>
+    <nav class="site-nav" aria-label="Разделы сайта">
+      <a href="../materials.html">Каталог</a>
+      <a href="../obo-mne.html">О преподавателе</a>
+      <a href="../kontakty.html">Контакты</a>
+    </nav>
+    <div class="site-search-box" role="search">
+      <input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false">
+      <div class="search-drop" id="search-drop" hidden></div>
+    </div>
+  </div>
+</header>
+<!-- END site-header -->
+<div class="col">
 <div class="lhero"><div class="lwrap">
 <a class="back" href="../informatika-uchenikam.html">← Информатика · Ученикам</a><a class="back" href="../informatika-uchitelyam.html">← Учителям</a><br>
 <span class="tag">Информатика · 7–11 классы · командное соревнование</span>

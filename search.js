@@ -1,15 +1,15 @@
 /* Поиск по сайту: живой поиск по индексу search-index.js.
    Работает и с file:// (индекс подключается тегом <script>, без fetch).
-   Вставляется в боковое меню сразу после пункта «Главная» (add_search.py). */
+   Поле поиска находится в общей шапке сайта. */
 (function(){
   var IN=document.getElementById("site-search"),
       DROP=document.getElementById("search-drop");
   if(!IN||!DROP)return;
   var SEL=-1,ITEMS=[];
   function idx(){return window.pvaSearchIndex||[];}
-  /* префикс пути берём из ссылки «Главная» в этом же меню: '' в корне, '../' на вложенных страницах */
+  /* префикс пути берём из ссылки логотипа: '' в корне, '../' на вложенных страницах */
   function home(){
-    var a=document.querySelector('.menu a[href$="index.html"]');
+    var a=document.querySelector('.site-header .logo');
     return a?a.getAttribute("href").replace(/index\.html.*$/,""):"";
   }
   function norm(s){return (s||"").toLowerCase().replace(/ё/g,"е");}

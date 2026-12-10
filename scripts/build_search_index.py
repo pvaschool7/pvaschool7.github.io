@@ -3,7 +3,7 @@
 """Сборка search-index.js — индекса для поиска по сайту (см. search.js).
 
 Берёт все страницы сайта, вытаскивает заголовок и текст содержимого
-(main.wrap, а для lessons/ — body минус боковое меню и футер),
+(main.wrap, а для lessons/ — body без общей навигации и футера),
 и складывает в window.pvaSearchIndex. Запускать после добавления
 новых страниц:  python3 scripts/build_search_index.py
 """
@@ -50,6 +50,7 @@ PAGES = [
     "lessons/trenazher.html",
     "lessons/pifagorovy-treugolniki.html",
     "lessons/hakaton.html",
+    "lessons/dz-python.html",
 ]
 
 
@@ -68,13 +69,13 @@ def clean_text(raw):
 
 
 def page_content(doc):
-    """Текст содержимого: main.wrap, для lessons/ — body минус aside/footer."""
+    """Текст содержимого: main.wrap, для lessons/ — body без общей навигации и футера."""
     m = re.search(r'<main class="wrap"[^>]*>(.*?)</main>', doc, re.S | re.I)
     if m:
         return m.group(1)
     m = re.search(r"<body[^>]*>(.*)</body>", doc, re.S | re.I)
     body = m.group(1) if m else doc
-    body = re.sub(r'<aside class="side".*?</aside>', " ", body, flags=re.S | re.I)
+    body = re.sub(r'<!-- BEGIN site-header -->.*?<!-- END site-header -->', " ", body, flags=re.S)
     body = re.sub(r"<footer\b.*?</footer>", " ", body, flags=re.S | re.I)
     return body
 
@@ -92,7 +93,7 @@ def main():
         title = html.unescape(m.group(1)).strip() if m else p
         title = re.sub(r"\s*[—·]\s*Плотников В\. А\.\s*$", "", title)
         text = clean_text(page_content(doc))
-        text = re.sub(r"^Главная\s*/\s*", "", text)  # хлебные крошки
+        text = re.sub(r"^(?:Главная|Каталог)\s*/\s*", "", text)  # хлебные крошки
         if len(text) > MAXLEN:
             text = text[:MAXLEN].rstrip()
             cut = text.rfind("\n")

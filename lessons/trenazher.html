@@ -61,7 +61,7 @@
 .tz-answer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
 .tz-num{font:600 19px "Golos Text",sans-serif;padding:11px 14px;border:2.5px solid var(--blue);border-radius:12px;background:var(--paper);color:var(--ink);width:220px}
 .tz-num:focus{outline:none;border-color:var(--green)}
-.tz-root-btn{font-size:22px;font-weight:700;padding:11px 18px;border-radius:12px;border:2.5px solid var(--blue);background:var(--blue);color:#fff;min-width:52px;min-height:52px;cursor:pointer;box-shadow:2px 3px 0 var(--line)}
+.tz-root-btn{font-size:22px;font-weight:700;padding:11px 18px;border-radius:12px;border:2.5px solid var(--blue);background:var(--blue);color:var(--on-accent);min-width:52px;min-height:52px;cursor:pointer;box-shadow:2px 3px 0 var(--line)}
 .tz-unit{font-weight:600;color:var(--mute);font-size:17px}
 .tz-unit sup{font-size:.62em}
 /* Таблица для заполнения (тип table) */
@@ -274,7 +274,27 @@
 <!-- Yandex.Metrika noscript -->
 <noscript><div><img src="https://mc.yandex.ru/watch/114240294" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika noscript -->
-<div class="layout"><aside class="side"><a class="logo" href="../index.html"><img class="logo-ico" src="../icon-pva.svg" alt="" width="44" height="44"><span>Плотников В. А.</span></a><input type="checkbox" id="menu-toggle" aria-label="Открыть меню"><label for="menu-toggle" class="burger">Меню</label><nav class="menu" aria-label="Разделы сайта"><ul><li><a href="../index.html">Главная</a></li><li class="menu-search"><input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false"><div class="search-drop" id="search-drop" hidden></div></li><li><a href="../informatika.html">Информатика</a><ul><li><a href="../informatika-uchenikam.html">Ученикам</a></li><li><a href="../informatika-uchitelyam.html">Учителям</a></li><li><a href="../informatika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../matematika.html">Математика</a><ul><li><a href="../matematika-uchenikam.html">Ученикам</a></li><li><a href="../matematika-uchitelyam.html">Учителям</a></li><li><a href="../matematika-propushel-urok.html">Если ты пропустил урок</a></li></ul></li><li><a href="../kontakty.html">Контакты</a></li></ul></nav></aside><div class="col">
+<div class="layout">
+<!-- BEGIN site-header -->
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="logo" href="../index.html" aria-label="Плотников В. А. — главная">
+      <img class="logo-ico" src="../icon-pva.svg" alt="" width="44" height="44">
+      <span>Плотников В. А.</span>
+    </a>
+    <nav class="site-nav" aria-label="Разделы сайта">
+      <a href="../materials.html">Каталог</a>
+      <a href="../obo-mne.html">О преподавателе</a>
+      <a href="../kontakty.html">Контакты</a>
+    </nav>
+    <div class="site-search-box" role="search">
+      <input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false">
+      <div class="search-drop" id="search-drop" hidden></div>
+    </div>
+  </div>
+</header>
+<!-- END site-header -->
+<div class="col">
 <div class="lhero"><div class="lwrap">
 <div><a class="back" href="../informatika-uchenikam.html">← Информатика: ученикам</a><a class="back" href="../matematika-uchenikam.html">← Математика: ученикам</a></div>
 <span class="tag">Тренажёр</span>
