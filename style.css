@@ -261,7 +261,7 @@ svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
   background:var(--header-bg);border-bottom:1px solid var(--line);
 }
 .site-header-inner{
-  display:grid;grid-template-columns:auto 1fr minmax(165px,250px);
+  display:grid;grid-template-columns:auto 1fr minmax(230px,320px);
   align-items:center;gap:12px 24px;padding-block:12px;
 }
 .site-header .logo{display:flex;align-items:center;gap:10px;line-height:1.15;white-space:nowrap}
@@ -276,10 +276,17 @@ svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
   background:var(--blue-soft);color:var(--blue);
 }
 .site-nav a:hover,.section-links a:hover{background:var(--blue-soft);color:var(--blue-strong)}
+.site-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.site-apk{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  padding:0 9px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600;text-decoration:none;
+}
+.site-apk:hover{border-color:var(--green);color:var(--green);background:var(--card)}
 @media(max-width:850px){
   body{background-attachment:scroll}
   .site-header-inner{grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
-  .site-search-box{grid-column:1/-1}
+  .site-tools{grid-column:1/-1}
 }
 @media(max-width:620px){
   .site-header-inner{grid-template-columns:1fr}
