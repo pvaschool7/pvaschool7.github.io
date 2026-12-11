@@ -265,7 +265,7 @@ svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
   align-items:center;gap:12px 24px;padding-block:12px;
 }
 .site-header .logo{display:flex;align-items:center;gap:10px;line-height:1.15;white-space:nowrap}
-.logo-ico{width:44px;height:44px;border-radius:12px;flex:none}
+.logo-ico{width:52px;height:52px;border-radius:13px;flex:none}
 .site-nav,.section-links{display:flex;flex-wrap:wrap;gap:4px 8px}
 .site-nav a,.section-links a{
   padding:7px 11px;border-radius:10px;color:var(--ink);text-decoration:none;
@@ -276,22 +276,66 @@ svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
   background:var(--blue-soft);color:var(--blue);
 }
 .site-nav a:hover,.section-links a:hover{background:var(--blue-soft);color:var(--blue-strong)}
-.site-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.site-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
 .site-apk{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
-  padding:0 9px;border:1px solid var(--line-strong);border-radius:10px;
-  background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+  padding:0 14px;border:2px solid var(--green);border-radius:12px;
+  background:var(--green);color:var(--on-accent);
+  font-size:15px;font-weight:700;letter-spacing:.04em;text-decoration:none;
+  box-shadow:2px 3px 0 var(--offset);
 }
-.site-apk:hover{border-color:var(--green);color:var(--green);background:var(--card)}
+.site-apk svg{flex:none}
+.site-apk:hover{transform:translateY(-2px);box-shadow:2px 5px 0 var(--offset);color:var(--on-accent);background:var(--green);border-color:var(--green)}
+
+
+/* ---------- Колокольчик «Новое» ---------- */
+.pva-news-wrap{position:relative}
+.pva-news{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:54px;height:54px;border:2px solid var(--blue);border-radius:12px;
+  background:var(--yellow);color:var(--ink);cursor:pointer;
+  box-shadow:2px 3px 0 var(--offset);padding:0;
+}
+.pva-news:hover{transform:translateY(-2px);box-shadow:2px 5px 0 var(--offset)}
+.pva-news:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pva-news-ico{position:relative;display:inline-flex;line-height:0}
+.pva-news-ico>svg{display:block}
+/* надпись «Новое» — как степень у числа: сверху, мелко, приподнята */
+.pva-news-sup{
+  position:absolute;top:-7px;right:-11px;
+  font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.02em;
+  color:var(--red);white-space:nowrap;transform-origin:bottom right;
+}
+/* подменю «10 последних материалов» */
+.pva-news-menu{
+  position:absolute;right:0;top:calc(100% + 10px);z-index:90;
+  width:min(430px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 12px 30px rgba(28,38,51,.22);
+  max-height:min(440px,70vh);overflow:auto;padding:8px;
+}
+.pva-news-menu::before{
+  content:"Новое на сайте · 10 последних материалов";
+  display:block;padding:8px 12px 9px;font-size:13px;font-weight:700;
+  color:var(--mute);border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.pva-news-menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.pva-news-menu a:hover{background:rgba(44,99,200,.10)}
+.pva-news-menu a b{display:block;font-size:14.5px;line-height:1.35}
+.pva-news-menu a small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:2px}
 @media(max-width:850px){
   body{background-attachment:scroll}
   .site-header-inner{grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
-  .site-tools{grid-column:1/-1}
+  .site-tools{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto auto}
 }
 @media(max-width:620px){
   .site-header-inner{grid-template-columns:1fr}
   .site-nav{gap:2px 6px}
-  .logo-ico{width:36px;height:36px;border-radius:10px}
+  .logo-ico{width:44px;height:44px;border-radius:11px}
+  /* подменю раскрывается на всю ширину ряда .site-tools, а не узкой кнопки */
+  .site-tools{position:relative}
+  .pva-news-wrap{position:static}
+  .pva-news-menu{left:0;right:0;transform:none;width:auto;max-width:none}
 }
 @media print{.site-header{display:none}}
 

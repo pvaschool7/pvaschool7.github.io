@@ -32,7 +32,7 @@ def header(prefix, current):
     return f"""<header class="site-header">
   <div class="wrap site-header-inner">
     <a class="logo" href="{prefix}index.html" aria-label="Плотников В. А. — главная">
-      <img class="logo-ico" src="{prefix}icon-pva.svg" alt="" width="44" height="44">
+      <img class="logo-ico" src="{prefix}icon-pva.svg" alt="" width="52" height="52">
       <span>Плотников В. А.</span>
     </a>
     <nav class="site-nav" aria-label="Разделы сайта">
@@ -43,11 +43,23 @@ def header(prefix, current):
         <input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false">
         <div class="search-drop" id="search-drop" hidden></div>
       </div>
+      <div class="pva-news-wrap">
+        <button class="pva-news" id="pva-news-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pva-news-menu" aria-label="Новое на сайте">
+          <span class="pva-news-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+            </svg>
+            <sup class="pva-news-sup">Новое</sup>
+          </span>
+        </button>
+        <div class="pva-news-menu" id="pva-news-menu" hidden></div>
+      </div>
       <a class="site-apk" href="{APK_URL}" aria-label="Скачать приложение для Android (APK)" title="Скачать приложение для Android (APK)">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 17a9 9 0 0 1 18 0v2H3zM7 9 5 5m12 4 2-4"/>
-          <circle cx="8" cy="14" r=".9" fill="currentColor" stroke="none"/>
-          <circle cx="16" cy="14" r=".9" fill="currentColor" stroke="none"/>
+          <circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/>
         </svg>
         <span>APK</span>
       </a>
@@ -64,7 +76,7 @@ def footer(current):
   <div class="foot-grid">
     <div>
       <a class="foot-brand" href="index.html">
-        <img class="logo-ico" src="icon-pva.svg" alt="" width="44" height="44">
+        <img class="logo-ico" src="icon-pva.svg" alt="" width="52" height="52">
         <span>Плотников В. А.</span>
       </a>
       <p>Учитель информатики и математики</p>{theme_control}
@@ -138,6 +150,15 @@ def generated(doc, name, content):
                   lambda _: f"{start}\n{content}\n{end}", doc, flags=re.S)
 
 
+def inject_news_script(doc, prefix):
+    """Вставляет <script src="notifications.js" defer> перед </body>, если его ещё нет."""
+    src = f"{prefix}notifications.js"
+    if f'src="{src}"' in doc:
+        return doc
+    tag = f'<script src="{src}" defer></script>'
+    return doc.replace("</body>", f"{tag}\n</body>", 1)
+
+
 def main():
     pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "lessons").glob("*.html"))
     for path in pages:
@@ -153,6 +174,7 @@ def main():
         if subject in SUBJECTS:
             doc = generated(doc, "subject-sections", subject_sections(subject))
             doc = generated(doc, "section-links", section_links(subject, path.name))
+        doc = inject_news_script(doc, prefix)
         if doc != original:
             path.write_text(doc, encoding="utf-8")
 
