@@ -135,7 +135,6 @@ function genIncompleteA(rng){
     answer: ans,
     sol: rootsStr(ans),
     unit:"Корни: ",
-    placeholder:"напр.: 3, −2  или  нет корней",
     hint: hasTwo? "Перенеси c вправо: x² = "+(-c/a)+", извлеки корень." : "x² = отрицательному числу — действительных корней нет.",
     detailed: detailedIncompleteA(a,c,ans,hasTwo)
   };
@@ -159,7 +158,6 @@ function genIncompleteB(rng){
     answer: ans,
     sol: rootsStr(ans),
     unit:"Корни: ",
-    placeholder:"напр.: 0, 2  или  нет корней",
     hint: "Вынеси общий множитель x за скобки: x·(ax + b) = 0.",
     detailed: detailedIncompleteB(a,b,r2)
   };
@@ -197,7 +195,6 @@ function genReduced1(rng){
     answer: ans,
     sol: rootsStr(ans),
     unit:"Корни: ",
-    placeholder:"напр.: 3, −2  или  нет корней",
     hint: "Перенеси всё в левую часть и приведи подобные: получится неполное квадратное вида ax² + c = 0.",
     detailed: detailedReduced1(A,B,C,D,p,q,ans,hasTwo,eq,reduced)
   };
@@ -230,7 +227,6 @@ function genReduced2(rng){
     answer: ans,
     sol: rootsStr(ans),
     unit:"Корни: ",
-    placeholder:"напр.: 0, 2  или  нет корней",
     hint: "Перенеси всё в левую часть, приведи подобные и вынеси x за скобки.",
     detailed: detailedReduced2(A,B,C,bc,r2,eq,reduced)
   };
@@ -311,7 +307,6 @@ function mkRootsTask(t){
     sol:t.sol,
     atext:t.sol,
     unit:t.unit||"Корни: ",
-    placeholder:t.placeholder||"напр.: 3, −2  или  нет корней",
     hint:t.hint||"",
     detailed:t.detailed||""
   };
