@@ -13,6 +13,7 @@
    t — краткое название темы (без класса и предмета), на отдельной строке;
    d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
+  {d:"12 декабря",t:"Умножение одночленов. Возведение в степень",s:"",u:"lessons/trenazher.html#t=odnochleny7"},
   {d:"12 декабря",t:"Формулы прогрессий: n-й член и суммы",s:"",u:"lessons/trenazher.html#t=formuly9"},
   {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},
   {d:"12 декабря",t:"Масштаб и пропорция",s:"",u:"lessons/trenazher.html#t=mashtab-proporciya6"},
@@ -22,7 +23,6 @@ var PVA_NEWS=[
   {d:"8 декабря",t:"Неполные квадратные уравнения",s:"",u:"lessons/trenazher.html#t=uravneniya8"},
   {d:"8 декабря",t:"ДЗ: уравнения, сводящиеся к неполным квадратным",s:"",u:"lessons/trenazher.html#t=uravneniya8dz"},
   {d:"1 декабря",t:"Действия с алгебраическими дробями",s:"",u:"lessons/trenazher.html#t=drobi8ops"},
-  {d:"1 декабря",t:"Сокращение дробей",s:"",u:"lessons/trenazher.html#t=drobi8"},
 ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
