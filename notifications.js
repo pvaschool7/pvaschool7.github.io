@@ -13,6 +13,9 @@
    t — краткое название темы (без класса и предмета), на отдельной строке;
    d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
+  {d:"12 декабря",t:"Формулы прогрессий: n-й член и суммы",s:"",u:"lessons/trenazher.html#t=formuly9"},
+  {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},
+  {d:"12 декабря",t:"Масштаб и пропорция",s:"",u:"lessons/trenazher.html#t=mashtab-proporciya6"},
   {d:"12 декабря",t:"Признаки подобия треугольников",s:"",u:"lessons/trenazher.html#t=priznaki-podobie8"},
   {d:"11 декабря",t:"Преобразование выражений с дробями",s:"",u:"lessons/trenazher.html#t=drobi8pr"},
   {d:"11 декабря",t:"Приложение для Android",s:"Скачать и установить",u:"https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"},
@@ -20,11 +23,7 @@ var PVA_NEWS=[
   {d:"8 декабря",t:"ДЗ: уравнения, сводящиеся к неполным квадратным",s:"",u:"lessons/trenazher.html#t=uravneniya8dz"},
   {d:"1 декабря",t:"Действия с алгебраическими дробями",s:"",u:"lessons/trenazher.html#t=drobi8ops"},
   {d:"1 декабря",t:"Сокращение дробей",s:"",u:"lessons/trenazher.html#t=drobi8"},
-  {d:"24 ноября",t:"Арифметическая прогрессия",s:"",u:"lessons/trenazher.html#t=arifprog9"},
-  {d:"24 ноября",t:"Корни (радикалы)",s:"",u:"lessons/trenazher.html#t=korni9"},
-  {d:"17 ноября",t:"Векторы",s:"",u:"lessons/trenazher.html#t=vektory"}
 ];
-
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 function init(){
