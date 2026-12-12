@@ -13,6 +13,7 @@
    t — краткое название темы (без класса и предмета), на отдельной строке;
    d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
+  {d:"12 декабря",t:"ДЗ: Ветвления. Сложные условия",s:"",u:"lessons/dz-vetvleniya.html#v=1"},
   {d:"12 декабря",t:"Умножение одночленов. Возведение в степень",s:"",u:"lessons/trenazher.html#t=odnochleny7"},
   {d:"12 декабря",t:"Формулы прогрессий: n-й член и суммы",s:"",u:"lessons/trenazher.html#t=formuly9"},
   {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},
@@ -22,7 +23,6 @@ var PVA_NEWS=[
   {d:"11 декабря",t:"Приложение для Android",s:"Скачать и установить",u:"https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"},
   {d:"8 декабря",t:"Неполные квадратные уравнения",s:"",u:"lessons/trenazher.html#t=uravneniya8"},
   {d:"8 декабря",t:"ДЗ: уравнения, сводящиеся к неполным квадратным",s:"",u:"lessons/trenazher.html#t=uravneniya8dz"},
-  {d:"1 декабря",t:"Действия с алгебраическими дробями",s:"",u:"lessons/trenazher.html#t=drobi8ops"},
 ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
