@@ -299,16 +299,20 @@ svg text{font-family:"PT Sans",sans-serif;fill:var(--ink)}
 .pva-news:hover{transform:translateY(-2px);box-shadow:2px 5px 0 var(--offset)}
 .pva-news:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .pva-news-ico{position:relative;display:inline-flex;line-height:0}
-.pva-news-ico>svg{display:block}
-/* надпись «Новое» — как степень у числа: сверху, мелко, приподнята */
+/* колокол — красный и с наклоном; наклон усиливается при наведении/открытии */
+.pva-news-ico>svg{display:block;color:var(--red);transform:rotate(-14deg);transition:transform .18s ease}
+.pva-news:hover .pva-news-ico>svg,.pva-news[aria-expanded="true"] .pva-news-ico>svg{transform:rotate(-22deg)}
+/* надпись «Новое» — сверху, мелко, жёлтая с тёмной обводкой (читается на любом фоне) */
 .pva-news-sup{
   position:absolute;top:-7px;right:-11px;
   font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.02em;
-  color:var(--red);white-space:nowrap;transform-origin:bottom right;
+  color:#ffd60a;
+  text-shadow:0 0 2px var(--ink),0 0 3px var(--ink),-1px 0 var(--ink),1px 0 var(--ink),0 -1px var(--ink),0 1px var(--ink);
+  white-space:nowrap;transform-origin:bottom right;
 }
-/* подменю «10 последних материалов» */
+/* подменю «10 последних материалов» — открывается поверх всего содержимого страницы */
 .pva-news-menu{
-  position:absolute;right:0;top:calc(100% + 10px);z-index:90;
+  position:absolute;right:0;top:calc(100% + 10px);z-index:2000;
   width:min(430px,calc(100vw - 24px));max-width:calc(100vw - 24px);
   background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
   box-shadow:0 12px 30px rgba(28,38,51,.22);

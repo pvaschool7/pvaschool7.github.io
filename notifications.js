@@ -9,18 +9,20 @@
 (function(global){
 "use strict";
 
-/* 10 последних новых материалов: сверху — самые свежие. */
+/* 10 последних новых материалов: сверху — самые свежие.
+   t — краткое название темы (без класса и предмета), на отдельной строке;
+   d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
-  {d:"11 декабря",t:"Тренажёр: преобразование выражений, содержащих алгебраические дроби",s:"8 класс · Алгебра",u:"lessons/trenazher.html#t=drobi8pr"},
-  {d:"11 декабря",t:"Приложение для Android (APK)",s:"Скачать и установить",u:"https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"},
-  {d:"8 декабря",t:"Тренажёр: неполные квадратные уравнения",s:"8 класс · Алгебра",u:"lessons/trenazher.html#t=uravneniya8"},
-  {d:"8 декабря",t:"Домашнее задание: уравнения, сводящиеся к неполным квадратным",s:"8 класс · Алгебра · ДЗ",u:"lessons/trenazher.html#t=uravneniya8dz"},
-  {d:"1 декабря",t:"Тренажёр: сложение, вычитание, умножение и деление алгебраических дробей",s:"8 класс · Алгебра",u:"lessons/trenazher.html#t=drobi8ops"},
-  {d:"1 декабря",t:"Тренажёр: сокращение дробей",s:"8 класс · Алгебра",u:"lessons/trenazher.html#t=drobi8"},
-  {d:"24 ноября",t:"Тренажёр: арифметическая прогрессия",s:"9 класс · Алгебра",u:"lessons/trenazher.html#t=arifprog9"},
-  {d:"24 ноября",t:"Тренажёр: корни (радикалы)",s:"9 класс · Алгебра",u:"lessons/trenazher.html#t=korni9"},
-  {d:"17 ноября",t:"Тренажёр: векторы",s:"9 класс · Геометрия",u:"lessons/trenazher.html#t=vektory"},
-  {d:"17 ноября",t:"Хакатон «TASKILLS» — командное соревнование",s:"Информатика · 7–11 классы",u:"informatika-hakaton.html"}
+  {d:"12 декабря",t:"Признаки подобия треугольников",s:"",u:"lessons/trenazher.html#t=priznaki-podobie8"},
+  {d:"11 декабря",t:"Преобразование выражений с дробями",s:"",u:"lessons/trenazher.html#t=drobi8pr"},
+  {d:"11 декабря",t:"Приложение для Android",s:"Скачать и установить",u:"https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"},
+  {d:"8 декабря",t:"Неполные квадратные уравнения",s:"",u:"lessons/trenazher.html#t=uravneniya8"},
+  {d:"8 декабря",t:"ДЗ: уравнения, сводящиеся к неполным квадратным",s:"",u:"lessons/trenazher.html#t=uravneniya8dz"},
+  {d:"1 декабря",t:"Действия с алгебраическими дробями",s:"",u:"lessons/trenazher.html#t=drobi8ops"},
+  {d:"1 декабря",t:"Сокращение дробей",s:"",u:"lessons/trenazher.html#t=drobi8"},
+  {d:"24 ноября",t:"Арифметическая прогрессия",s:"",u:"lessons/trenazher.html#t=arifprog9"},
+  {d:"24 ноября",t:"Корни (радикалы)",s:"",u:"lessons/trenazher.html#t=korni9"},
+  {d:"17 ноября",t:"Векторы",s:"",u:"lessons/trenazher.html#t=vektory"}
 ];
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -33,7 +35,9 @@ function init(){
   var h="";
   for(var i=0;i<PVA_NEWS.length;i++){
     var n=PVA_NEWS[i];
-    h+='<a href="'+esc(n.u)+'"><b>'+esc(n.t)+"</b><small>"+esc(n.d)+" · "+esc(n.s)+"</small></a>";
+    /* название темы на отдельной строке; под ним — дата (и пояснение, если есть) */
+    var sub=n.d+(n.s?" · "+n.s:"");
+    h+='<a href="'+esc(n.u)+'"><b>'+esc(n.t)+"</b><small>"+esc(sub)+"</small></a>";
   }
   menu.innerHTML=h;
   /* открытие/закрытие */
