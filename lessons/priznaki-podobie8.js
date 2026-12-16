@@ -144,58 +144,57 @@ function genT1(rng){
   var k=ri(rng,2,4);            /* коэффициент подобия */
   var small=ri(rng,4,12);       /* сторона малого треугольника */
   var big=small*k;              /* соответствующая сторона большого */
-  /* Чертёж по условию-решению: B, D, C — на одной прямой (луч из B направо),
-     ED ∥ BC, поэтому ∠EDB = ∠DBC и ∠BED = ∠BDC — соответственные.
-     △EDB ~ △BCD: E ↔ C, D ↔ B, B ↔ D; k = BD : BC… нет: k=BC/DB
-     ВЕРНЕЕ: △EDB ~ △CBD по двум углам (D↔C, B↔B, E↔D). */
-  var Bx=80,By=330, Cx=430,Cy=330, Dx=180,Dy=330;   /* B, D, C на одной горизонтали */
-  var Ex=280,Ey=230;                                 /* E над D */
-  var Ax=380,Ay=90;                                  /* A над C */
-  var q="<p>На рисунке ED ∥ BC, точка D лежит на луче BC. Подобны ли треугольники EDB и ABC? В случае утвердительного ответа найдите сторону AB, если ED = "+small+" см, BC : DB = "+k+" : 1 (больший треугольник — ABC).</p>"+NOTE;
-  var qsvg=svgCanvas(640,420,"Дано: ED ∥ BC; D ∈ BC; BC : DB = "+k+" : 1");
-  qsvg+=triPath({x:Ex,y:Ey},{x:Dx,y:Dy},{x:Bx,y:By},"none","#2a7857",2.4);
-  qsvg+=triPath({x:Ax,y:Ay},{x:Bx,y:By},{x:Cx,y:Cy},"none","#2f6fd0",2.4);
-  qsvg+=lineSeg(Bx,By,Cx,Cy,"#888",1.6,"2 5");     /* прямая BC под малым треугольником */
-  qsvg+=markSeg(Ex,Ey,Dx,Dy,1,"#2a7857");
-  qsvg+=markSeg(Bx,By,Cx,Cy,1,"#2a7857");
-  qsvg+=angleArc(Dx,Dy, Bx,By, Ex,Ey, "α","#dc503c",26);
-  qsvg+=dotPt(Bx,By);qsvg+=dotPt(Cx,Cy);qsvg+=dotPt(Dx,Dy);
-  qsvg+=dotPt(Ex,Ey);qsvg+=dotPt(Ax,Ay);
-  qsvg+=labelPt(Ax,Ay,"A",{dx:-8,dy:-10});
-  qsvg+=labelPt(Bx,By,"B",{dx:-14,dy:20});
-  qsvg+=labelPt(Cx,Cy,"C",{dx:12,dy:20});
-  qsvg+=labelPt(Dx,Dy,"D",{dx:-4,dy:20});
-  qsvg+=labelPt(Ex,Ey,"E",{dx:-14,dy:-6});
-  qsvg+=segLabel((Ex+Dx)/2-10,(Ey+Dy)/2-14,"ED = "+small+" см","#2a7857");
-  qsvg+=segLabel((Ax+Bx)/2-60,(Ay+By)/2+16,"AB = ?","#2f6fd0");
-  qsvg+=segLabel((Dx+Cx)/2-20,By+44,"BC = ?","#2f6fd0");
+  /* △ABC с D на BC и E на BA, ED ∥ AC ⇒ △BED ~ △BAC по двум углам
+     (∠B общий; ∠BED = ∠BAC, ∠BDE = ∠BCA — соответственные при ED ∥ AC).
+     Соответствие: B ↔ B, E ↔ A, D ↔ C; BE ↔ BA, BD ↔ BC, ED ↔ AC.
+     По условию BC : BD = k : 1 — это отношение сходственных сторон ✓.
+     ED = AC/k, AC = k·ED; и по подобию BA : BE = BC : BD = k. */
+  var q="<p>На рисунке ED ∥ AC, точка D лежит на стороне BC, точка E — на стороне BA. Подобны ли треугольники BED и BAC? В случае утвердительного ответа найдите сторону AC, если ED = "+small+" см и BC : BD = "+k+" : 1.</p>"+NOTE;
+  /* Чертёж: △ABC; B вверху, A слева-внизу, C справа-внизу; E на BA, D на BC, ED ∥ AC */
+  var Bx=320,By=70, Ax=110,Ay=330, Cx=520,Cy=330;
+  var u=0.45;   /* доля BE/BA = BD/BC (ED∥AC ⇒ одинаковые доли) */
+  var E={x:Bx+(Ax-Bx)*u, y:By+(Ay-By)*u};
+  var D={x:Bx+(Cx-Bx)*u, y:By+(Cy-By)*u};
+  /* ED параллелен AC? проверим: AC=(Cx-Ax,Cy-Ay)=(410,0); ED=(D-E)=((Cx-Ax)*? — по построению параллелен */
+  var qsvg=svgCanvas(640,420,"Дано: ED ∥ AC, D ∈ BC, E ∈ BA; BC : BD = "+k+" : 1");
+  qsvg+=triPath({x:Bx,y:By},{x:Ax,y:Ay},{x:Cx,y:Cy},"none","#2f6fd0",2.4);
+  qsvg+=lineSeg(E.x,E.y,D.x,D.y,"#2a7857",2.6);
+  qsvg+=markSeg(E.x,E.y,D.x,D.y,1,"#2a7857");   /* стрелки — параллельность ED */
+  qsvg+=markSeg(Ax,Ay,Cx,Cy,1,"#2a7857");       /* AC тоже */
+  qsvg+=dotPt(Bx,By);qsvg+=dotPt(Ax,Ay);qsvg+=dotPt(Cx,Cy);
+  qsvg+=dotPt(E.x,E.y);qsvg+=dotPt(D.x,D.y);
+  qsvg+=labelPt(Bx,By,"B",{dx:-6,dy:-12});
+  qsvg+=labelPt(Ax,Ay,"A",{dx:-16,dy:14});
+  qsvg+=labelPt(Cx,Cy,"C",{dx:12,dy:14});
+  qsvg+=labelPt(E.x,E.y,"E",{dx:-18,dy:-4});
+  qsvg+=labelPt(D.x,D.y,"D",{dx:12,dy:-6});
+  qsvg+=segLabel((E.x+D.x)/2-30,(E.y+D.y)/2-16,"ED = "+small+" см","#2a7857");
+  qsvg+=segLabel((Ax+Cx)/2-14,Ay+38,"AC = ?","#2f6fd0");
+  qsvg+=segLabel(Bx+14,(By+Ay)/2,"BE/BA = BD/BC","#1a4d8f");
   qsvg+=svgEnd();
   q+=qsvg;
   var det="";
-  det+=step("1) Два угла","ED ∥ BC и D лежит на луче BC. Угол "+ang("EBD")+" = "+ang("ABC")+" — общий: луч BE у обоих треугольников один, а стороны BD и BC лежат на одной прямой. Угол "+ang("EDB")+" = "+ang("ACB")+": оба опираются на прямые ED и BC — это соответственные углы при параллельных ED ∥ BC (секущая — прямая BC, на которой лежит D).");
-  det+=step("2) Признак подобия","Два угла одного треугольника равны двум углам другого. По <b>первому признаку подобия</b> △EDB ~ △ABC (соответствие: E ↔ C, D ↔ B, B ↔ A).");
-  det+=step("3) Соответствие сторон","Из соответствия вершин E ↔ C, D ↔ B, B ↔ A: сторона AB сходственна стороне ED, а BC сходственна DB. Отношение сходственных сторон (большой треугольник к малому): k = BC : DB = "+k+" : 1 = "+k+".");
-  det+=step("4) Вычисление","Из подобия AB : ED = k (пара сходственных сторон AB и ED): AB = k · ED = "+k+" · "+small+" = <b>"+big+" (см)</b>.");
-  var dsvg=svgCanvas(640,420,"△EDB ~ △ABC (I признак: общий ∠B + соответственные при ED ∥ BC)");
-  dsvg+=triPath({x:Ex,y:Ey},{x:Dx,y:Dy},{x:Bx,y:By},"rgba(42,120,87,0.10)","#2a7857",2.4);
-  dsvg+=triPath({x:Ax,y:Ay},{x:Bx,y:By},{x:Cx,y:Cy},"rgba(44,99,200,0.08)","#2f6fd0",2.4);
-  dsvg+=lineSeg(Bx,By,Cx,Cy,"#888",1.6,"2 5");
-  dsvg+=angleArc(Dx,Dy, Bx,By, Ex,Ey, "α","#dc503c",26);
-  dsvg+=dotPt(Bx,By);qsvg+=dotPt(Cx,Cy);dsvg+=dotPt(Dx,Dy);
-  dsvg+=dotPt(Ex,Ey);dsvg+=dotPt(Ax,Ay);
-  dsvg+=labelPt(Ax,Ay,"A",{dx:-8,dy:-10});
-  dsvg+=labelPt(Bx,By,"B",{dx:-14,dy:20});
-  dsvg+=labelPt(Cx,Cy,"C",{dx:12,dy:20});
-  dsvg+=labelPt(Dx,Dy,"D",{dx:-4,dy:20});
-  dsvg+=labelPt(Ex,Ey,"E",{dx:-14,dy:-6});
-  dsvg+="<text x='140' y='60' font-size='14' fill='#2a7857' font-weight='700'>△EDB (малый)</text>";
-  dsvg+="<text x='390' y='70' font-size='14' fill='#2f6fd0' font-weight='700'>△ABC (большой)</text>";
-  dsvg+="<text x='160' y='400' font-size='14'>AB = k · ED = "+k+" · "+small+" = <b>"+big+" см</b></text>";
+  det+=step("1) Два угла","∠B — общий у △BED и △BAC. Так как ED ∥ AC, соответственные углы при секущей BA равны: "+ang("BED")+" = "+ang("BAC")+"; при секущей BC: "+ang("BDE")+" = "+ang("BCA")+". Итак, два угла одного треугольника равны двум углам другого.");
+  det+=step("2) Признак подобия","По <b>первому признаку подобия</b> △BED ~ △BAC (соответствие: B ↔ B, E ↔ A, D ↔ C).");
+  det+=step("3) Сходственные стороны","Из соответствия вершин: ED ↔ AC, BD ↔ BC, BE ↔ BA. Значит, ED : AC = BD : BC. По условию BC : BD = "+k+" : 1, то есть BD : BC = 1 : "+k+" — коэффициент подобия (малый к большому) равен 1/"+k+".");
+  det+=step("4) Вычисление","AC = k · ED = "+k+" · "+small+" = <b>"+big+" (см)</b>.");
+  var dsvg=svgCanvas(640,420,"△BED ~ △BAC (I признак: ∠B общий + соответственные при ED ∥ AC)");
+  dsvg+=triPath({x:Bx,y:By},{x:Ax,y:Ay},{x:Cx,y:Cy},"rgba(44,99,200,0.06)","#2f6fd0",2.2);
+  dsvg+="<polygon points='"+E.x+","+E.y+" "+Bx+","+By+" "+D.x+","+D.y+"' fill='rgba(42,120,87,0.12)' stroke='#2a7857' stroke-width='2.4'/>";
+  dsvg+=lineSeg(E.x,E.y,D.x,D.y,"#2a7857",2.6);
+  dsvg+=dotPt(Bx,By);dsvg+=dotPt(Ax,Ay);dsvg+=dotPt(Cx,Cy);
+  dsvg+=dotPt(E.x,E.y);dsvg+=dotPt(D.x,D.y);
+  dsvg+=labelPt(Bx,By,"B",{dx:-6,dy:-12});
+  dsvg+=labelPt(Ax,Ay,"A",{dx:-16,dy:14});
+  dsvg+=labelPt(Cx,Cy,"C",{dx:12,dy:14});
+  dsvg+=labelPt(E.x,E.y,"E",{dx:-18,dy:-4});
+  dsvg+=labelPt(D.x,D.y,"D",{dx:12,dy:-6});
+  dsvg+="<text x='140' y='405' font-size='15'>ED : AC = BD : BC = 1 : "+k+" ⇒ AC = <b>"+big+" см</b></text>";
   dsvg+=svgEnd();
   det+="<div class='svg-center'>"+dsvg+"</div>";
-  det+="<p><b>Ответ:</b> <span class='dz-code'>треугольники подобны; AB = "+big+" см</span></p>";
-  return mkDec({q:q,a:big,sol:"AB = "+big+" см",unit:"см",
-    hint:"∠B общий; ∠EDB = ∠BCA-положению… см. разбор: соответственные углы при ED ∥ BC; k = "+k,
+  det+="<p><b>Ответ:</b> <span class='dz-code'>треугольники подобны; AC = "+big+" см</span></p>";
+  return mkDec({q:q,a:big,sol:"AC = "+big+" см",unit:"см",
+    hint:"∠B общий; ED ∥ AC — соответственные углы; I признак подобия; AC = k·ED, k = "+k,
     detailed:det});
 }
 
@@ -279,8 +278,10 @@ function genT3(rng){
   var Ax=320,Ay=380;
   var dirL={x:-1,y:-0.55}, dirR={x:1,y:-0.28};   /* два разных луча — настоящий угол */
   function pt(dir,t){return {x:Ax+dir.x*t*300, y:Ay+dir.y*t*300};}
-  var Bp=pt(dirL,0.25), Cp=pt(dirR,0.45);
-  var Dp=pt(dirL,0.55), Ep=pt(dirR,0.85);
+  /* параллельные поперечины: B и C на ОДНОЙ доле t1 лучей, D и E — на одной t2>t1 */
+  var t1=0.28, t2=0.80;
+  var Bp=pt(dirL,t1), Cp=pt(dirR,t1);
+  var Dp=pt(dirL,t2), Ep=pt(dirR,t2);
   var qsvg=svgCanvas(640,440,"Дано: BC ∥ DE; AB = "+A+", BD = "+B+", CE = "+Ck);
   /* стороны угла — до края холста */
   qsvg+=lineSeg(Ax,Ay, Ax+dirL.x*330, Ay+dirL.y*330,"#2f6fd0",2.2);
