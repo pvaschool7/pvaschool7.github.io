@@ -1,0 +1,357 @@
+<!doctype html><html lang="ru"><head>
+<!-- Google Tag Manager (head) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PG9BRPNZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- /Google Tag Manager (head) -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114240294', 'ym');
+
+    ym(114240294, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111916">
+<title>Кодирование цвета. Информационный объём растрового изображения — интерактивный урок · Плотников В. А.</title>
+<meta name="description" content="Интерактивный урок информатики для 7 класса «Кодирование цвета. Информационный объём растрового изображения»: растр, пиксель, RGB, глубина цвета, работа в паре, баллы и предварительная отметка.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Marck+Script&family=PT+Serif:ital@1&display=swap" rel="stylesheet"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../icon-pva.svg" type="image/svg+xml">
+<style>
+/* ===== Каркас интерактивного урока ===== */
+.lwrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3.4vw,40px)}
+.lhero{position:relative;color:#fff;padding:30px 0 36px;margin-bottom:26px;overflow:hidden;background-image:radial-gradient(1.5px 1.5px at 12% 25%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 65%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 88% 70%,rgba(255,215,110,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 80%,rgba(255,255,255,.4) 50%,transparent 51%),linear-gradient(160deg,#0c1830,#16264a 55%,#20365f)}
+.lhero .tag{background:var(--yellow);color:var(--ink);border:none}
+.back{display:inline-block;color:#ffd76e;text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{text-decoration:underline}
+.lhero h1{color:#fff;font-size:clamp(34px,5vw,54px);margin:.4em 0 .25em}
+.lhero .lead{color:#c9d6ef;max-width:780px;font-size:18px;margin:.4em 0 0}
+.lgrid{display:flex;flex-direction:column;gap:0;width:100%;min-width:0;padding-bottom:10px}
+.lgrid>main{min-width:0}
+.lfoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 30px;color:var(--mute);font-size:14px;background:var(--card)}
+.lfoot a{color:var(--blue)}
+/* ===== Шаги урока ===== */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:5px 6px 0 var(--line);padding:26px clamp(20px,2.4vw,30px);margin:0 0 24px}
+.step-n{width:42px;height:42px;border-radius:50%;background:var(--blue);color:var(--on-accent);font:22px/42px "Marck Script",cursive;text-align:center;margin-bottom:10px}
+.step-title{margin:0 0 .35em}
+.step p{margin:.45em 0}
+.mute{color:var(--mute)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.tcard{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.tcard b{display:block;margin-bottom:2px;color:var(--blue)}
+.tcard p{margin:0;font-size:14.5px;color:var(--mute)}
+.chain{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:3px}
+.chain b{flex:none;background:var(--yellow);border-radius:10px;padding:6px 11px;font-size:14px;white-space:nowrap}
+.chain .x{flex:none;color:var(--mute);font-weight:600;font-size:13px}
+.lad{display:flex;flex-direction:column;gap:4px;margin:16px 0}
+.lad-r{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+.lad-u{flex:none;min-width:0;text-align:center;border:2px solid var(--green);border-radius:10px;padding:6px 14px;font-weight:600;background:var(--card);white-space:nowrap}
+/* Лестница-ступеньки как в презентации: Гбайт слева вверху, бит справа внизу; ступень вниз (вправо) — умножаем, ступень вверх (влево) — делим */
+.lad-stair{display:flex;flex-direction:row;align-items:flex-end;gap:7px;margin:18px 0 8px;overflow-x:auto;padding:2px 4px 8px}
+.lcol{flex:none;display:flex;flex-direction:column;margin-bottom:calc(var(--o,0)*1px)}
+.lcol .lad-u{font-weight:700;min-width:86px;height:36px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.ltread{height:12px;margin-top:6px;border:2px solid var(--green);border-bottom-width:3px;border-radius:6px 9px 0 0;background:color-mix(in srgb,var(--green) 16%,var(--card))}
+.lriser{flex:none;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:flex-end;margin-bottom:calc(var(--o,0)*1px);font-weight:700;font-size:13px;line-height:1.25;white-space:nowrap;padding-bottom:10px}
+@media(max-width:720px){.lcol .lad-u{min-width:60px;padding:5px 9px;font-size:13.5px}.lriser{font-size:11.5px}}
+/* Журнал связиста: строки заполняются сами после вердиктов в детекторе */
+.jwrap{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);margin:16px 0 4px;overflow:hidden}
+.jhead{padding:10px 14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1.5px dashed var(--line);background:color-mix(in srgb,var(--blue) 6%,var(--paper))}
+.jtable{width:100%;border-collapse:collapse;font-size:13.8px}
+.jtable th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:7px 10px;border-bottom:1.5px solid var(--line);font-weight:700}
+.jtable td{padding:7px 10px;border-bottom:1px dashed var(--line);vertical-align:top}
+.jtable tr:last-child td{border-bottom:none}
+.jrow .jr-s{white-space:nowrap;font-weight:700}
+.jrow .jr-v{white-space:nowrap;font-weight:700}
+.jrow .jr-e,.jrow .jr-r{color:var(--mute)}
+.jrow.jr-done{background:color-mix(in srgb,var(--green) 7%,var(--paper))}
+.jr-ok{color:var(--green)}
+.jr-no{color:var(--red)}
+.jr-note{padding:8px 14px;font-size:12.5px;color:var(--mute);border-top:1.5px dashed var(--line)}
+@media(max-width:760px){.jtable th.jr-hr,.jrow .jr-r{display:none}.jtable{font-size:12.6px}}
+.lad-dn{color:var(--green)}
+.lad-up{color:var(--blue)}
+.lad-x{flex:none;color:var(--mute);font-size:13.5px;white-space:nowrap}
+.lad-x{color:var(--mute);font-size:13.5px}
+.sch{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0}
+.sch .node{border:2px solid var(--blue);border-radius:10px;padding:6px 11px;font-weight:600;background:var(--card);font-size:15px}
+.sch .arr{color:var(--blue);font-weight:700}
+.sch .warn{border-color:var(--red);color:var(--red)}
+.frm{display:inline-block;font:italic 20px "PT Serif",Georgia,serif;border:2px dashed var(--blue);color:var(--blue);padding:6px 18px;border-radius:12px;background:var(--paper);margin:6px 0}
+/* ===== Табло пары ===== */
+.board{order:-1;position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--card);border:2px solid var(--blue);border-radius:16px;box-shadow:4px 5px 0 rgba(47,111,208,.22);padding:16px 20px;margin:0 0 24px}
+.board-sentinel{order:-2;height:0;margin:0;padding:0;border:0;visibility:hidden;pointer-events:none}
+.board::before{content:"";order:3;flex-basis:100%;height:0}
+.b-head{order:1;flex:none;font-weight:700;letter-spacing:.07em;font-size:13px;text-transform:uppercase;color:var(--mute);margin:0}
+.b-names{order:2;display:flex;flex:none;gap:10px;margin:0}
+.b-names label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);margin:0;white-space:nowrap}
+.b-names input{width:132px;padding:7px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:15px "Golos Text",sans-serif}
+.b-switch{order:2;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:0}
+.sw-wrap{display:flex;gap:6px;margin-top:0}
+.sw{flex:none;padding:7px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);font-weight:700;color:var(--ink);cursor:pointer;transition:.12s;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw.on{background:var(--blue);border-color:var(--blue);color:var(--on-accent);box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.b-row{order:4;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;border:1px dashed var(--line);margin:0;background:var(--paper);position:relative}
+.b-row .b-who{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
+.b-row .b-val{flex:none;color:var(--mute);font-size:13.5px;white-space:nowrap}
+.b-row .b-val b{font-size:20px;color:var(--ink);margin-right:2px}
+.b-row.pair{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+.b-sub{order:4;flex:none;font-size:12.5px;color:var(--mute);margin:0}
+.b-bar{order:4;flex:0 0 200px;height:10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);overflow:hidden;margin:0}
+.b-barfill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));width:0;transition:.4s}
+.b-rules{order:9;flex:1 1 100%;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);margin:4px 0 0;padding-top:10px;line-height:1.55;columns:2;column-gap:32px}
+.b-rules b{color:var(--ink)}
+.b-save{order:10;flex:none;margin:0;width:auto;padding:9px 16px;border:none;background:var(--green);color:var(--on-accent);border-radius:10px;font-weight:600;cursor:pointer;font-size:14px}
+.b-save:hover{filter:brightness(1.08)}
+.b-reset{order:10;flex:none;margin:0;width:auto;padding:8px 14px;border:2px dashed var(--red);background:none;color:var(--red);border-radius:10px;font-weight:600;cursor:pointer;font-size:14px}
+.b-reset:hover{background:var(--red);color:var(--on-accent)}
+.b-min{order:11;display:none;flex:none;margin:0;padding:7px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;font:600 12.5px "Golos Text",sans-serif;cursor:pointer;align-items:center;gap:7px}
+.b-min .min-arr{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-2px;transition:transform .2s}
+.board{transition:box-shadow .2s}
+body{overflow-anchor:none}
+.board.mini{padding:8px 14px;gap:6px 14px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.board.mini::before{display:none}
+.board.mini:not(.open){cursor:pointer}
+.board.mini:not(.open) .b-names,.board.mini:not(.open) .b-switch,.board.mini:not(.open) .b-sub,.board.mini:not(.open) .b-bar,.board.mini:not(.open) .b-rules,.board.mini:not(.open) .b-save,.board.mini:not(.open) .b-reset{display:none}
+.board.mini:not(.open) .b-head{font-size:11.5px}
+.board.mini:not(.open) .b-row{border:none;background:none;padding:2px 4px}
+.board.mini:not(.open) .b-who{max-width:110px;font-size:13.5px}
+.board.mini:not(.open) .b-val b{font-size:17px}
+.board.mini .b-min{display:inline-flex}
+.board.mini.open .b-min .min-arr{transform:rotate(-135deg);margin-top:2px}
+@media(max-width:900px){
+  .board{position:sticky;top:8px;padding:14px 16px;gap:10px 14px;margin-bottom:20px}
+  .board.mini{padding:9px 12px;gap:7px;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+  .board.mini:not(.open) .b-head,.board.mini:not(.open) .b-names,.board.mini:not(.open) .b-switch,.board.mini:not(.open) .b-sub,.board.mini:not(.open) .b-bar,.board.mini:not(.open) .b-reset{display:none}
+  .board.mini .b-row{flex:1 1 42%}
+  .board.mini .b-save{flex:1 1 100%;padding:8px 14px;font-size:13.5px}
+  .board::before{display:none}
+  .b-head,.b-names,.b-switch{order:1;flex:1 1 100%}
+  .b-names label{flex:1 1 140px}
+  .b-names input{width:100%}
+  .b-row{flex:1 1 110px}
+  .b-sub{flex:1 1 100%;margin:0}
+  .b-bar{flex:1 1 100%;margin:2px 0}
+  .b-rules{display:none}
+  .b-save,.b-reset{flex:1 1 150px}
+}
+.flt{position:absolute;right:10px;top:-4px;font-weight:800;color:var(--green);animation:flt 1s ease forwards;pointer-events:none}
+@keyframes flt{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-20px)}}
+/* ===== Задания ===== */
+.task-intro{font-size:15.5px}
+.titem{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:10px;margin:8px 0;background:var(--paper);flex-wrap:wrap}
+.titem .who{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:700;font-size:14px}
+.titem .tlabel{flex:0 1 auto;min-width:0;font-weight:600;font-size:15px}
+.tin{flex:1;min-width:80px;max-width:210px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;font:600 16px "Golos Text",sans-serif;background:var(--card);color:var(--ink)}
+.tin.wide{max-width:300px}
+.tin:focus{outline:none;border-color:var(--blue)}
+.tin:disabled{opacity:.8}
+select.tin{max-width:250px;font-weight:600}
+.tunit{color:var(--mute);font-size:14.5px}
+.tstat{flex:none;font-weight:700;font-size:14px;min-width:24px}
+.titem.ok{border:2px solid var(--green)}
+.titem.ok .tstat{color:var(--green)}
+.titem.late{border:2px solid var(--green);opacity:.85}
+.titem.late .tstat{color:var(--green)}
+.titem.reveal{border:2px solid var(--blue);opacity:.92}
+.titem.reveal .tstat{color:var(--blue)}
+.titem.wrong{border:2px solid var(--red)}
+.titem.wrong .tstat{color:var(--red)}
+.task-foot{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.task-foot .js-check{flex:1 1 200px;text-align:center}
+.hint{width:100%;font-size:14px;color:var(--mute);background:var(--paper);border-left:4px solid var(--yellow);border-radius:0 10px 10px 0;padding:8px 12px}
+/* ===== Донесения ИИ и вердикты ===== */
+.seans{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--paper)}
+.seans-n{display:inline-block;background:var(--yellow);border-radius:99px;padding:2px 13px;font-weight:700;font-size:13px;margin-bottom:8px}
+.ai{background:linear-gradient(150deg,#0d1a33,#1e335c);color:#e8eefc;border-radius:12px;padding:13px 16px;margin:8px 0}
+.ai-chip{display:inline-block;background:#ffd76e;color:#1f2a37;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px;letter-spacing:.05em;text-transform:uppercase}
+.ai-say{margin:8px 0 0;font-size:16.5px;line-height:1.5}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.vbtn{border:2px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:700;cursor:pointer;background:var(--card);transition:.12s;font-size:14.5px;font-family:inherit}
+.vbtn.yes{border-color:var(--green);color:var(--green)}
+.vbtn.no{border-color:var(--red);color:var(--red)}
+.vbtn.maybe{border-color:#c9a227;color:#8a6d00}
+.vbtn.yes:hover{background:var(--green);color:var(--on-accent)}
+.vbtn.no:hover{background:var(--red);color:var(--on-accent)}
+.vbtn.maybe:hover{background:#e6c34a;color:#1f2a37}
+.vbtn:disabled{opacity:.45;cursor:default}
+.vbtn.picked{opacity:1}
+.vbtn.picked.yes{background:var(--green);color:var(--on-accent)}
+.vbtn.picked.no{background:var(--red);color:var(--on-accent)}
+.vbtn.picked.maybe{background:#e6c34a;color:#1f2a37}
+.vfeed{border-radius:12px;padding:11px 15px;margin-top:12px;font-size:15px;line-height:1.55}
+.vfeed.good{background:color-mix(in srgb,var(--green) 13%,var(--card));border:1.5px solid var(--green)}
+.vfeed.bad{background:color-mix(in srgb,var(--red) 11%,var(--card));border:1.5px solid var(--red)}
+.vfeed.meh{background:color-mix(in srgb,#e6c34a 22%,var(--card));border:1.5px solid #c9a227}
+.expl{display:none}
+.proof{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.p-lab{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.ta{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px/1.5 "Golos Text",sans-serif;margin:4px 0 10px;resize:vertical}
+.ta:focus{outline:none;border-color:var(--blue)}
+.ta:disabled{opacity:.7}
+.p-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pmsg{font-size:14px;font-weight:600}
+.pmsg.good{color:var(--green)}
+.pmsg.bad{color:var(--red)}
+/* ===== Лаборатория / практика / финал ===== */
+.lab-type{max-width:420px}
+.cbx label{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border:1.5px dashed var(--line);border-radius:10px;margin:7px 0;background:var(--paper);font-size:14.5px;cursor:pointer}
+.cbx input{margin-top:3px}
+.q-was,.q-now{border-radius:12px;padding:11px 15px;margin:8px 0;font-size:15px}
+.q-was{border:1.5px dashed var(--red)}
+.q-now{border:1.5px dashed var(--green)}
+.q-was b{color:var(--red)}
+.q-now b{color:var(--green)}
+/* ===== Итоги ===== */
+.rcard{background:var(--paper);border:2px solid var(--blue);border-radius:14px;padding:18px 20px;margin:12px 0}
+.rc-t{margin:0 0 10px}
+.rt{width:100%;border-collapse:collapse;background:var(--card)}
+.rt th,.rt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.rt th{background:var(--yellow);font-size:14.5px}
+.rt .mk{font-size:19px}
+.rline{font-size:14.5px;margin:10px 0 4px}
+.rnote{font-size:13.5px;color:var(--mute);margin:4px 0}
+.rdate{font-size:13px;color:var(--mute);margin:2px 0 0}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.refl label,.finw label,.lab label,.prax label{font-weight:600;font-size:14.5px;display:block;margin-top:8px}
+.rscroll{overflow-x:auto}
+/* ===== Модальное окно ===== */
+.modal{position:fixed;inset:0;background:rgba(10,18,35,.62);display:grid;place-items:center;z-index:100;padding:20px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--card);border-radius:16px;max-width:660px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 22px 60px rgba(0,0,0,.4)}
+.modal-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.modal-bar .btn{padding:6px 14px;font-size:14px}
+/* ===== Чек-лист (шаг 0) и папка lessons ===== */
+.chk{position:relative;border:3px solid var(--yellow);background:linear-gradient(150deg,#fff6d8,#ffe9a8);border-radius:16px;box-shadow:6px 7px 0 rgba(201,162,39,.3);padding:20px 22px;margin:0 0 22px;animation:chkpulse 1.6s ease-in-out infinite}
+.chk.done{animation:none;border-color:var(--green);background:linear-gradient(150deg,#eefaf0,#dcf5e3);box-shadow:6px 7px 0 rgba(34,139,84,.16)}
+@keyframes chkpulse{0%,100%{box-shadow:6px 7px 0 rgba(201,162,39,.3)}50%{box-shadow:6px 7px 0 rgba(201,162,39,.3),0 0 0 9px rgba(255,215,110,.22)}}
+.chk-badge{display:inline-block;background:var(--red);color:var(--on-accent);border-radius:99px;padding:3px 14px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.chk h2{margin:0 0 .3em}
+.chk .chk-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.chk-btn{background:var(--green);border-color:var(--green);color:var(--on-accent);font-size:17px;padding:12px 22px;box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+.chk-btn:hover{filter:brightness(1.07);color:var(--on-accent)}
+.chk-ok{font-weight:700;color:var(--green)}
+/* ===== Формы А и Б ===== */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
+.duo-form{border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);min-width:0}
+.duo-form.ownA{border-color:rgba(47,111,208,.55)}
+.duo-form.ownB{border-color:rgba(34,139,84,.55)}
+.who-tag{display:inline-block;background:var(--yellow);border-radius:99px;padding:3px 13px;font-weight:700;font-size:13px;margin-bottom:10px}
+.duo-form.ownB .who-tag{background:#d9f2e4}
+.own-chip{display:inline-block;border:2px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 12px;font-weight:700;font-size:12.5px;margin-left:10px;vertical-align:middle;background:var(--card)}
+.own-chip.b{border-color:var(--green);color:var(--green)}
+.ord-note{border-left:4px solid var(--yellow);background:var(--paper);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14.5px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+/* ===== Тёмная тема ===== */
+:where([data-theme="dark"]) .vbtn.maybe{color:#e6c34a}:where([data-theme="dark"]) .duo-form.ownB .who-tag{background:#1e3a2c}:where([data-theme="dark"]) .chk{border-color:#e6c34a;background:linear-gradient(150deg,#3a2f0e,#4a3d14)}:where([data-theme="dark"]) .chk.done{background:linear-gradient(150deg,#122b1e,#173828)}
+/* ===== Компактный режим для экранов ~14" (низкие окна: 1366×768, 1536×864) ===== */
+/* Задания в паре: 2 колонки — слева задания Ученика А, справа Ученика Б.
+   На узких экранах (<861px) остаётся одна колонка. */
+@media(min-width:861px){
+.js-task{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px 14px}
+.js-task>.js-item{margin:0}
+.js-task>.js-item[data-owner="A"]{grid-column:1}
+.js-task>.js-item[data-owner="B"]{grid-column:2}
+.js-task>.task-foot{grid-column:1/-1;margin-top:6px}
+.js-task::before{content:'Ученик А';grid-column:1;grid-row:1;align-self:end;font-weight:700;font-size:13.5px;color:var(--mute);padding:0 2px}
+.js-task::after{content:'Ученик Б';grid-column:2;grid-row:1;align-self:end;font-weight:700;font-size:13.5px;color:var(--mute);padding:0 2px}
+}
+/* Кто сейчас отвечает: активная строка выделена прямоугольником (и в свёрнутой полоске) */
+.board .b-row.turn{border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--paper))}
+.board.mini:not(.open) .b-row.turn{border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--paper));border-radius:9px;padding:2px 8px}
+@media(min-width:701px) and (max-height:920px){
+ .lhero{padding:14px 0 18px;margin-bottom:14px}
+ .lhero h1{font-size:clamp(26px,3.2vw,36px);margin:.2em 0 .1em}
+ .lhero .lead{font-size:14.5px;margin:.25em 0 0;max-width:900px}
+ .back{font-size:13.5px;margin-right:14px}
+ .lhero .tag{font-size:13px}
+ .board{padding:12px 16px;margin:0 0 16px}
+ .task-intro{font-size:14px}
+ .titem{padding:7px 10px;margin:6px 0}
+ .tin{padding:6px 10px;font-size:15px;max-width:190px}
+ .frm{font-size:18px;padding:4px 14px;margin:4px 0}
+}
+@media print{body *{visibility:hidden}#modal,#modal *{visibility:visible}#modal{position:absolute;inset:0;background:#fff;display:block;padding:10px}.modal-box{box-shadow:none;max-height:none;max-width:none}.modal-bar{display:none}}
+</style></head><body class="lesson-page">
+<!-- Yandex.Metrika noscript -->
+<noscript><div><img src="https://mc.yandex.ru/watch/114240294" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika noscript -->
+<div class="layout">
+<!-- BEGIN site-header -->
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="logo" href="../index.html" aria-label="Плотников В. А. — главная">
+      <img class="logo-ico" src="../icon-pva.svg" alt="" width="52" height="52">
+      <span>Плотников В. А.</span>
+    </a>
+    <nav class="site-nav" aria-label="Разделы сайта">
+      <a href="../materials.html">Каталог</a>
+      <a href="../obo-mne.html">О преподавателе</a>
+      <a href="../kontakty.html">Контакты</a>
+    </nav>
+    <div class="site-tools">
+      <div class="site-search-box" role="search">
+        <input type="search" id="site-search" class="site-search" placeholder="Поиск по сайту…" aria-label="Поиск по сайту" autocomplete="off" spellcheck="false">
+        <div class="search-drop" id="search-drop" hidden></div>
+      </div>
+      <div class="pva-news-wrap">
+        <button class="pva-news" id="pva-news-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pva-news-menu" aria-label="Новое на сайте">
+          <span class="pva-news-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+            </svg>
+          </span>
+        </button>
+        <div class="pva-news-menu" id="pva-news-menu" hidden></div>
+      </div>
+      <a class="site-apk" href="https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk" aria-label="Скачать приложение для Android (APK)" title="Скачать приложение для Android (APK)">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17a9 9 0 0 1 18 0v2H3zM7 9 5 5m12 4 2-4"/>
+          <circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>APK</span>
+      </a>
+    </div>
+  </div>
+</header>
+<!-- END site-header -->
+<div class="col">
+<div class="lhero"><div class="lwrap">
+<a class="back" href="../informatika-uchenikam.html">← Информатика · Ученикам</a><br>
+<span class="tag">Информатика · 7 класс · урок-экспедиция</span>
+<h1>Кодирование цвета. Информационный объём растрового изображения</h1>
+<p class="lead">Работайте в паре: растр и пиксель, цвета RGB, глубина цвета и объём изображения — в конце покажите учителю итоговый балл и предварительную отметку.</p>
+</div></div>
+<div class="lwrap"><main>
+<div class="lmini">
+<div id="app"></div><h3 id="total"></h3><button id="save">Сохранить отчёт</button><script>const d={"slug": "kodirovanie-cveta", "title": "Кодирование цвета. Информационный объём растрового изображения", "theory": [["растр и пиксель", ["Растр|Изображение из прямоугольной сетки точек.", "Пиксель|Наименьший элемент со своим цветом.", "Разрешение|Ширина × высота в пикселях.|K — число пикселей.", "Пример|Снимок клетки 64 × 64 — это 4096 пикселей."], "Чем больше пикселей, тем детальнее изображение."], ["модель RGB", ["RGB|Красный, зелёный, синий.|Цвет — сумма трёх лучей.", "24 бита|По 8 бит на канал: значения 0–255.", "Примеры|(0,0,0) — чёрный|(255,255,255) — белый|(255,255,0) — жёлтый", "Всего цветов|2 в степени 24 = 16 777 216"], "Цвет пикселя хранится как набор чисел."], ["объём изображения", ["Глубина цвета i|Число бит на пиксель.|N = 2 в степени i", "Объём|I = K · i", "Пример|64 × 64, 16 цветов: i = 4.", "Расчёт|I = 16384 бит = 2 Кбайт"], "Объём без сжатия: пиксели × глубина цвета."]], "tasks": [["цвета RGB", [["Цвет (255,0,0)", ["красный", "зелёный", "синий"], 0], ["Цвет (255,255,0)", ["голубой", "жёлтый", "белый"], 1], ["Цвет (0,0,0)", ["белый", "чёрный"], 1]]], ["глубина цвета", [["Бит на пиксель при 4 цветах", ["2", "4", "8"], 0], ["Бит на пиксель при 256 цветах", ["4", "8", "16"], 1], ["Цветов при глубине 4 бита", ["4", "8", "16"], 2]]], ["объём изображения", [["100×100, 256 цветов — объём в байтах", ["10000", "80000", "2560"], 0], ["128×128, 2 цвета — объём в Кбайт", ["16", "2", "4"], 1], ["32×32, 16 цветов — объём в байтах", ["1024", "512", "4096"], 1]]]], "claims": [["При 16 цветах пиксель занимает 16 бит.", false, "16 = 2 в степени 4, значит 4 бита."], ["В RGB (255,255,255) — белый.", true, "Все три канала на максимуме."], ["Объём картинки не зависит от числа пикселей.", false, "I = K · i."], ["Согласно «Палитре Громова», в RGB четыре основных цвета.", false, "Такого источника нет; основных цветов три."], ["Чем больше глубина цвета, тем больше цветов.", true, "N = 2 в степени i."]], "final": ["Изображение 10×10 с 256 цветами занимает 100 бит.", false, "i = 8, I = 800 бит = 100 байт."], "hw": ["Запиши RGB-коды пяти цветов.", "Найди объём снимка 256×256 с 256 цветами в Кбайтах.", "Нарисуй клетку 8×8, закодируй 4 цветами и найди объём."]},strong=true;
+const E=(h,p=app)=>{const s=document.createElement('section');s.innerHTML=h;p.append(s);return s};
+let score=0,max=0;const got=new Set();
+function upd(){total.textContent='Баллы пары: '+score+' из '+max+'. Предварительная отметка: '+(score/max>=.85?5:score/max>=.65?4:score/max>=.45?3:2)}
+function quiz(q,opts,right,why){max++;const s=E('<b>'+q+'</b><br>');let done=false;opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(done)return;done=true;const ok=i==right;if(ok)score++;const p=document.createElement('p');p.textContent=(ok?'✔ Верно. ':'✘ Правильно: '+opts[right]+'. ')+(why||'');s.append(p);upd()};s.append(b)})}
+
+E('<h2>Биолаборатория «Геном-1»</h2>Вы биоинженеры. А и Б отвечают по очереди, ИИ ИИ Ген может ошибаться.<br><input placeholder="Фамилии пары" id="who">');
+d.theory.forEach((t,i)=>E('<h2>Теория '+(i+1)+': '+t[0]+'</h2>'+t[1].map(c=>{const a=c.split('|');return '<p><b>'+a[0]+'</b><br>'+a.slice(1).join(' ')+'</p>'}).join('')+'<i>✎ '+t[2]+'</i>'));
+d.tasks.forEach(t=>{E('<h2>Задание: '+t[0]+'</h2>');t[1].forEach(q=>quiz(...q))});
+E('<h2>Ловим ошибки Гена</h2>'+(strong?'Докажите вердикт письменно.':'Подсказка: сверяйтесь с теорией выше.'));
+(strong?d.claims:d.claims.slice(0,3)).concat([d.final]).forEach(c=>{quiz('«'+c[0]+'»',['ВЕРЮ ИИ','НЕ ВЕРЮ'],c[1]?0:1,c[2]);if(strong)E('<textarea class="w" placeholder="Доказательство"></textarea>')});
+if(strong)E('<h2>Лаборатория ловушек</h2><textarea class="w" placeholder="Заявление с одной ошибкой и ключ"></textarea>');
+E('<h2>Домашнее задание</h2>'+d.hw.map((h,i)=>'<p>«'+(i+3)+'»: '+h+'</p>').join(''));
+upd();
+save.onclick=()=>{const t=[d.title,who.value,total.textContent,...[...document.querySelectorAll('.w')].map(x=>x.value)].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain'}));a.download='otchet.txt';a.click()};
+</script>
+</div>
+</main></div>
+</div>
+</div>
+<footer class="lfoot"><div class="lwrap">Интерактивный урок к презентации «Измерение информации: бортовой центр» · <a href="../informatika-uchenikam.html">Информатика · 7 класс</a> · Плотников В. А. · МБОУ «Школа №7» г.о. Самара · <a href="../index.html">pvaschool7.github.io</a> · <a href="../materials.html">Материалы</a></div></footer>
+<script src="../search-index.js" defer></script>
+<script src="../search.js" defer></script>
+<script src="../notifications.js" defer></script>
+</body></html>

@@ -13,17 +13,17 @@
    t — краткое название темы (без класса и предмета), на отдельной строке;
    d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
+  {d:"18 декабря",t:"Цифровое представление непрерывных данных: бортовой центр",s:"",u:"lessons/nepreryvnye-dannye.html"},
+  {d:"18 декабря",t:"Кодирование цвета: бортовой центр",s:"",u:"lessons/kodirovanie-cveta.html"},
+  {d:"18 декабря",t:"Кодирование звука: бортовой центр",s:"",u:"lessons/kodirovanie-zvuka.html"},
+  {d:"17 декабря",t:"Информация и данные: бортовой центр",s:"",u:"lessons/informaciya-i-dannye.html"},
+  {d:"17 декабря",t:"Разнообразие языков и алфавитов. Естественные и формальные языки",s:"",u:"lessons/yazyki-i-alfavity.html"},
   {d:"12 декабря",t:"ДЗ: Ветвления. Сложные условия",s:"",u:"lessons/dz-vetvleniya.html#v=1"},
   {d:"12 декабря",t:"Умножение одночленов. Возведение в степень",s:"",u:"lessons/trenazher.html#t=odnochleny7"},
   {d:"12 декабря",t:"Формулы прогрессий: n-й член и суммы",s:"",u:"lessons/trenazher.html#t=formuly9"},
   {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},
   {d:"12 декабря",t:"Масштаб и пропорция",s:"",u:"lessons/trenazher.html#t=mashtab-proporciya6"},
-  {d:"12 декабря",t:"Признаки подобия треугольников",s:"",u:"lessons/trenazher.html#t=priznaki-podobie8"},
-  {d:"11 декабря",t:"Преобразование выражений с дробями",s:"",u:"lessons/trenazher.html#t=drobi8pr"},
-  {d:"11 декабря",t:"Приложение для Android",s:"Скачать и установить",u:"https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"},
-  {d:"8 декабря",t:"Неполные квадратные уравнения",s:"",u:"lessons/trenazher.html#t=uravneniya8"},
-  {d:"8 декабря",t:"ДЗ: уравнения, сводящиеся к неполным квадратным",s:"",u:"lessons/trenazher.html#t=uravneniya8dz"},
-];
+      ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 function init(){
