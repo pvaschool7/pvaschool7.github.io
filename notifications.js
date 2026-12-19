@@ -13,6 +13,7 @@
    t — краткое название темы (без класса и предмета), на отдельной строке;
    d — дата на следующей строке; s — необязательное пояснение (не класс/предмет). */
 var PVA_NEWS=[
+  {d:"19 декабря",t:"Открытые уроки «Восход-7»: смена вахт — 5 тем",s:"Информация и данные · Языки и алфавиты · Непрерывные данные · Цвет · Звук",u:"lessons/informaciya-i-dannye-vos.html"},
   {d:"18 декабря",t:"Цифровое представление непрерывных данных: бортовой центр",s:"",u:"lessons/nepreryvnye-dannye.html"},
   {d:"18 декабря",t:"Кодирование цвета: бортовой центр",s:"",u:"lessons/kodirovanie-cveta.html"},
   {d:"18 декабря",t:"Кодирование звука: бортовой центр",s:"",u:"lessons/kodirovanie-zvuka.html"},
@@ -21,9 +22,7 @@ var PVA_NEWS=[
   {d:"12 декабря",t:"ДЗ: Ветвления. Сложные условия",s:"",u:"lessons/dz-vetvleniya.html#v=1"},
   {d:"12 декабря",t:"Умножение одночленов. Возведение в степень",s:"",u:"lessons/trenazher.html#t=odnochleny7"},
   {d:"12 декабря",t:"Формулы прогрессий: n-й член и суммы",s:"",u:"lessons/trenazher.html#t=formuly9"},
-  {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},
-  {d:"12 декабря",t:"Масштаб и пропорция",s:"",u:"lessons/trenazher.html#t=mashtab-proporciya6"},
-      ];
+  {d:"12 декабря",t:"Скалярное произведение векторов",s:"",u:"lessons/trenazher.html#t=skalyarnoe9"},      ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 function init(){
