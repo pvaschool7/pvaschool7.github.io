@@ -42,6 +42,7 @@ PAGES = [
     "materials.html",
     "obo-mne.html",
     "kontakty.html",
+    "gia9-rezultaty.html",
     "lessons/izmerenie-informacii.html",
     "lessons/izmerenie-informacii-obychnyj.html",
     "lessons/informacionnye-processy.html",
