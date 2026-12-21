@@ -24,6 +24,21 @@
     </li>`;
   }
 
+  const informaticsTable = document.getElementById("informatics-grades");
+  const informaticsGrades = Array.from(informaticsTable.tBodies[0].rows, row => ({
+    grade: Number(row.cells[0].textContent),
+    count: Number(row.cells[1].textContent),
+  }));
+  const maxCount = Math.max(1, ...informaticsGrades.map(({count}) => count));
+  informaticsTable.insertAdjacentHTML("afterend", `<figure class="gia-chart">
+    <figcaption>Число учеников по отметкам · 2024/25</figcaption>
+    <div class="gia-group">
+      <ul class="gia-bars">
+        ${informaticsGrades.map(({grade, count}) => bar(count / maxCount * 100, count, `«${grade}»`)).join("")}
+      </ul>
+    </div>
+  </figure>`);
+
   function chart(title, note, rows, bars) {
     return `<figure class="gia-chart">
       <figcaption>${title}</figcaption>
