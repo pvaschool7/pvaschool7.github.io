@@ -16,6 +16,7 @@ SECTIONS = {
 NAV = {
     "materials.html": "Каталог",
     "obo-mne.html": "О преподавателе",
+    "gia9-rezultaty.html": "Результаты ГИА - 9",
     "kontakty.html": "Контакты",
 }
 APK_URL = "https://github.com/pvaschool7/pvaschool7.github.io/releases/download/2026.12.11.1/app-release.apk"
