@@ -1,9 +1,17 @@
 (() => {
-  // Укажите учебный год и числа отметок 2, 3, 4, 5 из ведомости.
-  // Формат строки: {year: "2024/25", counts: [число, число, число, число]}.
+  // Из листа «Лист1» файла «математика.xlsx». Строки одной формы
+  // и учебного года суммированы. Порядок отметок в counts: 2, 3, 4, 5.
   const exams = {
-    "math-oge": [],
-    "math-gve": [],
+    "math-oge": [
+      {year: "2023/24", counts: [1, 32, 14, 0]},
+      {year: "2024/25", counts: [0, 46, 51, 11]},
+      {year: "2025/26", counts: [0, 33, 16, 3]},
+    ],
+    "math-gve": [
+      {year: "2023/24", counts: [0, 0, 4, 3]},
+      {year: "2024/25", counts: [0, 2, 2, 1]},
+      {year: "2025/26", counts: [0, 0, 2, 1]},
+    ],
   };
   const decimal = new Intl.NumberFormat("ru-RU", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const percent = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 1});
@@ -11,7 +19,7 @@
 
   function bar(height, value, label = "") {
     return `<li class="gia-bar">
-      <div class="gia-bar-track"><span>${value}</span><div class="gia-bar-fill" style="--height:${height}%"></div></div>
+      <div class="gia-bar-track" style="--height:${height}%"><span>${value}</span><div class="gia-bar-fill"></div></div>
       ${label}
     </li>`;
   }
